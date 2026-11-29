@@ -1,67 +1,5 @@
 [
  {
-  "id": "bevy-132036",
-  "title": "DevFest Singapore 2026: Architecting for the Agentic Era",
-  "startAt": "2026-11-28T01:00:00.000Z",
-  "endAt": "2026-11-28T04:30:00.000Z",
-  "venue": "Google Developers Space, Singapore",
-  "address": "Google Developers Space, Singapore, 80 Pasir Panjang Road, Singapore 117372",
-  "lat": null,
-  "lng": null,
-  "url": "https://gdg.community.dev/events/details/google-gdg-singapore-presents-devfest-singapore-2026-architecting-for-the-agentic-era/",
-  "coverImageUrl": "https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/events/blob_CmoV8fz",
-  "organiser": "GDG Singapore",
-  "isFree": null,
-  "price": null,
-  "status": "open",
-  "isOnline": false,
-  "tags": [
-   "AI",
-   "AI - Gemini",
-   "Conference",
-   "DevFest",
-   "Workshop / hands-on session"
-  ],
-  "sourceIds": [
-   "gdg-singapore"
-  ],
-  "companyIds": [
-   "google"
-  ],
-  "firstSeen": "2026-11-27"
- },
- {
-  "id": "bevy-132037",
-  "title": "DevFest Singapore 2026: Prototyping from Scratch",
-  "startAt": "2026-11-28T05:30:00.000Z",
-  "endAt": "2026-11-28T10:00:00.000Z",
-  "venue": "Google Developers Space, Singapore",
-  "address": "Google Developers Space, Singapore, 80 Pasir Panjang Road, Singapore 117372",
-  "lat": null,
-  "lng": null,
-  "url": "https://gdg.community.dev/events/details/google-gdg-singapore-presents-devfest-singapore-2026-prototyping-from-scratch/",
-  "coverImageUrl": "https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/events/blob_zUsX2rf",
-  "organiser": "GDG Singapore",
-  "isFree": null,
-  "price": null,
-  "status": "open",
-  "isOnline": false,
-  "tags": [
-   "AI - Gemini",
-   "AI - Gemma",
-   "Conference",
-   "DevFest",
-   "Workshop / hands-on session"
-  ],
-  "sourceIds": [
-   "gdg-singapore"
-  ],
-  "companyIds": [
-   "google"
-  ],
-  "firstSeen": "2026-11-27"
- },
- {
   "id": "evt-uvWfw0VIHAEzg9k",
   "title": "Hebbian x Gemini Robotics and Physical AI Hackathon 2026",
   "startAt": "2026-11-29T01:00:00.000Z",
@@ -71,7 +9,7 @@
   "lat": 1.2961669999999998,
   "lng": 103.787009,
   "url": "https://luma.com/1u8sl5mg",
-  "coverImageUrl": "https://images.lumacdn.com/uploads/dz/5344c7ed-ab4e-4b4d-ba0f-7a736f898faf.png",
+  "coverImageUrl": "https://images.lumacdn.com/uploads/zh/70e8eda4-487d-43d6-9b77-f281b86d3d1f.png",
   "organiser": "",
   "isFree": true,
   "price": null,
@@ -612,5 +550,30 @@
   ],
   "companyIds": [],
   "firstSeen": "2026-11-22"
+ },
+ {
+  "id": "evt-wohOXDLrVrQtMQD",
+  "title": "ANight: Meaty Dinner Prefs + Tech Showcase/Announcing (Open Submission) + Padel/Pickleball = 🥩🍖🍗 + 📢🖥️📽️ + 🏎️🏓🎾🏃‍♂️🏃‍♀️🎠",
+  "startAt": "2027-01-12T10:30:00.000Z",
+  "endAt": "2027-01-12T12:30:00.000Z",
+  "venue": "",
+  "address": "",
+  "lat": null,
+  "lng": null,
+  "url": "https://luma.com/2uddo5ne",
+  "coverImageUrl": "https://images.lumacdn.com/uploads/sw/a1700520-f587-4329-821e-f925b78507cf.jpg",
+  "organiser": "Technology + Agentic AI + Databases",
+  "isFree": true,
+  "price": null,
+  "status": "approval",
+  "isOnline": false,
+  "tags": [
+   "Talk"
+  ],
+  "sourceIds": [
+   "ai-at-singapore"
+  ],
+  "companyIds": [],
+  "firstSeen": "2026-11-29"
  }
 ]

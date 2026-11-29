@@ -1,19 +1,19 @@
 {
-  "lastRun": "2026-11-28T12:29:32+08:00",
-  "events": 24,
-  "linkedToCompanies": 9,
+  "lastRun": "2026-11-29T11:27:34+08:00",
+  "events": 23,
+  "linkedToCompanies": 7,
   "sources": {
     "ai-at-singapore": {
       "listed": 15,
-      "kept": 12
+      "kept": 13
     },
     "luma-singapore": {
-      "listed": 25,
+      "listed": 22,
       "kept": 3
     },
     "gdg-singapore": {
-      "listed": 2,
-      "kept": 2
+      "listed": 0,
+      "kept": 0
     },
     "gdg-cloud-singapore": {
       "listed": 0,
