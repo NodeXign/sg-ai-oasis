@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import type { Lang } from '@/lib/types';
 import { getDict } from '@/lib/i18n';
+import { trackEvent } from '@/lib/analytics';
 import {
   GONOGO_STORAGE_EVENT,
   isEventEnded,
@@ -45,6 +46,12 @@ export default function EventCardActions({ event, lang, registerLabel }: EventCa
   }, [event]);
 
   const openMode = (m: DrawerMode) => {
+    trackEvent('gonogo_drawer_open', {
+      lang,
+      mode: m,
+      event_id: event.id,
+      has_existing_decision: Boolean(decision),
+    });
     setDrawerMode(m);
     setDrawerOpen(true);
   };
@@ -119,7 +126,20 @@ export default function EventCardActions({ event, lang, registerLabel }: EventCa
             {hasReflectionContent ? t.reflectedBadge : t.reflectBtn}
           </button>
         ) : (
-          <a href={event.url} target="_blank" rel="noopener noreferrer" className="btn btn-sm flex-1">
+          <a
+            href={event.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() =>
+              trackEvent('event_register_click', {
+                lang,
+                surface: 'event_card',
+                event_id: event.id,
+                event_title: event.title.slice(0, 80),
+              })
+            }
+            className="btn btn-sm flex-1"
+          >
             {registerLabel} <span aria-hidden>↗</span>
           </a>
         )}
@@ -127,7 +147,20 @@ export default function EventCardActions({ event, lang, registerLabel }: EventCa
 
       {/* Secondary row when reflection replaces register slot, or quick mark-attended toggle */}
       {showReflectionEntry && (
-        <a href={event.url} target="_blank" rel="noopener noreferrer" className="btn btn-sm w-full">
+        <a
+          href={event.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() =>
+            trackEvent('event_register_click', {
+              lang,
+              surface: 'event_card',
+              event_id: event.id,
+              event_title: event.title.slice(0, 80),
+            })
+          }
+          className="btn btn-sm w-full"
+        >
           {registerLabel} <span aria-hidden>↗</span>
         </a>
       )}

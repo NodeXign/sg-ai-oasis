@@ -11,9 +11,11 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.44.3",
     "@types/qrcode": "^1.5.6",
+    "@vercel/analytics": "^2.0.1",
     "html-to-image": "^1.11.13",
     "maplibre-gl": "^4.7.1",
     "next": "14.2.4",
+    "posthog-js": "^1.456.1",
     "qrcode": "^1.5.4",
     "react": "^18",
     "react-dom": "^18"

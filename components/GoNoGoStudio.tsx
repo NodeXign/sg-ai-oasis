@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Lang } from '@/lib/types';
 import { getDict } from '@/lib/i18n';
+import { trackEvent } from '@/lib/analytics';
 import {
   estimateTimeCommitment,
   evaluateEventRules,
@@ -174,6 +175,10 @@ export default function GoNoGoStudio({
     networking: Math.round(weights.networking * 100),
     career: 100 - Math.round(weights.learning * 100) - Math.round(weights.networking * 100),
   }), [weights]);
+  const isCustomWeights =
+    rawWeights.learning !== DEFAULT_RAW_WEIGHTS.learning ||
+    rawWeights.networking !== DEFAULT_RAW_WEIGHTS.networking ||
+    rawWeights.career !== DEFAULT_RAW_WEIGHTS.career;
 
   const pickedSet = useMemo(() => new Set(pickedIds), [pickedIds]);
   const pickedItems = useMemo(() => items.filter((i) => pickedSet.has(i.event.id)), [items, pickedSet]);
@@ -278,8 +283,18 @@ export default function GoNoGoStudio({
     setDecisions(nextDecisions);
   }, [batchRows, decisions, selectedKwIds]);
 
-  const launchBatchFlip = useCallback(() => {
+  const launchBatchFlip = useCallback((trigger: 'button' | 'spacebar' = 'button') => {
     if (!batchRows.length || isFlipping) return;
+    trackEvent('gonogo_batch_flip', {
+      lang,
+      event_count: batchRows.length,
+      go_count: batchSummary.go,
+      edge_count: batchSummary.edge,
+      skip_count: batchSummary.notGo,
+      keyword_count: selectedKwIds.length,
+      custom_weights: isCustomWeights,
+      trigger,
+    });
     if (rafRef.current != null) window.cancelAnimationFrame(rafRef.current);
 
     if (soundEnabled) playCoinChime('launch');
@@ -363,7 +378,19 @@ export default function GoNoGoStudio({
     };
 
     rafRef.current = window.requestAnimationFrame(tick);
-  }, [batchRows.length, batchSummary.leadVerdict, isFlipping, persistBatch, soundEnabled]);
+  }, [
+    batchRows.length,
+    batchSummary.edge,
+    batchSummary.go,
+    batchSummary.leadVerdict,
+    batchSummary.notGo,
+    isCustomWeights,
+    isFlipping,
+    lang,
+    persistBatch,
+    selectedKwIds.length,
+    soundEnabled,
+  ]);
 
   // Spacebar flips the batch coin
   useEffect(() => {
@@ -373,7 +400,7 @@ export default function GoNoGoStudio({
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
       if (e.code === 'Space') {
         e.preventDefault();
-        launchBatchFlip();
+        launchBatchFlip('spacebar');
       }
     };
     window.addEventListener('keydown', onKey);
@@ -423,6 +450,14 @@ export default function GoNoGoStudio({
     };
     saveDecision(rec);
     setDecisions((all) => ({ ...all, [row.ev.id]: rec }));
+    trackEvent('gonogo_decision_saved', {
+      lang,
+      surface: 'studio',
+      choice: nextChoice ?? 'cleared',
+      suggested_verdict: row.verdict,
+      score: row.total,
+      event_id: row.ev.id,
+    });
   };
 
   const openReflect = (evId: string) => {
@@ -458,6 +493,15 @@ export default function GoNoGoStudio({
     const dec = setEventAttended(ev.id, ev.title, true);
     setDecisions((all) => ({ ...all, [ev.id]: dec }));
     setRefSaved(true);
+    trackEvent('gonogo_reflection_saved', {
+      lang,
+      surface: 'studio',
+      event_id: ev.id,
+      has_takeaway: Boolean(rec.takeaway),
+      has_connection: Boolean(rec.connection),
+      has_followup: Boolean(rec.followUp),
+      energy: rec.energy ?? 'none',
+    });
   };
 
   // Group shelf items by date
@@ -479,10 +523,6 @@ export default function GoNoGoStudio({
     new Set([...batchRelevantKwIds, ...selectedKwIds.filter((id) => !id.startsWith('custom:'))]),
   ).slice(0, 7);
   const visibleChipIds = quickChipIds.length > 0 ? quickChipIds : ['llm_agents', 'ai_eng', 'job_search', 'hands_on', 'startups_vc'];
-  const isCustomWeights =
-    rawWeights.learning !== DEFAULT_RAW_WEIGHTS.learning ||
-    rawWeights.networking !== DEFAULT_RAW_WEIGHTS.networking ||
-    rawWeights.career !== DEFAULT_RAW_WEIGHTS.career;
 
   return (
     <div className="space-y-3 pb-16 lg:pb-0">
@@ -780,7 +820,7 @@ export default function GoNoGoStudio({
                 <div ref={rippleRef} className="coin-ripple" aria-hidden="true" />
                 <button
                   type="button"
-                  onClick={launchBatchFlip}
+                  onClick={() => launchBatchFlip('button')}
                   disabled={isFlipping}
                   aria-label={st.flipCta(batchRows.length)}
                   className="coin3d-btn"
@@ -821,7 +861,7 @@ export default function GoNoGoStudio({
               <div className="mt-3 flex flex-col items-center gap-1.5">
                 <button
                   type="button"
-                  onClick={launchBatchFlip}
+                  onClick={() => launchBatchFlip('button')}
                   disabled={isFlipping}
                   className="btn btn-primary btn-lg min-w-[176px]"
                 >
@@ -941,6 +981,15 @@ export default function GoNoGoStudio({
                           href={row.ev.url}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={() =>
+                            trackEvent('event_register_click', {
+                              lang,
+                              surface: 'gonogo_studio',
+                              event_id: row.ev.id,
+                              event_title: row.ev.title.slice(0, 80),
+                              verdict: row.verdict,
+                            })
+                          }
                           aria-label={dict.events.register}
                           className="btn btn-sm !h-8 !px-2.5 text-xs text-muted"
                         >

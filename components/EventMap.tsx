@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import { trackEvent } from '@/lib/analytics';
 import { MAP_MRT_STATIONS, SG_LANDMARKS, type MapMrtStation } from './SgLandmarks';
 import { buildSgCity3DGeoJson } from './SgCity3D';
 
@@ -720,10 +721,27 @@ export default function EventMap({
   }, [fitIslandView, scheduleSync, syncProjections]);
 
   // Toggle 3D / 2D camera pitch + extruded buildings smoothly
+  const selectPoint = useCallback(
+    (point: MapPoint, source: 'hub' | 'callout' | 'mobile_pin' | 'list_card', toggle = false) => {
+      const nextId = toggle && selectedId === point.id ? null : point.id;
+      setSelectedId(nextId);
+      if (nextId !== null) {
+        trackEvent('map_event_select', {
+          event_id: point.id,
+          hiring: point.hiring,
+          view_mode: is3DRef.current ? '3d' : '2d',
+          source,
+        });
+      }
+    },
+    [selectedId],
+  );
+
   const handleToggle3D = () => {
     const next = !is3D;
     is3DRef.current = next;
     setIs3D(next);
+    trackEvent('map_view_toggle', { to_mode: next ? '3d' : '2d' });
     const m = mapRef.current;
     if (!m) return;
     ['sg-city-3d-extrusion', 'sg-osm-3d-buildings'].forEach((layerId) => {
@@ -974,7 +992,7 @@ export default function EventMap({
                 onMouseLeave={() => setHoveredId((prev) => (prev === first.id ? null : prev))}
                 onClick={(e) => {
                   e.stopPropagation();
-                  setSelectedId((prev) => (prev === first.id ? null : first.id));
+                  selectPoint(first, 'hub', true);
                 }}
                 style={{ left: `${hub.hubX}px`, top: `${hub.hubY}px` }}
                 className={[
@@ -995,7 +1013,10 @@ export default function EventMap({
                 key={point.id}
                 type="button"
                 aria-label={group.map((item) => `${item.point.index}. ${item.point.title}`).join('; ')}
-                onClick={(e) => { e.stopPropagation(); setSelectedId(point.id); }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  selectPoint(point, 'mobile_pin', false);
+                }}
                 style={{ left: `${x}px`, top: `${y}px` }}
                 className={[
                   'pointer-events-auto map-anchor !h-[24px] !w-[24px] flex items-center justify-center text-[10px] font-bold tabular-nums',
@@ -1028,7 +1049,7 @@ export default function EventMap({
                   onBlur={() => setHoveredId((prev) => (prev === p.id ? null : prev))}
                   onClick={(e) => {
                     e.stopPropagation();
-                    setSelectedId((prev) => (prev === p.id ? null : p.id));
+                    selectPoint(p, 'callout', true);
                   }}
                   style={{
                     left: `${c.cardX}px`,
@@ -1196,13 +1217,29 @@ export default function EventMap({
             )}
 
             <div className="mt-3 flex flex-wrap gap-2">
-              <Link href={selectedPoint.evaluateHref} className="btn btn-sm">
+              <Link
+                href={selectedPoint.evaluateHref}
+                onClick={() =>
+                  trackEvent('map_evaluate_click', {
+                    event_id: selectedPoint.id,
+                    hiring: selectedPoint.hiring,
+                  })
+                }
+                className="btn btn-sm"
+              >
                 {copy.evaluate}
               </Link>
               <a
                 href={selectedPoint.url}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent('event_register_click', {
+                    surface: 'home_map',
+                    event_id: selectedPoint.id,
+                    event_title: selectedPoint.title.slice(0, 80),
+                  })
+                }
                 className="btn btn-primary btn-sm flex-1"
               >
                 {copy.register} ↗
@@ -1246,7 +1283,7 @@ export default function EventMap({
                   key={p.id}
                   type="button"
                   onClick={() => {
-                    setSelectedId(p.id);
+                    selectPoint(p, 'list_card', false);
                     mapRef.current?.easeTo({ center: [p.lng, p.lat], zoom: 13.5, pitch: is3DRef.current ? (isDesktop ? PITCH_3D : MOBILE_PITCH_3D) : 0, duration: 450 });
                   }}
                   className={[

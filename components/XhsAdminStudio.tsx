@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Lang, SgEvent } from '@/lib/types';
 import { resolveEventGeo } from '@/lib/sg-geo';
+import { trackEvent } from '@/lib/analytics';
 import { renderClientMapSnapshot } from '@/lib/client-map-snapshot';
 import { renderCardHtmlToPngClient } from '@/lib/client-card-png';
 import {
@@ -1024,8 +1025,16 @@ export default function XhsAdminStudio({
         });
         const data = await res.json();
         if (data.ok) {
-          setRenderedPages(data.pages ?? []);
+          const pages = data.pages ?? [];
+          setRenderedPages(pages);
           setSavedDiskDir(data.savedDir ?? null);
+          trackEvent('admin_export_render', {
+            lang,
+            engine: 'playwright',
+            page_count: pages.length,
+            event_count: selectedEventsList.length,
+            save_to_disk: saveToDisk,
+          });
           return;
         }
       }
@@ -1049,6 +1058,13 @@ export default function XhsAdminStudio({
         outPages.push(rendered);
       }
       setRenderedPages(outPages);
+      trackEvent('admin_export_render', {
+        lang,
+        engine: 'browser',
+        page_count: outPages.length,
+        event_count: selectedEventsList.length,
+        save_to_disk: false,
+      });
     } catch (err) {
       setRenderError(err instanceof Error ? err.message : 'Export request failed.');
     } finally {
@@ -1058,6 +1074,7 @@ export default function XhsAdminStudio({
   }
 
   function handleDownloadAllHtml() {
+    trackEvent('admin_export_download', { lang, kind: 'html_pack', page_count: pack.cards.length });
     pack.cards.forEach((c, idx) => {
       setTimeout(() => downloadTextFile(c.filename, c.html, 'text/html;charset=utf-8'), idx * 140);
     });
@@ -1066,6 +1083,7 @@ export default function XhsAdminStudio({
   }
 
   function handleDownloadAllPngs() {
+    trackEvent('admin_export_download', { lang, kind: 'png_all', page_count: renderedPages.length });
     renderedPages.forEach((p, idx) => {
       setTimeout(() => downloadDataUrl(p.pngFilename, p.pngDataUrl), idx * 160);
     });
@@ -1076,6 +1094,7 @@ export default function XhsAdminStudio({
       await navigator.clipboard.writeText(captionValue);
       setCopiedCaption(true);
       setTimeout(() => setCopiedCaption(false), 1800);
+      trackEvent('admin_export_copy_caption', { lang, char_count: captionValue.length });
     } catch {
       // ignore
     }
@@ -1768,13 +1787,18 @@ export default function XhsAdminStudio({
                     <button
                       type="button"
                       className="link"
-                      onClick={() =>
+                      onClick={() => {
+                        trackEvent('admin_export_download', {
+                          lang,
+                          kind: 'friend_events_json',
+                          filename: 'friend_events.json',
+                        });
                         downloadTextFile(
                           'friend_events.json',
                           `${JSON.stringify(friendEvents, null, 2)}\n`,
                           'application/json;charset=utf-8',
-                        )
-                      }
+                        );
+                      }}
                     >
                       {isZh ? '导出 JSON' : 'Export JSON'}
                     </button>
@@ -2059,7 +2083,14 @@ export default function XhsAdminStudio({
                 <button
                   type="button"
                   className="btn btn-sm !text-xs"
-                  onClick={() => downloadTextFile('diagramme-usage.json', pack.usageJson, 'application/json;charset=utf-8')}
+                  onClick={() => {
+                    trackEvent('admin_export_download', {
+                      lang,
+                      kind: 'usage_json',
+                      filename: 'diagramme-usage.json',
+                    });
+                    downloadTextFile('diagramme-usage.json', pack.usageJson, 'application/json;charset=utf-8');
+                  }}
                 >
                   usage.json
                 </button>
@@ -2104,7 +2135,18 @@ export default function XhsAdminStudio({
                           <td className="px-3 py-1.5">{p.hasStaySgLogo ? '✓' : '✗'}</td>
                           <td className="px-3 py-1.5">{p.imagesOk ? '✓' : '✗'}</td>
                           <td className="px-3 py-1.5 text-right">
-                            <button type="button" className="link text-xs" onClick={() => downloadDataUrl(p.pngFilename, p.pngDataUrl)}>
+                            <button
+                              type="button"
+                              className="link text-xs"
+                              onClick={() => {
+                                trackEvent('admin_export_download', {
+                                  lang,
+                                  kind: 'png_single',
+                                  filename: p.pngFilename,
+                                });
+                                downloadDataUrl(p.pngFilename, p.pngDataUrl);
+                              }}
+                            >
                               {isZh ? '下载 PNG' : 'PNG'}
                             </button>
                           </td>
@@ -2132,7 +2174,18 @@ export default function XhsAdminStudio({
                         />
                         <div className="flex items-center justify-between text-[11px] text-muted">
                           <span className="font-mono">{p.pngFilename}</span>
-                          <button type="button" className="link" onClick={() => downloadDataUrl(p.pngFilename, p.pngDataUrl)}>
+                          <button
+                            type="button"
+                            className="link"
+                            onClick={() => {
+                              trackEvent('admin_export_download', {
+                                lang,
+                                kind: 'png_single',
+                                filename: p.pngFilename,
+                              });
+                              downloadDataUrl(p.pngFilename, p.pngDataUrl);
+                            }}
+                          >
                             {isZh ? '保存' : 'Save'}
                           </button>
                         </div>
@@ -2197,7 +2250,14 @@ export default function XhsAdminStudio({
                   <button
                     type="button"
                     className="btn btn-sm !h-7 !px-2.5 !text-xs"
-                    onClick={() => downloadTextFile(currentCard.filename, currentCard.html, 'text/html;charset=utf-8')}
+                    onClick={() => {
+                      trackEvent('admin_export_download', {
+                        lang,
+                        kind: 'html_single',
+                        filename: currentCard.filename,
+                      });
+                      downloadTextFile(currentCard.filename, currentCard.html, 'text/html;charset=utf-8');
+                    }}
                   >
                     {currentCard.filename}
                   </button>
@@ -2205,7 +2265,14 @@ export default function XhsAdminStudio({
                     <button
                       type="button"
                       className="btn btn-sm !h-7 !px-2.5 !text-xs"
-                      onClick={() => downloadDataUrl(currentRendered.pngFilename, currentRendered.pngDataUrl)}
+                      onClick={() => {
+                        trackEvent('admin_export_download', {
+                          lang,
+                          kind: 'png_single',
+                          filename: currentRendered.pngFilename,
+                        });
+                        downloadDataUrl(currentRendered.pngFilename, currentRendered.pngDataUrl);
+                      }}
                     >
                       {currentRendered.pngFilename}
                     </button>
@@ -2306,7 +2373,14 @@ export default function XhsAdminStudio({
                 <button
                   type="button"
                   className="btn btn-sm !h-7 !px-2.5 !text-xs"
-                  onClick={() => downloadTextFile('caption.md', captionValue, 'text/markdown;charset=utf-8')}
+                  onClick={() => {
+                    trackEvent('admin_export_download', {
+                      lang,
+                      kind: 'caption_md',
+                      filename: 'caption.md',
+                    });
+                    downloadTextFile('caption.md', captionValue, 'text/markdown;charset=utf-8');
+                  }}
                 >
                   caption.md
                 </button>
