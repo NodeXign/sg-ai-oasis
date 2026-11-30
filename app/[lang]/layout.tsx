@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import '../globals.css';
 import { LANGS, getDict, isLang } from '@/lib/i18n';
 import SiteFooter from '@/components/SiteFooter';
+import AnalyticsProvider from '@/components/AnalyticsProvider';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 const notoSansSC = Noto_Sans_SC({ subsets: ['latin'], weight: ['400', '500', '700'], variable: '--font-noto-sc', display: 'swap' });
@@ -55,6 +56,7 @@ export default function RootLayout({
       <body className="flex min-h-dvh flex-col">
         {children}
         <SiteFooter lang={params.lang} />
+        <AnalyticsProvider lang={params.lang} />
       </body>
     </html>
   );

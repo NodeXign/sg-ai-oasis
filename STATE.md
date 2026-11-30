@@ -1,9 +1,11 @@
 # 状态
 
-最后更新：2026-11-28 · J7 的 MacBook Pro · Antigravity
+最后更新：2026-11-30 · J7 的 MacBook Pro · Antigravity
 
 ## 下一步
 
+- 审阅并合并 `feat/analytics-layer` PR（替代仅装包无埋点的 PR #9），然后在 Vercel Dashboard → `sgaievent` → **Analytics** 点击 **Enable** 开启访客/PV 统计。
+- 在 PostHog Cloud（免费 100 万事件/月）创建项目后，将 `NEXT_PUBLIC_POSTHOG_KEY`（及按区选填 `NEXT_PUBLIC_POSTHOG_HOST`）写入 Vercel 环境变量并触发一次 Redeploy，即可查看工具使用、外链转化漏斗与 Admin 导出次数。
 - 在手机浏览器实测 `https://sgaioasis.vercel.app/zh/admin`：选择任意日期范围（如 `11/28 – 12/5`），确认图 01 自动加载与网站一致的高清 2D 地图，点击「一键生成 N 张 1080×1440 PNG」后长按图片直接存相册；同时用手机扫码核实图 05 二维码跳转。
 - 若需保护 Vercel 线上的 `/api/admin/*` 接口，在 Vercel 环境变量中配置 `ADMIN_PASSWORD` 即可。
 - Supabase：在真实项目上按顺序执行 001–004，配置密钥（本机 `.env.local`、Vercel、GitHub Secrets）。
@@ -11,6 +13,12 @@
 - 下一阶段：按简历和目标岗位做私有的个人匹配。
 
 ## 已完成
+
+- 2026-11-30（Antigravity · 分支 `feat/analytics-layer`）：新增双层免费数据分析系统（待审阅合并）：
+  - **底层架构**（`lib/analytics.ts` + `components/AnalyticsProvider.tsx` + `app/[lang]/layout.tsx` + `.env.example`）：接入 `@vercel/analytics/next`（Hobby 免费看全站访客数/PV/来源/国家/设备）+ `posthog-js`（免费 100 万事件/月，支撑自定义行为事件与漏斗分析；未配置 `NEXT_PUBLIC_POSTHOG_KEY` 时静默降级，`NEXT_PUBLIC_VERCEL_CUSTOM_EVENTS` 默认 `false` 避免 Hobby 端 403）。
+  - **后台浏览自动过滤**：在 Vercel `beforeSend` 与 PostHog `$pageview`/`$pageleave` 钩子中统一通过 `isAdminPath()` 过滤 `/zh/admin`、`/en/admin`、`/admin/*`，防止日常后台导出刷新污染公开访客数，同时保留后台显式导出事件统计。
+  - **全站核心工具与外链埋点**（不采集自由输入文本与 PII）：覆盖 `/gonogo` 批量抛硬币/去留决策/复盘（`GoNoGoStudio.tsx`）、活动卡片抽屉打开/单场抛硬币/决策/复盘（`EventCardActions.tsx`、`GoNoGoDrawer.tsx`）、首页地图点位点击/2D-3D 切换/跳转评估（`EventMap.tsx`）、岗位筛选与申请外链（`JobsExplorer.tsx`）、以及 `/admin` 导出渲染/下载/复制配文（`XhsAdminStudio.tsx`）。
+  - **验证通过**：`npx tsc --noEmit`、`npx eslint`（Next `core-web-vitals` 配置检查修改文件）、`npm run build`（17/17 路由零报错）、`isAdminPath` 路径单测及 `next start -p 3219` 全路由 HTTP 200 冒烟验证均通过。
 
 - 2026-11-28（Antigravity · 分支 `feat/mobile-readable-typography`）：全面升级手机端路上阅览字号、图文层次与小红书贴文排版（PR #8）：
   - **2D 实景地图大字号升级**（`lib/client-map-snapshot.ts`）：地图浮卡放大至 `248×84px`（标题 `15px` 粗体、日期 `13.5px`、地点 `12.5px`、MRT 与地标 `13–14.5px`、底部图例 `12.5px`），手机端无需放大即可直接看清片区与活动。

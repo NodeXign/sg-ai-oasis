@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from 'react';
 import type { Company, Job, JobFunction, Lang } from '@/lib/types';
 import { fmtShort, getDict } from '@/lib/i18n';
+import { trackEvent } from '@/lib/analytics';
 
 const FN_ORDER: JobFunction[] = [
   'product', 'ai_ml', 'data', 'software', 'infra', 'solutions', 'strategy', 'design', 'gtm', 'corporate', 'other',
@@ -210,11 +211,25 @@ export default function JobsExplorer({
     const same = fn === f && family === (fam ?? '');
     setFn(same ? '' : f);
     setFamily(same ? '' : fam ?? '');
-    if (!same) showTable();
+    if (!same) {
+      trackEvent('jobs_filter_change', {
+        lang,
+        filter_type: 'function',
+        value: fam ? `${f}:${fam}` : f,
+      });
+      showTable();
+    }
   };
   const pickCompany = (id: string) => {
     setCompany(company === id ? '' : id);
-    if (company !== id) showTable();
+    if (company !== id) {
+      trackEvent('jobs_filter_change', {
+        lang,
+        filter_type: 'company',
+        value: id,
+      });
+      showTable();
+    }
   };
   const clear = () => { setFn(''); setFamily(''); setCompany(''); setQuery(''); setLimit(PAGE); };
   const hasFilter = Boolean(fn || family || company || query);
@@ -238,8 +253,21 @@ export default function JobsExplorer({
           ))}
         </dl>
         <label className="flex cursor-pointer items-center gap-2 text-sm">
-          <input type="checkbox" checked={aiOnly} onChange={(e) => { setAiOnly(e.target.checked); setLimit(PAGE); }}
-                 className="h-4 w-4 accent-[var(--primary)]" />
+          <input
+            type="checkbox"
+            checked={aiOnly}
+            onChange={(e) => {
+              const checked = e.target.checked;
+              setAiOnly(checked);
+              setLimit(PAGE);
+              trackEvent('jobs_filter_change', {
+                lang,
+                filter_type: 'ai_only',
+                value: String(checked),
+              });
+            }}
+            className="h-4 w-4 accent-[var(--primary)]"
+          />
           {t.aiOnly}
         </label>
       </div>
@@ -319,7 +347,20 @@ export default function JobsExplorer({
                     <td className="whitespace-nowrap px-3 py-3 tabular-nums text-muted">{fmtShort(new Date(postedTime(j)).toISOString(), lang)}</td>
                     <td className="hidden whitespace-nowrap px-3 py-3 tabular-nums text-muted md:table-cell">{fmtShort(j.lastVerified, lang)}</td>
                     <td className="px-4 py-3 text-right">
-                      <a href={j.applyUrl} target="_blank" rel="noopener noreferrer" className="btn btn-sm">
+                      <a
+                        href={j.applyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() =>
+                          trackEvent('job_apply_click', {
+                            lang,
+                            company_id: j.companyId,
+                            category: j.category,
+                            is_ai: j.isAiRelated,
+                          })
+                        }
+                        className="btn btn-sm"
+                      >
                         {t.apply} <span aria-hidden>↗</span>
                       </a>
                     </td>

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { Lang } from '@/lib/types';
 import { getDict } from '@/lib/i18n';
+import { trackEvent } from '@/lib/analytics';
 import {
   buildDecisionOutcome,
   computeWeightedTotal,
@@ -315,6 +316,13 @@ export default function GoNoGoDrawer({
   };
 
   const triggerCoinFlip = () => {
+    trackEvent('gonogo_drawer_flip', {
+      lang,
+      event_id: event.id,
+      verdict: outcome.verdict,
+      score: outcome.total,
+      keyword_count: selectedIds.length,
+    });
     if (flipTimerRef.current != null) window.clearTimeout(flipTimerRef.current);
     const reduceMotion =
       typeof window !== 'undefined' &&
@@ -346,6 +354,14 @@ export default function GoNoGoDrawer({
     const next = finalChoice === choice ? null : choice;
     setFinalChoice(next);
     persistDecision(next);
+    trackEvent('gonogo_decision_saved', {
+      lang,
+      surface: 'drawer',
+      choice: next ?? 'cleared',
+      suggested_verdict: outcome.verdict,
+      score: outcome.total,
+      event_id: event.id,
+    });
   };
 
   const handleToggleAttended = () => {
@@ -371,6 +387,15 @@ export default function GoNoGoDrawer({
       setEventAttended(event.id, event.title, true);
     }
     setReflectionSaved(true);
+    trackEvent('gonogo_reflection_saved', {
+      lang,
+      surface: 'drawer',
+      event_id: event.id,
+      has_takeaway: Boolean(record.takeaway),
+      has_connection: Boolean(record.connection),
+      has_followup: Boolean(record.followUp),
+      energy: record.energy ?? 'none',
+    });
   };
 
   if (!open || !mounted) return null;
@@ -897,6 +922,14 @@ export default function GoNoGoDrawer({
                             href={event.url}
                             target="_blank"
                             rel="noopener noreferrer"
+                            onClick={() =>
+                              trackEvent('event_register_click', {
+                                lang,
+                                surface: 'gonogo_drawer',
+                                event_id: event.id,
+                                event_title: event.title.slice(0, 80),
+                              })
+                            }
                             className="link font-medium"
                           >
                             {t.openOfficial} ↗
