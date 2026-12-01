@@ -1,9 +1,10 @@
 # 状态
 
-最后更新：2026-11-30 · J7 的 MacBook Pro · Antigravity
+最后更新：2026-12-01 · Windows · Antigravity
 
 ## 下一步
 
+- 审阅并合并当前分支 `fix/hide-admin-link-add-ai-tinkerers` PR 到 `master` 触发 Vercel 正式发布，上线「隐藏页脚后台入口 + 收录 AI Tinkerers Singapore 活动源与活动」。
 - 审阅并合并 `feat/analytics-layer` PR（替代仅装包无埋点的 PR #9），然后在 Vercel Dashboard → `sgaievent` → **Analytics** 点击 **Enable** 开启访客/PV 统计。
 - 在 PostHog Cloud（免费 100 万事件/月）创建项目后，将 `NEXT_PUBLIC_POSTHOG_KEY`（及按区选填 `NEXT_PUBLIC_POSTHOG_HOST`）写入 Vercel 环境变量并触发一次 Redeploy，即可查看工具使用、外链转化漏斗与 Admin 导出次数。
 - 在手机浏览器实测 `https://sgaioasis.vercel.app/zh/admin`：选择任意日期范围（如 `11/28 – 12/5`），确认图 01 自动加载与网站一致的高清 2D 地图，点击「一键生成 N 张 1080×1440 PNG」后长按图片直接存相册；同时用手机扫码核实图 05 二维码跳转。
@@ -13,6 +14,10 @@
 - 下一阶段：按简历和目标岗位做私有的个人匹配。
 
 ## 已完成
+
+- 2026-12-01（Antigravity · 分支 `fix/hide-admin-link-add-ai-tinkerers`）：
+  - **移除公开后台入口**：从 `components/SiteFooter.tsx` 与 `lib/i18n.ts` 移除页脚「小红书导出后台 / XHS Export Admin」链接，并在 `app/[lang]/admin/page.tsx` 添加 `robots: { index: false, follow: false }`；保留 `/zh/admin` 与 `/en/admin` 直接域名路径访问。
+  - **新增活动来源与活动收录**：在 `data/sources.json` 加入 `AI Tinkerers Singapore`（`https://luma.com/ai-tinkerers-sg`，`cal-RJzlehiWa4JSyuL`），运行 `scripts/events_sync.py` 将 `Builder Show & Tell with Supabase and Temus`（`https://luma.com/lsp2rnhf`）同步写入 `data/events.json`。
 
 - 2026-11-30（Antigravity · 分支 `feat/analytics-layer`）：新增双层免费数据分析系统（待审阅合并）：
   - **底层架构**（`lib/analytics.ts` + `components/AnalyticsProvider.tsx` + `app/[lang]/layout.tsx` + `.env.example`）：接入 `@vercel/analytics/next`（Hobby 免费看全站访客数/PV/来源/国家/设备）+ `posthog-js`（免费 100 万事件/月，支撑自定义行为事件与漏斗分析；未配置 `NEXT_PUBLIC_POSTHOG_KEY` 时静默降级，`NEXT_PUBLIC_VERCEL_CUSTOM_EVENTS` 默认 `false` 避免 Hobby 端 403）。

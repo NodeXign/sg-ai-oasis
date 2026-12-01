@@ -1,35 +1,5 @@
 [
  {
-  "id": "evt-sGJ8EMPXA8hpGsX",
-  "title": "Claude for Enterprise: Scaling AI in Your Organisation",
-  "startAt": "2026-11-30T10:30:00.000Z",
-  "endAt": "2026-11-30T13:00:00.000Z",
-  "venue": "",
-  "address": "",
-  "lat": null,
-  "lng": null,
-  "url": "https://luma.com/ClaudesgXAws",
-  "coverImageUrl": "https://images.lumacdn.com/uploads/9e/ec926c91-c418-4d08-bbe6-2b600546c00f.png",
-  "organiser": "Claude SG Community",
-  "isFree": true,
-  "price": null,
-  "status": "sold_out",
-  "isOnline": false,
-  "tags": [
-   "business",
-   "Claude Singapore",
-   "enterprise",
-   "networking"
-  ],
-  "sourceIds": [
-   "claude-sg"
-  ],
-  "companyIds": [
-   "anthropic"
-  ],
-  "firstSeen": "2026-11-27"
- },
- {
   "id": "sginnovate-cybersg-connect-securing-connected-critical-infrastructure",
   "title": "CyberSG Connect: Securing Connected Critical Infrastructure",
   "startAt": "2026-12-01T06:30:00.000Z",
@@ -80,29 +50,6 @@
   ],
   "companyIds": [],
   "firstSeen": "2026-11-27"
- },
- {
-  "id": "evt-EGEvaHkVFiuEKv3",
-  "title": "Meetup - Open Weight AI Models by Practitioners for Real Business Tasks (Kimi, GLM, DeepSeek, MiniMax, etc) + Timelocks for AI Cybersecurity",
-  "startAt": "2026-12-01T10:00:00.000Z",
-  "endAt": "2026-12-01T12:00:00.000Z",
-  "venue": "",
-  "address": "",
-  "lat": null,
-  "lng": null,
-  "url": "https://luma.com/oldmvewn",
-  "coverImageUrl": "https://images.lumacdn.com/uploads/1y/8c8460ca-daed-4baf-896f-cfffe31a1855.jpg",
-  "organiser": "Technology + Agentic AI + Databases",
-  "isFree": true,
-  "price": null,
-  "status": "approval",
-  "isOnline": false,
-  "tags": [],
-  "sourceIds": [
-   "ai-at-singapore"
-  ],
-  "companyIds": [],
-  "firstSeen": "2026-11-22"
  },
  {
   "id": "evt-BOlBGC1ImDztsiF",
@@ -159,7 +106,7 @@
   "address": "",
   "lat": null,
   "lng": null,
-  "url": "https://luma.com/hpytnjb1",
+  "url": "https://luma.com/devinmeetupsg",
   "coverImageUrl": "https://images.lumacdn.com/uploads/zg/4c892f2b-fb6f-454f-b991-cfc978a75c6a.png",
   "organiser": "Devin Singapore Community",
   "isFree": true,
@@ -274,6 +221,29 @@
   "firstSeen": "2026-11-22"
  },
  {
+  "id": "evt-GYrJqi6MHSaN0rH",
+  "title": "Builder Show & Tell with Supabase and Temus",
+  "startAt": "2026-12-03T09:30:00.000Z",
+  "endAt": "2026-12-03T12:30:00.000Z",
+  "venue": "Temus",
+  "address": "Temus, 80 Pasir Panjang Rd, #22-81, Singapore 117372",
+  "lat": 1.2756022,
+  "lng": 103.800651,
+  "url": "https://luma.com/lsp2rnhf",
+  "coverImageUrl": "https://images.lumacdn.com/uploads/61/d651222f-fa60-4932-8587-f398461579f7.png",
+  "organiser": "AI Tinkerers Singapore",
+  "isFree": true,
+  "price": null,
+  "status": "approval",
+  "isOnline": false,
+  "tags": [],
+  "sourceIds": [
+   "ai-tinkerers-sg"
+  ],
+  "companyIds": [],
+  "firstSeen": "2026-12-01"
+ },
+ {
   "id": "evt-ArDBQuOVcHVl1RR",
   "title": "AI Supper Club Singapore: Reliability. Economics. Business Impact.",
   "startAt": "2026-12-03T11:00:00.000Z",
@@ -283,7 +253,7 @@
   "lat": 1.2782776999999999,
   "lng": 103.8507723,
   "url": "https://luma.com/3ssqs0cu",
-  "coverImageUrl": "https://images.lumacdn.com/uploads/99/7de32286-df8e-4ab9-bd11-15b145687ef8.png",
+  "coverImageUrl": "https://images.lumacdn.com/uploads/bk/1e553c9e-46e5-49eb-83ce-a73ec1c2a03c.png",
   "organiser": "AI SUPPER CLUB - by Look Beyond",
   "isFree": true,
   "price": null,
@@ -346,6 +316,29 @@
   "firstSeen": "2026-11-24"
  },
  {
+  "id": "evt-KqX6PDooCleaUI3",
+  "title": "Neural Networking: 2026 Wrapped",
+  "startAt": "2026-12-04T10:30:00.000Z",
+  "endAt": "2026-12-04T12:30:00.000Z",
+  "venue": "Lorong AI @ One-North",
+  "address": "Lorong AI @ One-North, 69 Ayer Rajah Cres., Singapore 139961",
+  "lat": 1.296139,
+  "lng": 103.786991,
+  "url": "https://luma.com/f2hd5mb4",
+  "coverImageUrl": "https://images.lumacdn.com/uploads/nn/55d21829-324b-458b-8ba3-1e14bd5d9293.png",
+  "organiser": "Lorong AI",
+  "isFree": true,
+  "price": null,
+  "status": "approval",
+  "isOnline": false,
+  "tags": [],
+  "sourceIds": [
+   "lorong-ai"
+  ],
+  "companyIds": [],
+  "firstSeen": "2026-12-01"
+ },
+ {
   "id": "evt-YE7FBB7D17JO37t",
   "title": "JustBuildLah with Gemini 4 for Everyone",
   "startAt": "2026-12-05T00:30:00.000Z",
@@ -402,6 +395,31 @@
    "anthropic"
   ],
   "firstSeen": "2026-11-27"
+ },
+ {
+  "id": "evt-NsvUUaMGfes9Y86",
+  "title": "Supabase Builder Day: Singapore × Codex Community",
+  "startAt": "2026-12-10T10:00:00.000Z",
+  "endAt": "2026-12-10T13:30:00.000Z",
+  "venue": "Lorong AI @ One-North",
+  "address": "Lorong AI @ One-North, 69 Ayer Rajah Cres., Level 3 Vidacity, Singapore 139961",
+  "lat": 1.2961669999999998,
+  "lng": 103.787009,
+  "url": "https://luma.com/supabase-builder-day-singapore",
+  "coverImageUrl": "https://images.lumacdn.com/api-uploads/o7/40afce40-3059-4ac6-8a87-d43ca063699b.png",
+  "organiser": "Supabase Community Events",
+  "isFree": true,
+  "price": null,
+  "status": "open",
+  "isOnline": false,
+  "tags": [],
+  "sourceIds": [
+   "luma-singapore"
+  ],
+  "companyIds": [
+   "openai"
+  ],
+  "firstSeen": "2026-12-01"
  },
  {
   "id": "evt-S98lv9sCenF6SQw",
