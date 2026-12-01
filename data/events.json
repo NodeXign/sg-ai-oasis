@@ -1,57 +1,5 @@
 [
  {
-  "id": "sginnovate-cybersg-connect-securing-connected-critical-infrastructure",
-  "title": "CyberSG Connect: Securing Connected Critical Infrastructure",
-  "startAt": "2026-12-01T06:30:00.000Z",
-  "endAt": null,
-  "venue": "32 Carpenter Street",
-  "address": "32 Carpenter Street, 059911",
-  "lat": null,
-  "lng": null,
-  "url": "https://www.sginnovate.com/event/cybersg-connect-securing-connected-critical-infrastructure",
-  "coverImageUrl": "https://central.sginnovate.com/assets/eventBanner/event-banner-2a6609ed-d267-4df5-84aa-33662ab57590.png",
-  "organiser": "SGInnovate",
-  "isFree": null,
-  "price": null,
-  "status": "open",
-  "isOnline": false,
-  "tags": [
-   "Artificial Intelligence",
-   "Cybersecurity",
-   "Internet-of-Things"
-  ],
-  "sourceIds": [
-   "sginnovate"
-  ],
-  "companyIds": [],
-  "firstSeen": "2026-11-27"
- },
- {
-  "id": "evt-9UaAQsNCyFTUR2l",
-  "title": "Do Different Models Learn the Same World?",
-  "startAt": "2026-12-01T07:00:00.000Z",
-  "endAt": "2026-12-01T09:00:00.000Z",
-  "venue": "Lorong AI @ One-North",
-  "address": "Lorong AI @ One-North, 69 Ayer Rajah Cres., Singapore 139961",
-  "lat": 1.296139,
-  "lng": 103.786991,
-  "url": "https://luma.com/4l1jvkqn",
-  "coverImageUrl": "https://images.lumacdn.com/event-covers/se/6129ae39-5ee5-4a95-9321-109438c55044.jpg",
-  "organiser": "Lorong AI",
-  "isFree": true,
-  "price": null,
-  "status": "approval",
-  "isOnline": false,
-  "tags": [
-   "Paper Club"
-  ],
-  "sourceIds": [
-   "lorong-ai"
-  ],
-  "companyIds": [],
-  "firstSeen": "2026-11-27"
- },
- {
   "id": "evt-BOlBGC1ImDztsiF",
   "title": "Bring Your Own Personal Agent",
   "startAt": "2026-12-01T10:30:00.000Z",
@@ -65,7 +13,7 @@
   "organiser": "/the-new-gtm",
   "isFree": true,
   "price": null,
-  "status": "approval",
+  "status": "sold_out",
   "isOnline": false,
   "tags": [],
   "sourceIds": [
@@ -209,7 +157,7 @@
   "organiser": "Singapore AI Safety Hub (SASH) Events",
   "isFree": true,
   "price": null,
-  "status": "approval",
+  "status": "sold_out",
   "isOnline": false,
   "tags": [],
   "sourceIds": [
@@ -365,6 +313,29 @@
   "firstSeen": "2026-11-22"
  },
  {
+  "id": "evt-4fTV776W7pyBl3y",
+  "title": "Demo Day: Moomoo x Qoder AI Trading Agent Challenge",
+  "startAt": "2026-12-08T08:00:00.000Z",
+  "endAt": "2026-12-08T10:00:00.000Z",
+  "venue": "",
+  "address": "",
+  "lat": null,
+  "lng": null,
+  "url": "https://luma.com/pn4qsmdm",
+  "coverImageUrl": "https://images.lumacdn.com/uploads/a2/5bb26c85-f52e-41a5-9595-607a7c7b9070.png",
+  "organiser": "Alibaba Cloud SG events",
+  "isFree": true,
+  "price": null,
+  "status": "approval",
+  "isOnline": false,
+  "tags": [],
+  "sourceIds": [
+   "ai-at-singapore"
+  ],
+  "companyIds": [],
+  "firstSeen": "2026-12-01"
+ },
+ {
   "id": "evt-GVGgTzF2xmBQris",
   "title": "Claude Code Setup & 101 Workshop",
   "startAt": "2026-12-09T10:30:00.000Z",
@@ -410,7 +381,7 @@
   "organiser": "Supabase Community Events",
   "isFree": true,
   "price": null,
-  "status": "open",
+  "status": "sold_out",
   "isOnline": false,
   "tags": [],
   "sourceIds": [
@@ -419,6 +390,52 @@
   "companyIds": [
    "openai"
   ],
+  "firstSeen": "2026-12-01"
+ },
+ {
+  "id": "evt-WSrtcPIZD9ESrD8",
+  "title": "Octen After Hours: AI Builders Drinks",
+  "startAt": "2026-12-10T10:30:00.000Z",
+  "endAt": "2026-12-10T14:00:00.000Z",
+  "venue": "",
+  "address": "",
+  "lat": null,
+  "lng": null,
+  "url": "https://luma.com/z8kfve7r",
+  "coverImageUrl": "https://images.lumacdn.com/api-uploads/dj/a6be44b8-5fa5-47c8-9839-e4ad8629bf56.png",
+  "organiser": "Octen AI",
+  "isFree": true,
+  "price": null,
+  "status": "approval",
+  "isOnline": false,
+  "tags": [],
+  "sourceIds": [
+   "ai-at-singapore"
+  ],
+  "companyIds": [],
+  "firstSeen": "2026-12-01"
+ },
+ {
+  "id": "evt-FxRCDeAYRpVevOT",
+  "title": "Demo Day: QwenWork x Hashmeta AI One-Person Company (OPC) Hackathon",
+  "startAt": "2026-12-11T07:30:00.000Z",
+  "endAt": "2026-12-11T09:30:00.000Z",
+  "venue": "",
+  "address": "",
+  "lat": null,
+  "lng": null,
+  "url": "https://luma.com/5n1jql7l",
+  "coverImageUrl": "https://images.lumacdn.com/uploads/xv/6baf9db5-1dc1-4391-8741-6de35beb3921.png",
+  "organiser": "Alibaba Cloud SG events",
+  "isFree": true,
+  "price": null,
+  "status": "approval",
+  "isOnline": false,
+  "tags": [],
+  "sourceIds": [
+   "ai-at-singapore"
+  ],
+  "companyIds": [],
   "firstSeen": "2026-12-01"
  },
  {

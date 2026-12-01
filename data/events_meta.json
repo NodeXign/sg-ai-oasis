@@ -1,14 +1,14 @@
 {
-  "lastRun": "2026-12-01T11:59:49+08:00",
-  "events": 24,
+  "lastRun": "2026-12-01T19:28:26+08:00",
+  "events": 25,
   "linkedToCompanies": 6,
   "sources": {
     "ai-at-singapore": {
-      "listed": 14,
-      "kept": 11
+      "listed": 17,
+      "kept": 14
     },
     "luma-singapore": {
-      "listed": 25,
+      "listed": 24,
       "kept": 5
     },
     "gdg-singapore": {
@@ -25,15 +25,15 @@
     },
     "lorong-ai": {
       "listed": 5,
-      "kept": 3
+      "kept": 2
     },
     "claude-sg": {
       "listed": 1,
       "kept": 1
     },
     "sginnovate": {
-      "listed": 8,
-      "kept": 3
+      "listed": 7,
+      "kept": 2
     },
     "ai-tinkerers-sg": {
       "listed": 1,

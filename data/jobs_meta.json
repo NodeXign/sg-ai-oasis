@@ -1,10 +1,15 @@
 {
-  "lastRun": "2026-11-30T11:54:39+08:00",
+  "lastRun": "2026-12-01T19:28:16+08:00",
   "companies": 36,
-  "openJobs": 2078,
-  "aiRelatedOpenJobs": 460,
-  "new": 4,
-  "verified": 2069,
-  "closed": 2,
-  "failedCompanies": []
+  "openJobs": 2119,
+  "aiRelatedOpenJobs": 468,
+  "new": 46,
+  "verified": 1989,
+  "closed": 5,
+  "failedCompanies": [
+    {
+      "id": "cursor",
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    }
+  ]
 }
