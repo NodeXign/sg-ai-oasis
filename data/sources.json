@@ -78,5 +78,15 @@
     "aiFilter": true,
     "descEn": "SGInnovate's public upcoming events page. We keep Singapore/online deep-tech events matching AI topics.",
     "descZh": "SGInnovate 官方近期活动页。这里仅保留新加坡本地或线上、且主题与 AI 相关的深科技活动。"
+  },
+  {
+    "id": "ai-tinkerers-sg",
+    "name": "AI Tinkerers Singapore",
+    "kind": "luma-calendar",
+    "apiId": "cal-RJzlehiWa4JSyuL",
+    "url": "https://luma.com/ai-tinkerers-sg",
+    "aiFilter": false,
+    "descEn": "AI Tinkerers Singapore's official Luma calendar for hands-on AI builder demos, technical meetups, and show-and-tell sessions.",
+    "descZh": "AI Tinkerers Singapore 官方 Luma 日历，收录面向 AI 实践者与开发者的 Demo 演示、技术分享与 Show & Tell 聚会。"
   }
 ]

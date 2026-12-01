@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import type { Company, Lang } from '@/lib/types';
 import { getAdminEventsData } from '@/lib/events';
 import { getJobsData, openRolesByCompany } from '@/lib/jobs';
@@ -6,6 +7,10 @@ import SiteHeader from '@/components/SiteHeader';
 import XhsAdminStudio from '@/components/XhsAdminStudio';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 function sgtTodayYmd(): string {
   return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Singapore' });
