@@ -84,7 +84,7 @@ const zh = {
   },
   jobs: {
     title: '在招岗位',
-    lead: '跟踪的公司此刻在新加坡公开招聘的岗位。先从图谱里选一个职能或公司，再看下面的表格。',
+    lead: '跟踪的公司此刻在新加坡或全球远程（Remote Global）公开招聘的岗位。先从图谱里选一个职能或公司，再看下面的表格。',
     stats: { roles: '在招岗位', companies: '招聘公司', ai: 'AI 相关', fresh: '近 7 天发布' },
     byFunctionTitle: '按职能看',
     byFunctionLead: '每一行是一个职能，右边是这个职能里最常见的岗位名称。点击任意一项筛选表格。',
@@ -94,6 +94,7 @@ const zh = {
     root: '在招岗位',
     search: '搜索岗位或公司',
     aiOnly: '只看 AI 相关',
+    remoteGlobal: '全球远程',
     clear: '清除筛选',
     results: (n: number) => `${n} 个岗位`,
     col: { role: '岗位', company: '公司', fn: '职能', level: '级别', posted: '发布', verified: '核实', apply: '投递' },
@@ -438,7 +439,7 @@ const en: Dict = {
   },
   jobs: {
     title: 'Open roles',
-    lead: 'Roles that the companies we track are advertising in Singapore right now. Pick a function or a company in the maps, then read the table below.',
+    lead: 'Roles that the companies we track are advertising in Singapore or Remote (Global) right now. Pick a function or a company in the maps, then read the table below.',
     stats: { roles: 'Open roles', companies: 'Companies hiring', ai: 'AI-related', fresh: 'Posted in 7 days' },
     byFunctionTitle: 'By function',
     byFunctionLead: 'Each row is a function, followed by its most common role titles. Click any item to filter the table.',
@@ -448,6 +449,7 @@ const en: Dict = {
     root: 'Open roles',
     search: 'Search roles or companies',
     aiOnly: 'AI-related only',
+    remoteGlobal: 'Remote · Global',
     clear: 'Clear filters',
     results: (n: number) => `${n} ${n === 1 ? 'role' : 'roles'}`,
     col: { role: 'Role', company: 'Company', fn: 'Function', level: 'Level', posted: 'Posted', verified: 'Verified', apply: 'Apply' },

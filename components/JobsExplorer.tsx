@@ -12,6 +12,7 @@ const PAGE = 50;
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
 const postedTime = (j: Job) => new Date(j.postedAt || `${j.firstSeen}T00:00:00+08:00`).getTime();
+const isRemoteGlobal = (loc: string) => !/singapore|serangoon/i.test(loc) && /remote|global|worldwide|anywhere/i.test(loc);
 
 // ─── Graph 1: function → role titles (three-level tree) ───────
 const G = { width: 1040, row: 46, top: 24, rootX: 18, fnX: 232, leafX: 452, chipH: 26, chipGap: 8 };
@@ -199,7 +200,7 @@ export default function JobsExplorer({
     const q = query.trim().toLowerCase();
     return pool
       .filter((j) => (!fn || j.category === fn) && (!family || j.roleFamily === family) && (!company || j.companyId === company))
-      .filter((j) => !q || `${j.title} ${companyById[j.companyId]?.name ?? ''}`.toLowerCase().includes(q))
+      .filter((j) => !q || `${j.title} ${companyById[j.companyId]?.name ?? ''} ${j.location}`.toLowerCase().includes(q))
       .sort((a, b) => postedTime(b) - postedTime(a));
   }, [pool, fn, family, company, query, companyById]);
 
@@ -340,6 +341,7 @@ export default function JobsExplorer({
                     <td className="px-4 py-3">
                       <span className="font-medium leading-snug">{j.title}</span>
                       {j.isAiRelated && <span className="badge badge-primary ml-2 align-middle">AI</span>}
+                      {isRemoteGlobal(j.location) && <span className="badge ml-2 align-middle">{t.remoteGlobal}</span>}
                     </td>
                     <td className="whitespace-nowrap px-3 py-3">{companyById[j.companyId]?.name ?? j.companyId}</td>
                     <td className="hidden whitespace-nowrap px-3 py-3 text-muted lg:table-cell">{dict.fn[j.category]}</td>
