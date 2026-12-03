@@ -4,8 +4,8 @@ SG AI Oasis — daily job sync.
 
 For every company in data/companies.json, read its official public careers API
 (Greenhouse / Lever / Ashby / SmartRecruiters / Workday / Amazon Jobs / Google /
-Eightfold / WorkAtSea / ByteDance / Manus), keep roles located in Singapore,
-and merge them into data/jobs.json:
+Eightfold / WorkAtSea / ByteDance / Manus), keep roles located in Singapore or
+Remote (Global), and merge them into data/jobs.json:
 
   - new role          -> status "open", firstSeen = today
   - role still listed -> lastVerified = today
@@ -18,6 +18,8 @@ also upserted to Supabase. Standard library only.
 
 Usage: python3 scripts/jobs_sync.py [--dry-run]
 """
+
+from __future__ import annotations
 
 import http.cookiejar
 import json
@@ -529,10 +531,23 @@ def linkedin_search_url(company: str, title: str) -> str:
 
 
 # ─── Merge ────────────────────────────────────────────────────
+SG_LOCATION_PATTERN = re.compile(r'\b(singapore|serangoon)\b', re.I)
+REMOTE_GLOBAL_PATTERN = re.compile(
+    r'\bremote\b.{0,12}\b(global|worldwide|anywhere)\b|'
+    r'\b(global|worldwide|anywhere)\b.{0,12}\bremote\b|'
+    r'\bworldwide\b',
+    re.I,
+)
+
+
+def is_eligible_location(location: str) -> bool:
+    return bool(SG_LOCATION_PATTERN.search(location) or REMOTE_GLOBAL_PATTERN.search(location))
+
+
 def fetch_company(company: dict):
     try:
         rows = READERS[company['ats']](company['atsToken'])
-        return company, [r for r in rows if 'singapore' in r['location'].lower()], None
+        return company, [r for r in rows if is_eligible_location(r['location'])], None
     except Exception as exc:  # network error, board moved, bad JSON
         return company, None, f'{type(exc).__name__}: {exc}'
 

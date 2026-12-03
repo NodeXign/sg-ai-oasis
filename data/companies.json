@@ -311,6 +311,25 @@
     "active": true
   },
   {
+    "id": "supabase",
+    "name": "Supabase",
+    "ats": "ashby",
+    "atsToken": "supabase",
+    "sector": "Data & AI Platform",
+    "aiFocus": "Open-source Postgres platform, pgvector, AI developer tooling",
+    "website": "https://supabase.com",
+    "careersUrl": "https://supabase.com/careers#positions",
+    "linkedinUrl": null,
+    "organizerIds": [
+      "supabase",
+      "supabase-singapore",
+      "supabase-sg"
+    ],
+    "seedSource": "ats-verified",
+    "conferences": [],
+    "active": true
+  },
+  {
     "id": "mongodb",
     "name": "MongoDB",
     "ats": "greenhouse",
@@ -489,6 +508,24 @@
     "careersUrl": "https://jobs.lever.co/palantir",
     "linkedinUrl": null,
     "organizerIds": [],
+    "seedSource": "ats-verified",
+    "conferences": [],
+    "active": true
+  },
+  {
+    "id": "temus",
+    "name": "Temus",
+    "ats": "greenhouse",
+    "atsToken": "temus",
+    "sector": "Consulting",
+    "aiFocus": "Digital transformation, AI & data engineering, Singapore HQ",
+    "website": "https://temus.com",
+    "careersUrl": "https://temus.com/careers/",
+    "linkedinUrl": null,
+    "organizerIds": [
+      "temus",
+      "temus-singapore"
+    ],
     "seedSource": "ats-verified",
     "conferences": [],
     "active": true
