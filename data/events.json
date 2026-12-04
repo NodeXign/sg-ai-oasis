@@ -1,54 +1,5 @@
 [
  {
-  "id": "evt-0xsm4QJL4eknu8P",
-  "title": "AI Masterclass: Going Global from Day One | Powered by Google for Startups",
-  "startAt": "2026-12-04T08:00:00.000Z",
-  "endAt": "2026-12-04T11:00:00.000Z",
-  "venue": "",
-  "address": "",
-  "lat": null,
-  "lng": null,
-  "url": "https://luma.com/eoe28qp5",
-  "coverImageUrl": "https://images.lumacdn.com/uploads/ri/6ace5ada-d889-4ff9-b1f1-ea296a388335.png",
-  "organiser": "B71 Singapore",
-  "isFree": true,
-  "price": null,
-  "status": "approval",
-  "isOnline": false,
-  "tags": [],
-  "sourceIds": [
-   "luma-singapore"
-  ],
-  "companyIds": [
-   "google"
-  ],
-  "firstSeen": "2026-11-22"
- },
- {
-  "id": "evt-CQEefUcdcv4pN0E",
-  "title": "Side Quest",
-  "startAt": "2026-12-04T08:00:00.000Z",
-  "endAt": "2026-12-04T10:30:00.000Z",
-  "venue": "Lorong AI @ One-North",
-  "address": "Lorong AI @ One-North, 69 Ayer Rajah Cres., Singapore 139961",
-  "lat": 1.296139,
-  "lng": 103.786991,
-  "url": "https://luma.com/uc2a3lb5",
-  "coverImageUrl": "https://images.lumacdn.com/uploads/e6/f79bdc7c-d5e1-4b4e-9f12-1a80d72e8eea.jpg",
-  "organiser": "Lorong AI",
-  "isFree": true,
-  "price": null,
-  "status": "approval",
-  "isOnline": false,
-  "tags": [],
-  "sourceIds": [
-   "ai-at-singapore",
-   "lorong-ai"
-  ],
-  "companyIds": [],
-  "firstSeen": "2026-11-24"
- },
- {
   "id": "evt-KqX6PDooCleaUI3",
   "title": "Neural Networking: 2026 Wrapped",
   "startAt": "2026-12-04T10:30:00.000Z",
@@ -426,7 +377,7 @@
   "lat": 1.2961669999999998,
   "lng": 103.787009,
   "url": "https://luma.com/8lkh4gy4",
-  "coverImageUrl": "https://images.lumacdn.com/uploads/i1/57f4db93-a453-4a6e-88fd-96f7a7aee1d7.png",
+  "coverImageUrl": "https://images.lumacdn.com/uploads/km/f8a4b5b8-5db4-44f8-9c10-ce6b136bc65e.png",
   "organiser": "Hebbian Robotics",
   "isFree": true,
   "price": null,
