@@ -1,28 +1,5 @@
 [
  {
-  "id": "evt-KqX6PDooCleaUI3",
-  "title": "Neural Networking: 2026 Wrapped",
-  "startAt": "2026-12-04T10:30:00.000Z",
-  "endAt": "2026-12-04T12:30:00.000Z",
-  "venue": "Lorong AI @ One-North",
-  "address": "Lorong AI @ One-North, 69 Ayer Rajah Cres., Singapore 139961",
-  "lat": 1.296139,
-  "lng": 103.786991,
-  "url": "https://luma.com/f2hd5mb4",
-  "coverImageUrl": "https://images.lumacdn.com/uploads/nn/55d21829-324b-458b-8ba3-1e14bd5d9293.png",
-  "organiser": "Lorong AI",
-  "isFree": true,
-  "price": null,
-  "status": "approval",
-  "isOnline": false,
-  "tags": [],
-  "sourceIds": [
-   "lorong-ai"
-  ],
-  "companyIds": [],
-  "firstSeen": "2026-12-01"
- },
- {
   "id": "evt-YE7FBB7D17JO37t",
   "title": "JustBuildLah with Gemini 4 for Everyone",
   "startAt": "2026-12-05T00:30:00.000Z",
