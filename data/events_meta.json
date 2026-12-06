@@ -1,14 +1,14 @@
 {
-  "lastRun": "2026-12-05T12:02:38+08:00",
+  "lastRun": "2026-12-06T11:41:01+08:00",
   "events": 17,
-  "linkedToCompanies": 5,
+  "linkedToCompanies": 4,
   "sources": {
     "ai-at-singapore": {
-      "listed": 11,
+      "listed": 10,
       "kept": 8
     },
     "luma-singapore": {
-      "listed": 33,
+      "listed": 32,
       "kept": 5
     },
     "gdg-singapore": {
@@ -36,7 +36,7 @@
       "kept": 1
     },
     "ai-tinkerers-sg": {
-      "listed": 0,
+      "listed": 1,
       "kept": 0
     }
   },

@@ -1,31 +1,5 @@
 [
  {
-  "id": "evt-YE7FBB7D17JO37t",
-  "title": "JustBuildLah with Gemini 4 for Everyone",
-  "startAt": "2026-12-05T00:30:00.000Z",
-  "endAt": "2026-12-05T10:30:00.000Z",
-  "venue": "",
-  "address": "",
-  "lat": null,
-  "lng": null,
-  "url": "https://luma.com/6k3jow8e",
-  "coverImageUrl": "https://images.lumacdn.com/uploads/xf/dbc9e2cb-0fb9-4bbb-8f72-d0f1cb95605d.png",
-  "organiser": "",
-  "isFree": true,
-  "price": null,
-  "status": "approval",
-  "isOnline": false,
-  "tags": [],
-  "sourceIds": [
-   "ai-at-singapore",
-   "luma-singapore"
-  ],
-  "companyIds": [
-   "google"
-  ],
-  "firstSeen": "2026-11-22"
- },
- {
   "id": "evt-FXGXBHlIpjoCqRZ",
   "title": "Beyond the Weights: Engineering Reliable Agents",
   "startAt": "2026-12-08T07:00:00.000Z",
@@ -227,10 +201,10 @@
   "title": "Women who AI: Show & Tell over Snacks & Stories",
   "startAt": "2026-12-11T11:00:00.000Z",
   "endAt": "2026-12-11T13:00:00.000Z",
-  "venue": "Chapters @ Maxwell",
-  "address": "Chapters @ Maxwell, 35 Kreta Ayer Rd, #02-01, Singapore 089000",
-  "lat": 1.2807476,
-  "lng": 103.8422744,
+  "venue": "",
+  "address": "",
+  "lat": null,
+  "lng": null,
   "url": "https://luma.com/oeg9u81i",
   "coverImageUrl": "https://images.lumacdn.com/uploads/kc/34be7c92-30b3-467f-bac5-18317c64c9a7.jpg",
   "organiser": "",
@@ -416,5 +390,28 @@
   ],
   "companyIds": [],
   "firstSeen": "2026-11-29"
+ },
+ {
+  "id": "evt-EGEvaHkVFiuEKv3",
+  "title": "Meetup - Open Weight AI Models by Practitioners for Real Business Tasks (Kimi, GLM, DeepSeek, MiniMax, etc) + Timelocks for AI Cybersecurity",
+  "startAt": "2027-01-19T10:00:00.000Z",
+  "endAt": "2027-01-19T12:00:00.000Z",
+  "venue": "",
+  "address": "",
+  "lat": null,
+  "lng": null,
+  "url": "https://luma.com/oldmvewn",
+  "coverImageUrl": "https://images.lumacdn.com/uploads/1y/8c8460ca-daed-4baf-896f-cfffe31a1855.jpg",
+  "organiser": "Technology + Agentic AI + Databases",
+  "isFree": true,
+  "price": null,
+  "status": "approval",
+  "isOnline": false,
+  "tags": [],
+  "sourceIds": [
+   "ai-at-singapore"
+  ],
+  "companyIds": [],
+  "firstSeen": "2026-12-06"
  }
 ]
