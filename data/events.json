@@ -13,7 +13,7 @@
   "organiser": "Lorong AI",
   "isFree": true,
   "price": null,
-  "status": "approval",
+  "status": "sold_out",
   "isOnline": false,
   "tags": [],
   "sourceIds": [
@@ -102,6 +102,31 @@
   "firstSeen": "2026-11-27"
  },
  {
+  "id": "evt-ICgGPQ3IzKOiUcp",
+  "title": "Satay & AI Agents with Faisal Masood - FDE at Langchain",
+  "startAt": "2026-12-09T11:00:00.000Z",
+  "endAt": "2026-12-09T13:00:00.000Z",
+  "venue": "Satay Street @ Lau Pa Sat",
+  "address": "Satay Street @ Lau Pa Sat, Boon Tat St, Singapore 068807",
+  "lat": 1.2802459,
+  "lng": 103.85017769999999,
+  "url": "https://luma.com/87y7531e",
+  "coverImageUrl": "https://images.lumacdn.com/uploads/se/c7e2d1ca-4b8a-4ad8-880e-2aef4717777d.png",
+  "organiser": "AI Tinkerers Singapore",
+  "isFree": true,
+  "price": null,
+  "status": "open",
+  "isOnline": false,
+  "tags": [],
+  "sourceIds": [
+   "ai-tinkerers-sg"
+  ],
+  "companyIds": [
+   "langchain"
+  ],
+  "firstSeen": "2026-12-07"
+ },
+ {
   "id": "evt-NsvUUaMGfes9Y86",
   "title": "Supabase Builder Day × Codex Community: Singapore",
   "startAt": "2026-12-10T10:00:00.000Z",
@@ -132,12 +157,12 @@
   "title": "Octen After Hours: AI Builders Drinks",
   "startAt": "2026-12-10T10:30:00.000Z",
   "endAt": "2026-12-10T14:00:00.000Z",
-  "venue": "",
-  "address": "",
-  "lat": null,
-  "lng": null,
+  "venue": "Your Mother’s House Singapore",
+  "address": "Your Mother’s House Singapore, 20 Keong Saik Rd., Singapore 089127",
+  "lat": 1.2800139,
+  "lng": 103.84167989999999,
   "url": "https://luma.com/z8kfve7r",
-  "coverImageUrl": "https://images.lumacdn.com/api-uploads/dj/a6be44b8-5fa5-47c8-9839-e4ad8629bf56.png",
+  "coverImageUrl": "https://images.lumacdn.com/api-uploads/2a/b2a8ff47-21ac-48e6-a747-4cbaec1bb3b9.png",
   "organiser": "Octen AI",
   "isFree": true,
   "price": null,
@@ -164,7 +189,7 @@
   "organiser": "Lorong AI",
   "isFree": true,
   "price": null,
-  "status": "approval",
+  "status": "sold_out",
   "isOnline": false,
   "tags": [],
   "sourceIds": [
