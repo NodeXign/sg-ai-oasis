@@ -83,7 +83,7 @@
   "organiser": "Claude SG Community",
   "isFree": true,
   "price": null,
-  "status": "approval",
+  "status": "sold_out",
   "isOnline": false,
   "tags": [
    "AI",
@@ -115,7 +115,7 @@
   "organiser": "AI Tinkerers Singapore",
   "isFree": true,
   "price": null,
-  "status": "open",
+  "status": "sold_out",
   "isOnline": false,
   "tags": [],
   "sourceIds": [
@@ -162,7 +162,7 @@
   "lat": 1.2800139,
   "lng": 103.84167989999999,
   "url": "https://luma.com/z8kfve7r",
-  "coverImageUrl": "https://images.lumacdn.com/api-uploads/2a/b2a8ff47-21ac-48e6-a747-4cbaec1bb3b9.png",
+  "coverImageUrl": "https://images.lumacdn.com/api-uploads/pm/3e4e1c9e-d8f8-47bd-89f3-ccca4390df9a.png",
   "organiser": "Octen AI",
   "isFree": true,
   "price": null,
@@ -220,6 +220,31 @@
   ],
   "companyIds": [],
   "firstSeen": "2026-12-01"
+ },
+ {
+  "id": "evt-vNIJZpKALYkvzA7",
+  "title": "Codex Community Meetup - Singapore",
+  "startAt": "2026-12-11T11:00:00.000Z",
+  "endAt": "2026-12-11T14:00:00.000Z",
+  "venue": "",
+  "address": "",
+  "lat": null,
+  "lng": null,
+  "url": "https://luma.com/smu-x-codexsg",
+  "coverImageUrl": "https://images.lumacdn.com/uploads/cj/a2636691-743f-4fa8-bc4e-43def51bbe3e.png",
+  "organiser": "Codex Community Events",
+  "isFree": true,
+  "price": null,
+  "status": "approval",
+  "isOnline": false,
+  "tags": [],
+  "sourceIds": [
+   "luma-singapore"
+  ],
+  "companyIds": [
+   "openai"
+  ],
+  "firstSeen": "2026-12-08"
  },
  {
   "id": "evt-S98lv9sCenF6SQw",
@@ -353,7 +378,7 @@
   "lat": 1.2961669999999998,
   "lng": 103.787009,
   "url": "https://luma.com/8lkh4gy4",
-  "coverImageUrl": "https://images.lumacdn.com/uploads/km/f8a4b5b8-5db4-44f8-9c10-ce6b136bc65e.png",
+  "coverImageUrl": "https://images.lumacdn.com/uploads/ln/bb081f3a-eaf9-4289-a6b2-30f703323bd4.png",
   "organiser": "Hebbian Robotics",
   "isFree": true,
   "price": null,
@@ -390,6 +415,29 @@
   ],
   "companyIds": [],
   "firstSeen": "2026-11-22"
+ },
+ {
+  "id": "evt-F6Z75Q6kbY9h58e",
+  "title": "The One About Agent Trajectories and Evaluation Design",
+  "startAt": "2027-01-06T07:00:00.000Z",
+  "endAt": "2027-01-06T09:00:00.000Z",
+  "venue": "Lorong AI @ One-North",
+  "address": "Lorong AI @ One-North, 69 Ayer Rajah Cres., Singapore 139961",
+  "lat": 1.296139,
+  "lng": 103.786991,
+  "url": "https://luma.com/3ydgs1c0",
+  "coverImageUrl": "https://images.lumacdn.com/event-covers/z3/b79dda64-61b1-40d5-a865-490604434a7b.png",
+  "organiser": "Lorong AI",
+  "isFree": true,
+  "price": null,
+  "status": "approval",
+  "isOnline": false,
+  "tags": [],
+  "sourceIds": [
+   "lorong-ai"
+  ],
+  "companyIds": [],
+  "firstSeen": "2026-12-08"
  },
  {
   "id": "evt-wohOXDLrVrQtMQD",
@@ -438,5 +486,53 @@
   ],
   "companyIds": [],
   "firstSeen": "2026-12-06"
+ },
+ {
+  "id": "evt-rEDmA5D1E11KHYk",
+  "title": "Builder Show & Tell with Langfuse",
+  "startAt": "2027-01-21T09:30:00.000Z",
+  "endAt": "2027-01-21T12:30:00.000Z",
+  "venue": "Temus",
+  "address": "Temus, 80 Pasir Panjang Rd, #22-81, Singapore 117372",
+  "lat": 1.2756022,
+  "lng": 103.800651,
+  "url": "https://luma.com/skl64qf9",
+  "coverImageUrl": "https://images.lumacdn.com/uploads/2t/1137333e-dd65-4c25-a877-8812e9da4c9c.png",
+  "organiser": "AI Tinkerers Singapore",
+  "isFree": true,
+  "price": null,
+  "status": "approval",
+  "isOnline": false,
+  "tags": [],
+  "sourceIds": [
+   "ai-tinkerers-sg"
+  ],
+  "companyIds": [],
+  "firstSeen": "2026-12-08"
+ },
+ {
+  "id": "sginnovate-silver-standard-designing-seniors-ai-era",
+  "title": "Silver Standard: Designing for Seniors in the AI Era",
+  "startAt": "2027-01-22T05:00:00.000Z",
+  "endAt": null,
+  "venue": "32 Carpenter Street",
+  "address": "32 Carpenter Street, 059911",
+  "lat": null,
+  "lng": null,
+  "url": "https://www.sginnovate.com/event/silver-standard-designing-seniors-ai-era",
+  "coverImageUrl": "https://central.sginnovate.com/assets/eventBanner/event-banner-0e8e923e-3d0d-4476-8bdc-cd4a42bb6a5b.png",
+  "organiser": "SGInnovate",
+  "isFree": null,
+  "price": null,
+  "status": "open",
+  "isOnline": false,
+  "tags": [
+   "Artificial Intelligence"
+  ],
+  "sourceIds": [
+   "sginnovate"
+  ],
+  "companyIds": [],
+  "firstSeen": "2026-12-08"
  }
 ]
