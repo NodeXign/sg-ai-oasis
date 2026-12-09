@@ -72,3 +72,48 @@ export interface Job {
   firstSeen: string;        // YYYY-MM-DD
   lastVerified: string;     // YYYY-MM-DD
 }
+
+export type EcosystemTrack = 'products' | 'communities';
+
+export interface EcosystemProduct {
+  id: string;
+  name: string;
+  categoryEn: string;
+  categoryZh: string;
+  summaryEn: string;
+  summaryZh: string;
+  url: string;
+  logoUrl?: string | null;
+  companyId?: string | null;
+  tags: string[];
+  hq?: string;
+  featured?: boolean;
+}
+
+export interface EcosystemCommunity {
+  id: string;
+  name: string;
+  kindEn: string;
+  kindZh: string;
+  summaryEn: string;
+  summaryZh: string;
+  url: string;
+  logoUrl?: string | null;
+  sourceId?: string | null;
+  founderName?: string | null;
+  founderRoleEn?: string | null;
+  founderRoleZh?: string | null;
+  founderUrl?: string | null;
+  collaborationTopicsEn: string[];
+  collaborationTopicsZh: string[];
+  partnerStatus: 'listed' | 'partner';
+  featured?: boolean;
+}
+
+export interface EnrichedEcosystemProduct extends EcosystemProduct {
+  openRolesCount: number;
+}
+
+export interface EnrichedEcosystemCommunity extends EcosystemCommunity {
+  upcomingEventsCount: number;
+}

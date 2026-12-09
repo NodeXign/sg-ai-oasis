@@ -15,7 +15,9 @@ export type AnalyticsEventName =
   | 'job_apply_click'
   | 'admin_export_render'
   | 'admin_export_download'
-  | 'admin_export_copy_caption';
+  | 'admin_export_copy_caption'
+  | 'ecosystem_track_change'
+  | 'ecosystem_item_click';
 
 export type AnalyticsProps = Record<string, string | number | boolean | null | undefined>;
 

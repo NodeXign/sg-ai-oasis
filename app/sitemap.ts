@@ -13,6 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/en/jobs', priority: 0.8 },
     { path: '/zh/gonogo', priority: 0.8 },
     { path: '/en/gonogo', priority: 0.7 },
+    { path: '/zh/ecosystem', priority: 0.8 },
+    { path: '/en/ecosystem', priority: 0.8 },
   ];
 
   return routes.map((r) => ({
