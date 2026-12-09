@@ -1,52 +1,5 @@
 [
  {
-  "id": "evt-FXGXBHlIpjoCqRZ",
-  "title": "Beyond the Weights: Engineering Reliable Agents",
-  "startAt": "2026-12-08T07:00:00.000Z",
-  "endAt": "2026-12-08T09:00:00.000Z",
-  "venue": "Lorong AI @ One-North",
-  "address": "Lorong AI @ One-North, 69 Ayer Rajah Cres., Singapore 139961",
-  "lat": 1.296139,
-  "lng": 103.786991,
-  "url": "https://luma.com/1aickzxg",
-  "coverImageUrl": "https://images.lumacdn.com/gallery-images/43/249caab2-d8da-4750-9b81-e3a2c7147ae8.png",
-  "organiser": "Lorong AI",
-  "isFree": true,
-  "price": null,
-  "status": "sold_out",
-  "isOnline": false,
-  "tags": [],
-  "sourceIds": [
-   "lorong-ai",
-   "luma-singapore"
-  ],
-  "companyIds": [],
-  "firstSeen": "2026-12-03"
- },
- {
-  "id": "evt-4fTV776W7pyBl3y",
-  "title": "Demo Day: Moomoo x Qoder AI Trading Agent Challenge",
-  "startAt": "2026-12-08T08:00:00.000Z",
-  "endAt": "2026-12-08T10:00:00.000Z",
-  "venue": "",
-  "address": "",
-  "lat": null,
-  "lng": null,
-  "url": "https://luma.com/pn4qsmdm",
-  "coverImageUrl": "https://images.lumacdn.com/uploads/a2/5bb26c85-f52e-41a5-9595-607a7c7b9070.png",
-  "organiser": "Alibaba Cloud SG events",
-  "isFree": true,
-  "price": null,
-  "status": "approval",
-  "isOnline": false,
-  "tags": [],
-  "sourceIds": [
-   "ai-at-singapore"
-  ],
-  "companyIds": [],
-  "firstSeen": "2026-12-01"
- },
- {
   "id": "evt-DkCPlcNPZ1yYA4O",
   "title": "The One About Local and Production-Scale LLM Inference",
   "startAt": "2026-12-09T07:00:00.000Z",
@@ -83,7 +36,7 @@
   "organiser": "Claude SG Community",
   "isFree": true,
   "price": null,
-  "status": "sold_out",
+  "status": "approval",
   "isOnline": false,
   "tags": [
    "AI",
@@ -140,7 +93,7 @@
   "organiser": "Supabase Community Events",
   "isFree": true,
   "price": null,
-  "status": "sold_out",
+  "status": "waitlist",
   "isOnline": false,
   "tags": [],
   "sourceIds": [
@@ -189,7 +142,7 @@
   "organiser": "Lorong AI",
   "isFree": true,
   "price": null,
-  "status": "sold_out",
+  "status": "waitlist",
   "isOnline": false,
   "tags": [],
   "sourceIds": [
@@ -407,7 +360,7 @@
   "organiser": "SQ Collective",
   "isFree": true,
   "price": null,
-  "status": "sold_out",
+  "status": "waitlist",
   "isOnline": false,
   "tags": [],
   "sourceIds": [
@@ -440,29 +393,75 @@
   "firstSeen": "2026-12-08"
  },
  {
-  "id": "evt-wohOXDLrVrQtMQD",
-  "title": "ANight: Meaty Dinner Prefs + Tech Showcase/Announcing (Open Submission) + Padel/Pickleball = 🥩🍖🍗 + 📢🖥️📽️ + 🏎️🏓🎾🏃‍♂️🏃‍♀️🎠",
-  "startAt": "2027-01-12T10:30:00.000Z",
-  "endAt": "2027-01-12T12:30:00.000Z",
-  "venue": "",
-  "address": "",
-  "lat": null,
-  "lng": null,
-  "url": "https://luma.com/2uddo5ne",
-  "coverImageUrl": "https://images.lumacdn.com/uploads/sw/a1700520-f587-4329-821e-f925b78507cf.jpg",
-  "organiser": "Technology + Agentic AI + Databases",
+  "id": "evt-UGlyBN0HcLHGSnS",
+  "title": "Establishing Singapore as a Leading Embodied AI Hub",
+  "startAt": "2027-01-07T07:00:00.000Z",
+  "endAt": "2027-01-07T08:30:00.000Z",
+  "venue": "Lorong AI @ One-North",
+  "address": "Lorong AI @ One-North, 69 Ayer Rajah Cres., Singapore 139961",
+  "lat": 1.296139,
+  "lng": 103.786991,
+  "url": "https://luma.com/qa7ifazz",
+  "coverImageUrl": "https://images.lumacdn.com/uploads/uk/147ac7cd-a923-4c11-a1f0-f3ecddb24a94.jpg",
+  "organiser": "Lorong AI",
   "isFree": true,
   "price": null,
-  "status": "approval",
+  "status": "open",
   "isOnline": false,
-  "tags": [
-   "Talk"
-  ],
+  "tags": [],
   "sourceIds": [
-   "ai-at-singapore"
+   "lorong-ai"
   ],
   "companyIds": [],
-  "firstSeen": "2026-11-29"
+  "firstSeen": "2026-12-09"
+ },
+ {
+  "id": "sginnovate-roast-my-techstack-12",
+  "title": "Roast My TechStack #12",
+  "startAt": "2027-01-07T10:30:00.000Z",
+  "endAt": null,
+  "venue": "32 Carpenter Street",
+  "address": "32 Carpenter Street, 059911",
+  "lat": null,
+  "lng": null,
+  "url": "https://www.sginnovate.com/event/roast-my-techstack-12",
+  "coverImageUrl": "https://central.sginnovate.com/assets/eventBanner/event-banner-7067284f-9cd8-490a-b41b-8e6fd99c0531.png",
+  "organiser": "SGInnovate",
+  "isFree": null,
+  "price": null,
+  "status": "open",
+  "isOnline": false,
+  "tags": [
+   "Artificial Intelligence"
+  ],
+  "sourceIds": [
+   "sginnovate"
+  ],
+  "companyIds": [],
+  "firstSeen": "2026-12-09"
+ },
+ {
+  "id": "evt-HUlvZDDftLcOgQU",
+  "title": "Beyond Data Scaling: A Probabilistic Robotics Perspective on AI-Powered Robots",
+  "startAt": "2027-01-14T07:00:00.000Z",
+  "endAt": "2027-01-14T08:30:00.000Z",
+  "venue": "Lorong AI @ One-North",
+  "address": "Lorong AI @ One-North, 69 Ayer Rajah Cres., Singapore 139961",
+  "lat": 1.296139,
+  "lng": 103.786991,
+  "url": "https://luma.com/bou4awhb",
+  "coverImageUrl": "https://images.lumacdn.com/uploads/uk/147ac7cd-a923-4c11-a1f0-f3ecddb24a94.jpg",
+  "organiser": "Lorong AI",
+  "isFree": true,
+  "price": null,
+  "status": "open",
+  "isOnline": false,
+  "tags": [],
+  "sourceIds": [
+   "lorong-ai"
+  ],
+  "companyIds": [],
+  "firstSeen": "2026-12-09"
  },
  {
   "id": "evt-EGEvaHkVFiuEKv3",
