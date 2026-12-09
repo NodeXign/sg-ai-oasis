@@ -30,6 +30,16 @@ Everything the site shows lives in `data/` and is refreshed daily by `.github/wo
 Both scripts use the Python standard library only and label data with keyword rules, with no LLM calls.
 `python3 scripts/weekly_jobs_report.py` writes the weekly report to `reports/`.
 
+## MCP, Public API & Agent Skill
+
+Community builders can connect agents directly to SG AI Oasis (strictly read-only, zero auth, stateless HTTP):
+
+- **Remote MCP Server (Streamable HTTP)**: `https://sgaioasis.vercel.app/api/mcp`
+- **OpenAPI 3.1 Spec (ChatGPT Actions / REST)**: `https://sgaioasis.vercel.app/api/openapi.json`
+- **Public REST API**: `/api/v1/events`, `/api/v1/jobs`, `/api/v1/hiring-hosts`, `/api/v1/gonogo`
+- **Agent Skill**: [`skills/sg-ai-oasis/SKILL.md`](skills/sg-ai-oasis/SKILL.md)
+- **Setup & Copy-Paste Configs**: [`docs/CONNECTORS.md`](docs/CONNECTORS.md)
+
 ## Supabase
 
 Run `supabase/migrations/001` to `003` in the SQL editor. With `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` set, `jobs_sync.py` also upserts companies and jobs. With `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` set, the jobs page reads from Supabase; otherwise it reads the JSON files. Events are read from JSON for now.
