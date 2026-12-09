@@ -365,11 +365,14 @@ export function evaluateEventRules(
   };
 }
 
-export function computeWeightedTotal(scores: DimensionScores): number {
+export function computeWeightedTotal(
+  scores: DimensionScores,
+  weights: Record<DimensionKey, number> = WEIGHTS,
+): number {
   return clamp(
-    scores.learning * WEIGHTS.learning +
-    scores.networking * WEIGHTS.networking +
-    scores.career * WEIGHTS.career,
+    scores.learning * weights.learning +
+    scores.networking * weights.networking +
+    scores.career * weights.career,
   );
 }
 
@@ -410,9 +413,10 @@ export function buildDecisionOutcome(
   scores: DimensionScores,
   ruleEval: RuleEvaluation,
   lang: Lang,
+  weights: Record<DimensionKey, number> = WEIGHTS,
 ): DecisionOutcome {
   const dict = getDict(lang).gonogo;
-  const total = computeWeightedTotal(scores);
+  const total = computeWeightedTotal(scores, weights);
   const verdict = verdictFromScore(total);
   const time = estimateTimeCommitment(event);
 
