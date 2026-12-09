@@ -34,6 +34,7 @@ Both scripts use the Python standard library only and label data with keyword ru
 
 Community builders can connect agents directly to SG AI Oasis (strictly read-only, zero auth, stateless HTTP):
 
+- **Community & Connector Page**: [`/en/community`](https://sgaioasis.vercel.app/en/community) · [`/zh/community`](https://sgaioasis.vercel.app/zh/community)
 - **Remote MCP Server (Streamable HTTP)**: `https://sgaioasis.vercel.app/api/mcp`
 - **OpenAPI 3.1 Spec (ChatGPT Actions / REST)**: `https://sgaioasis.vercel.app/api/openapi.json`
 - **Public REST API**: `/api/v1/events`, `/api/v1/jobs`, `/api/v1/hiring-hosts`, `/api/v1/gonogo`

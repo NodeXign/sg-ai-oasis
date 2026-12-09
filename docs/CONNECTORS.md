@@ -2,6 +2,7 @@
 
 SG AI Oasis exposes a **strictly read-only, zero-auth, stateless** interface so community builders can connect Claude, ChatGPT, Cursor, Codex, or custom bots directly to Singapore's live AI event & open-job graph.
 
+- **Interactive Community & Connector Page**: `https://sgaioasis.vercel.app/en/community` (`/zh/community`)
 - **Remote MCP Endpoint (Streamable HTTP / JSON-RPC 2.0)**: `https://sgaioasis.vercel.app/api/mcp`
 - **Public REST Base URL**: `https://sgaioasis.vercel.app/api/v1`
 - **OpenAPI 3.1 Spec**: `https://sgaioasis.vercel.app/api/openapi.json`

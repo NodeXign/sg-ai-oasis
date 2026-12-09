@@ -2,10 +2,10 @@ import Link from 'next/link';
 import type { Lang } from '@/lib/types';
 import { getDict } from '@/lib/i18n';
 
-type PageKey = 'home' | 'events' | 'jobs' | 'gonogo';
+type PageKey = 'home' | 'events' | 'jobs' | 'gonogo' | 'community';
 type ActiveKey = PageKey | 'admin';
-const PATH: Record<ActiveKey, string> = { home: '', events: '/events', jobs: '/jobs', gonogo: '/gonogo', admin: '/admin' };
-const NAV_KEYS: PageKey[] = ['home', 'events', 'jobs', 'gonogo'];
+const PATH: Record<ActiveKey, string> = { home: '', events: '/events', jobs: '/jobs', gonogo: '/gonogo', community: '/community', admin: '/admin' };
+const NAV_KEYS: PageKey[] = ['home', 'events', 'jobs', 'gonogo', 'community'];
 
 export default function SiteHeader({ lang, active }: { lang: Lang; active: ActiveKey }) {
   const t = getDict(lang);
