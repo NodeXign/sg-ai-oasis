@@ -1,87 +1,7 @@
 [
  {
-  "id": "evt-DkCPlcNPZ1yYA4O",
-  "title": "The One About Local and Production-Scale LLM Inference",
-  "startAt": "2026-12-09T07:00:00.000Z",
-  "endAt": "2026-12-09T09:00:00.000Z",
-  "venue": "Lorong AI @ One-North",
-  "address": "Lorong AI @ One-North, 69 Ayer Rajah Cres., Singapore 139961",
-  "lat": 1.296139,
-  "lng": 103.786991,
-  "url": "https://luma.com/o3kfon43",
-  "coverImageUrl": "https://images.lumacdn.com/event-covers/z3/b79dda64-61b1-40d5-a865-490604434a7b.png",
-  "organiser": "Lorong AI",
-  "isFree": true,
-  "price": null,
-  "status": "approval",
-  "isOnline": false,
-  "tags": [],
-  "sourceIds": [
-   "lorong-ai"
-  ],
-  "companyIds": [],
-  "firstSeen": "2026-12-04"
- },
- {
-  "id": "evt-GVGgTzF2xmBQris",
-  "title": "Claude Code Setup & 101 Workshop",
-  "startAt": "2026-12-09T10:30:00.000Z",
-  "endAt": "2026-12-09T13:30:00.000Z",
-  "venue": "",
-  "address": "",
-  "lat": null,
-  "lng": null,
-  "url": "https://luma.com/Claudecode101xLifelonglearning",
-  "coverImageUrl": "https://images.lumacdn.com/uploads/yd/4d6ddc77-1fc5-43db-b93a-0f68ce87a821.png",
-  "organiser": "Claude SG Community",
-  "isFree": true,
-  "price": null,
-  "status": "approval",
-  "isOnline": false,
-  "tags": [
-   "AI",
-   "Ai apps",
-   "Claude Code",
-   "Claude Singapore",
-   "Vibe coding",
-   "workshop"
-  ],
-  "sourceIds": [
-   "claude-sg"
-  ],
-  "companyIds": [
-   "anthropic"
-  ],
-  "firstSeen": "2026-11-27"
- },
- {
-  "id": "evt-ICgGPQ3IzKOiUcp",
-  "title": "Satay & AI Agents with Faisal Masood - FDE at Langchain",
-  "startAt": "2026-12-09T11:00:00.000Z",
-  "endAt": "2026-12-09T13:00:00.000Z",
-  "venue": "Satay Street @ Lau Pa Sat",
-  "address": "Satay Street @ Lau Pa Sat, Boon Tat St, Singapore 068807",
-  "lat": 1.2802459,
-  "lng": 103.85017769999999,
-  "url": "https://luma.com/87y7531e",
-  "coverImageUrl": "https://images.lumacdn.com/uploads/se/c7e2d1ca-4b8a-4ad8-880e-2aef4717777d.png",
-  "organiser": "AI Tinkerers Singapore",
-  "isFree": true,
-  "price": null,
-  "status": "sold_out",
-  "isOnline": false,
-  "tags": [],
-  "sourceIds": [
-   "ai-tinkerers-sg"
-  ],
-  "companyIds": [
-   "langchain"
-  ],
-  "firstSeen": "2026-12-07"
- },
- {
   "id": "evt-NsvUUaMGfes9Y86",
-  "title": "Supabase Builder Day × Codex Community: Singapore",
+  "title": "Supabase Builder Day x Codex Community x Stripe: Singapore",
   "startAt": "2026-12-10T10:00:00.000Z",
   "endAt": "2026-12-10T13:30:00.000Z",
   "venue": "Lorong AI @ One-North",
@@ -89,7 +9,7 @@
   "lat": 1.2961669999999998,
   "lng": 103.787009,
   "url": "https://luma.com/supabase-builder-day-singapore",
-  "coverImageUrl": "https://images.lumacdn.com/api-uploads/47/34319a9a-a623-4462-bd0f-4d1c8ad74372.png",
+  "coverImageUrl": "https://images.lumacdn.com/uploads/yt/c1900107-88c3-40fd-afc3-d95dc0ca5b23.png",
   "organiser": "Supabase Community Events",
   "isFree": true,
   "price": null,
@@ -97,11 +17,13 @@
   "isOnline": false,
   "tags": [],
   "sourceIds": [
+   "ai-at-singapore",
    "luma-singapore"
   ],
   "companyIds": [
    "openai",
-   "supabase"
+   "supabase",
+   "stripe"
   ],
   "firstSeen": "2026-12-01"
  },
@@ -146,6 +68,7 @@
   "isOnline": false,
   "tags": [],
   "sourceIds": [
+   "ai-at-singapore",
    "lorong-ai"
   ],
   "companyIds": [],
@@ -175,6 +98,29 @@
   "firstSeen": "2026-12-01"
  },
  {
+  "id": "evt-bEExAkqGGlvk4GE",
+  "title": "Fireside Chat with Maximillian Diez, Founder & CEO of Twenty Five Ventures",
+  "startAt": "2026-12-11T09:00:00.000Z",
+  "endAt": "2026-12-11T11:00:00.000Z",
+  "venue": "",
+  "address": "",
+  "lat": null,
+  "lng": null,
+  "url": "https://luma.com/9dre1g8j",
+  "coverImageUrl": "https://images.lumacdn.com/uploads/av/4d5ab173-e3d9-4f93-8172-b062d853a72a.png",
+  "organiser": "B71 Singapore",
+  "isFree": true,
+  "price": null,
+  "status": "waitlist",
+  "isOnline": false,
+  "tags": [],
+  "sourceIds": [
+   "ai-at-singapore"
+  ],
+  "companyIds": [],
+  "firstSeen": "2026-12-10"
+ },
+ {
   "id": "evt-vNIJZpKALYkvzA7",
   "title": "Codex Community Meetup - Singapore",
   "startAt": "2026-12-11T11:00:00.000Z",
@@ -200,6 +146,29 @@
   "firstSeen": "2026-12-08"
  },
  {
+  "id": "evt-sIZkXHH1cS4XVi9",
+  "title": "The Agent-Powered Business: A Leadership Dinner with Replit in Singapore",
+  "startAt": "2026-12-11T11:00:00.000Z",
+  "endAt": "2026-12-11T13:00:00.000Z",
+  "venue": "",
+  "address": "",
+  "lat": null,
+  "lng": null,
+  "url": "https://luma.com/p3d6xu69",
+  "coverImageUrl": "https://images.lumacdn.com/uploads/w8/35c82ec6-e449-4b65-80cf-774e97788f63.png",
+  "organiser": "Chemin AI",
+  "isFree": true,
+  "price": null,
+  "status": "approval",
+  "isOnline": false,
+  "tags": [],
+  "sourceIds": [
+   "ai-at-singapore"
+  ],
+  "companyIds": [],
+  "firstSeen": "2026-12-10"
+ },
+ {
   "id": "evt-S98lv9sCenF6SQw",
   "title": "Women who AI: Show & Tell over Snacks & Stories",
   "startAt": "2026-12-11T11:00:00.000Z",
@@ -213,7 +182,7 @@
   "organiser": "",
   "isFree": false,
   "price": "SGD 20",
-  "status": "sold_out",
+  "status": "waitlist",
   "isOnline": false,
   "tags": [],
   "sourceIds": [
@@ -232,7 +201,7 @@
   "lat": null,
   "lng": null,
   "url": "https://luma.com/26pn0mh3",
-  "coverImageUrl": "https://images.lumacdn.com/uploads/fu/40f345d9-792e-49c2-a686-17f3063e357b.jpg",
+  "coverImageUrl": "https://images.lumacdn.com/uploads/8b/a30c6d5e-0295-4e4e-b6df-99690e9689cf.jpg",
   "organiser": "MERRY SHIPMAS 🎄",
   "isFree": true,
   "price": null,
@@ -244,6 +213,54 @@
   ],
   "companyIds": [],
   "firstSeen": "2026-11-24"
+ },
+ {
+  "id": "evt-jx1ALCHkxrbuI4K",
+  "title": "《技术陷阱》：从工业革命到 AI 时代（下）",
+  "startAt": "2026-12-13T08:00:00.000Z",
+  "endAt": "2026-12-13T10:00:00.000Z",
+  "venue": "",
+  "address": "",
+  "lat": null,
+  "lng": null,
+  "url": "https://luma.com/s10psejz",
+  "coverImageUrl": "https://images.lumacdn.com/uploads/gw/604b3474-01ab-4098-94aa-e59971bfe85a.png",
+  "organiser": "",
+  "isFree": true,
+  "price": null,
+  "status": "approval",
+  "isOnline": false,
+  "tags": [],
+  "sourceIds": [
+   "ai-at-singapore"
+  ],
+  "companyIds": [],
+  "firstSeen": "2026-12-10"
+ },
+ {
+  "id": "sginnovate-muse-sg-meetup-3-edition",
+  "title": "Muse SG Meetup #3 Edition",
+  "startAt": "2026-12-14T10:00:00.000Z",
+  "endAt": null,
+  "venue": "32 Carpenter Street",
+  "address": "32 Carpenter Street, 059911",
+  "lat": null,
+  "lng": null,
+  "url": "https://www.sginnovate.com/event/muse-sg-meetup-3-edition",
+  "coverImageUrl": "https://central.sginnovate.com/assets/eventBanner/event-banner-4ef7f172-dfc0-447e-91f5-9538c4d32d27.png",
+  "organiser": "SGInnovate",
+  "isFree": null,
+  "price": null,
+  "status": "open",
+  "isOnline": false,
+  "tags": [
+   "Artificial Intelligence"
+  ],
+  "sourceIds": [
+   "sginnovate"
+  ],
+  "companyIds": [],
+  "firstSeen": "2026-12-10"
  },
  {
   "id": "sginnovate-div0-eoy-meetup",
@@ -339,6 +356,7 @@
   "isOnline": false,
   "tags": [],
   "sourceIds": [
+   "ai-at-singapore",
    "luma-singapore"
   ],
   "companyIds": [
@@ -387,6 +405,7 @@
   "isOnline": false,
   "tags": [],
   "sourceIds": [
+   "ai-at-singapore",
    "lorong-ai"
   ],
   "companyIds": [],
@@ -410,6 +429,7 @@
   "isOnline": false,
   "tags": [],
   "sourceIds": [
+   "ai-at-singapore",
    "lorong-ai"
   ],
   "companyIds": [],
@@ -458,10 +478,34 @@
   "isOnline": false,
   "tags": [],
   "sourceIds": [
+   "ai-at-singapore",
    "lorong-ai"
   ],
   "companyIds": [],
   "firstSeen": "2026-12-09"
+ },
+ {
+  "id": "evt-rEDmA5D1E11KHYk",
+  "title": "Builder Show & Tell with Langfuse",
+  "startAt": "2027-01-19T09:30:00.000Z",
+  "endAt": "2027-01-19T12:30:00.000Z",
+  "venue": "Temus",
+  "address": "Temus, 80 Pasir Panjang Rd, #22-81, Singapore 117372",
+  "lat": 1.2756022,
+  "lng": 103.800651,
+  "url": "https://luma.com/skl64qf9",
+  "coverImageUrl": "https://images.lumacdn.com/uploads/ig/dda0a751-e6da-4706-af3d-c684aa53d2cc.png",
+  "organiser": "AI Tinkerers Singapore",
+  "isFree": true,
+  "price": null,
+  "status": "approval",
+  "isOnline": false,
+  "tags": [],
+  "sourceIds": [
+   "ai-tinkerers-sg"
+  ],
+  "companyIds": [],
+  "firstSeen": "2026-12-08"
  },
  {
   "id": "evt-EGEvaHkVFiuEKv3",
@@ -485,29 +529,6 @@
   ],
   "companyIds": [],
   "firstSeen": "2026-12-06"
- },
- {
-  "id": "evt-rEDmA5D1E11KHYk",
-  "title": "Builder Show & Tell with Langfuse",
-  "startAt": "2027-01-21T09:30:00.000Z",
-  "endAt": "2027-01-21T12:30:00.000Z",
-  "venue": "Temus",
-  "address": "Temus, 80 Pasir Panjang Rd, #22-81, Singapore 117372",
-  "lat": 1.2756022,
-  "lng": 103.800651,
-  "url": "https://luma.com/skl64qf9",
-  "coverImageUrl": "https://images.lumacdn.com/uploads/2t/1137333e-dd65-4c25-a877-8812e9da4c9c.png",
-  "organiser": "AI Tinkerers Singapore",
-  "isFree": true,
-  "price": null,
-  "status": "approval",
-  "isOnline": false,
-  "tags": [],
-  "sourceIds": [
-   "ai-tinkerers-sg"
-  ],
-  "companyIds": [],
-  "firstSeen": "2026-12-08"
  },
  {
   "id": "sginnovate-silver-standard-designing-seniors-ai-era",
