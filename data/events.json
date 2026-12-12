@@ -1,76 +1,5 @@
 [
  {
-  "id": "evt-vNIJZpKALYkvzA7",
-  "title": "Codex Community Meetup - Singapore",
-  "startAt": "2026-12-11T11:00:00.000Z",
-  "endAt": "2026-12-11T14:00:00.000Z",
-  "venue": "",
-  "address": "",
-  "lat": null,
-  "lng": null,
-  "url": "https://luma.com/smu-x-codexsg",
-  "coverImageUrl": "https://images.lumacdn.com/uploads/cj/a2636691-743f-4fa8-bc4e-43def51bbe3e.png",
-  "organiser": "Codex Community Events",
-  "isFree": true,
-  "price": null,
-  "status": "approval",
-  "isOnline": false,
-  "tags": [],
-  "sourceIds": [
-   "luma-singapore"
-  ],
-  "companyIds": [
-   "openai"
-  ],
-  "firstSeen": "2026-12-08"
- },
- {
-  "id": "evt-sIZkXHH1cS4XVi9",
-  "title": "The Agent-Powered Business: A Leadership Dinner with Replit in Singapore",
-  "startAt": "2026-12-11T11:00:00.000Z",
-  "endAt": "2026-12-11T13:00:00.000Z",
-  "venue": "",
-  "address": "",
-  "lat": null,
-  "lng": null,
-  "url": "https://luma.com/p3d6xu69",
-  "coverImageUrl": "https://images.lumacdn.com/uploads/w8/35c82ec6-e449-4b65-80cf-774e97788f63.png",
-  "organiser": "Chemin AI",
-  "isFree": true,
-  "price": null,
-  "status": "approval",
-  "isOnline": false,
-  "tags": [],
-  "sourceIds": [
-   "ai-at-singapore"
-  ],
-  "companyIds": [],
-  "firstSeen": "2026-12-10"
- },
- {
-  "id": "evt-S98lv9sCenF6SQw",
-  "title": "Women who AI: Show & Tell over Snacks & Stories",
-  "startAt": "2026-12-11T11:00:00.000Z",
-  "endAt": "2026-12-11T13:00:00.000Z",
-  "venue": "",
-  "address": "",
-  "lat": null,
-  "lng": null,
-  "url": "https://luma.com/oeg9u81i",
-  "coverImageUrl": "https://images.lumacdn.com/uploads/kc/34be7c92-30b3-467f-bac5-18317c64c9a7.jpg",
-  "organiser": "",
-  "isFree": false,
-  "price": "SGD 20",
-  "status": "approval",
-  "isOnline": false,
-  "tags": [],
-  "sourceIds": [
-   "luma-singapore"
-  ],
-  "companyIds": [],
-  "firstSeen": "2026-11-26"
- },
- {
   "id": "evt-7KrdLibm9384q2k",
   "title": "Merry Shipmas | +U$10,000 in prizes | Online",
   "startAt": "2026-12-12T18:00:00.000Z",
@@ -80,7 +9,7 @@
   "lat": null,
   "lng": null,
   "url": "https://luma.com/26pn0mh3",
-  "coverImageUrl": "https://images.lumacdn.com/uploads/yy/ca95092a-adee-4492-a309-8a8712a3e16a.jpg",
+  "coverImageUrl": "https://images.lumacdn.com/uploads/iw/c64d1907-68fa-4359-9a39-f5c61aedd571.jpg",
   "organiser": "MERRY SHIPMAS 🎄",
   "isFree": true,
   "price": null,
