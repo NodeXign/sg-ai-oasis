@@ -1,28 +1,5 @@
 [
  {
-  "id": "evt-jx1ALCHkxrbuI4K",
-  "title": "《技术陷阱》：从工业革命到 AI 时代（下）",
-  "startAt": "2026-12-13T08:00:00.000Z",
-  "endAt": "2026-12-13T10:00:00.000Z",
-  "venue": "",
-  "address": "",
-  "lat": null,
-  "lng": null,
-  "url": "https://luma.com/s10psejz",
-  "coverImageUrl": "https://images.lumacdn.com/uploads/gw/604b3474-01ab-4098-94aa-e59971bfe85a.png",
-  "organiser": "",
-  "isFree": true,
-  "price": null,
-  "status": "approval",
-  "isOnline": false,
-  "tags": [],
-  "sourceIds": [
-   "ai-at-singapore"
-  ],
-  "companyIds": [],
-  "firstSeen": "2026-12-10"
- },
- {
   "id": "sginnovate-muse-sg-meetup-3-edition",
   "title": "Muse SG Meetup #3 Edition",
   "startAt": "2026-12-14T10:00:00.000Z",
@@ -73,6 +50,33 @@
   ],
   "companyIds": [],
   "firstSeen": "2026-11-27"
+ },
+ {
+  "id": "sginnovate-christmas-dinner-evening-appreciation",
+  "title": "🍱 Christmas Dinner : An Evening Of Appreciation ✨",
+  "startAt": "2026-12-15T10:00:00.000Z",
+  "endAt": null,
+  "venue": "32 Carpenter Street",
+  "address": "32 Carpenter Street, 059911",
+  "lat": null,
+  "lng": null,
+  "url": "https://www.sginnovate.com/event/christmas-dinner-evening-appreciation",
+  "coverImageUrl": "https://central.sginnovate.com/assets/eventBanner/event-banner-93d529df-69fc-4080-ac52-d1510cad1cb9.png",
+  "organiser": "SGInnovate",
+  "isFree": null,
+  "price": null,
+  "status": "open",
+  "isOnline": false,
+  "tags": [
+   "Artificial Intelligence",
+   "Blockchain",
+   "Internet-of-Things"
+  ],
+  "sourceIds": [
+   "sginnovate"
+  ],
+  "companyIds": [],
+  "firstSeen": "2026-12-14"
  },
  {
   "id": "evt-SuJ9TjP0ZOzeEmM",
@@ -410,5 +414,28 @@
   ],
   "companyIds": [],
   "firstSeen": "2026-12-08"
+ },
+ {
+  "id": "evt-9QqfTKFmnkL6MTq",
+  "title": "Builder Show & Tell with Qoder",
+  "startAt": "2027-01-28T09:30:00.000Z",
+  "endAt": "2027-01-28T12:30:00.000Z",
+  "venue": "",
+  "address": "",
+  "lat": null,
+  "lng": null,
+  "url": "https://luma.com/v187b00e",
+  "coverImageUrl": "https://images.lumacdn.com/uploads/om/2e3187eb-7461-46ff-8950-6247f1bc0ee7.png",
+  "organiser": "AI Tinkerers Singapore",
+  "isFree": true,
+  "price": null,
+  "status": "open",
+  "isOnline": false,
+  "tags": [],
+  "sourceIds": [
+   "ai-tinkerers-sg"
+  ],
+  "companyIds": [],
+  "firstSeen": "2026-12-14"
  }
 ]

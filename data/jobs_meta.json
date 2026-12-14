@@ -1,11 +1,11 @@
 {
-  "lastRun": "2026-12-13T17:53:09+08:00",
+  "lastRun": "2026-12-14T18:25:33+08:00",
   "companies": 38,
-  "openJobs": 2135,
-  "aiRelatedOpenJobs": 459,
-  "new": 1,
-  "verified": 1574,
-  "closed": 8,
+  "openJobs": 2159,
+  "aiRelatedOpenJobs": 463,
+  "new": 22,
+  "verified": 1974,
+  "closed": 0,
   "failedCompanies": [
     {
       "id": "cursor",
@@ -14,10 +14,6 @@
     {
       "id": "nvidia",
       "error": "HTTPError: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "id": "bytedance",
-      "error": "IncompleteRead: IncompleteRead(84569 bytes read)"
     },
     {
       "id": "tencent",
