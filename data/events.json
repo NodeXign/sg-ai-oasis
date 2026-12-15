@@ -1,107 +1,5 @@
 [
  {
-  "id": "sginnovate-muse-sg-meetup-3-edition",
-  "title": "Muse SG Meetup #3 Edition",
-  "startAt": "2026-12-14T10:00:00.000Z",
-  "endAt": null,
-  "venue": "32 Carpenter Street",
-  "address": "32 Carpenter Street, 059911",
-  "lat": null,
-  "lng": null,
-  "url": "https://www.sginnovate.com/event/muse-sg-meetup-3-edition",
-  "coverImageUrl": "https://central.sginnovate.com/assets/eventBanner/event-banner-4ef7f172-dfc0-447e-91f5-9538c4d32d27.png",
-  "organiser": "SGInnovate",
-  "isFree": null,
-  "price": null,
-  "status": "open",
-  "isOnline": false,
-  "tags": [
-   "Artificial Intelligence"
-  ],
-  "sourceIds": [
-   "sginnovate"
-  ],
-  "companyIds": [],
-  "firstSeen": "2026-12-10"
- },
- {
-  "id": "sginnovate-div0-eoy-meetup",
-  "title": "Div0 EOY Meetup",
-  "startAt": "2026-12-14T11:00:00.000Z",
-  "endAt": null,
-  "venue": "Red Hat Asia Pacific Pte Ltd",
-  "address": "Red Hat Asia Pacific Pte Ltd, 88 Market St, Level 45 CapitaSpring, Singapore, 048948",
-  "lat": null,
-  "lng": null,
-  "url": "https://www.sginnovate.com/event/div0-eoy-meetup",
-  "coverImageUrl": "https://central.sginnovate.com/assets/eventBanner/event-banner-e9d99ce5-b2b1-41e7-a8a6-5c94c26c9d60.png",
-  "organiser": "SGInnovate",
-  "isFree": null,
-  "price": null,
-  "status": "open",
-  "isOnline": false,
-  "tags": [
-   "Artificial Intelligence",
-   "Cybersecurity",
-   "Internet-of-Things"
-  ],
-  "sourceIds": [
-   "sginnovate"
-  ],
-  "companyIds": [],
-  "firstSeen": "2026-11-27"
- },
- {
-  "id": "sginnovate-christmas-dinner-evening-appreciation",
-  "title": "🍱 Christmas Dinner : An Evening Of Appreciation ✨",
-  "startAt": "2026-12-15T10:00:00.000Z",
-  "endAt": null,
-  "venue": "32 Carpenter Street",
-  "address": "32 Carpenter Street, 059911",
-  "lat": null,
-  "lng": null,
-  "url": "https://www.sginnovate.com/event/christmas-dinner-evening-appreciation",
-  "coverImageUrl": "https://central.sginnovate.com/assets/eventBanner/event-banner-93d529df-69fc-4080-ac52-d1510cad1cb9.png",
-  "organiser": "SGInnovate",
-  "isFree": null,
-  "price": null,
-  "status": "open",
-  "isOnline": false,
-  "tags": [
-   "Artificial Intelligence",
-   "Blockchain",
-   "Internet-of-Things"
-  ],
-  "sourceIds": [
-   "sginnovate"
-  ],
-  "companyIds": [],
-  "firstSeen": "2026-12-14"
- },
- {
-  "id": "evt-SuJ9TjP0ZOzeEmM",
-  "title": "Don't Drown! Working at the Speed of Agents",
-  "startAt": "2026-12-15T10:30:00.000Z",
-  "endAt": "2026-12-15T13:00:00.000Z",
-  "venue": "",
-  "address": "",
-  "lat": null,
-  "lng": null,
-  "url": "https://luma.com/133pmkt4",
-  "coverImageUrl": "https://images.lumacdn.com/api-uploads/6z/f5f6a17d-286f-45f8-89e7-2ce18b8bd23f.png",
-  "organiser": "",
-  "isFree": true,
-  "price": null,
-  "status": "waitlist",
-  "isOnline": false,
-  "tags": [],
-  "sourceIds": [
-   "luma-singapore"
-  ],
-  "companyIds": [],
-  "firstSeen": "2026-12-11"
- },
- {
   "id": "evt-U1SPHvLTSEq060y",
   "title": "Hermes AI Agent Night - OpenBuilder & Amazon Web Services",
   "startAt": "2026-12-16T10:00:00.000Z",
@@ -115,7 +13,7 @@
   "organiser": "",
   "isFree": true,
   "price": null,
-  "status": "waitlist",
+  "status": "approval",
   "isOnline": false,
   "tags": [],
   "sourceIds": [
@@ -437,5 +335,28 @@
   ],
   "companyIds": [],
   "firstSeen": "2026-12-14"
+ },
+ {
+  "id": "evt-NZsOHbTSYk6Fz3D",
+  "title": "METIS: Ready-to-Integrate Agentic Evals",
+  "startAt": "2027-01-29T06:00:00.000Z",
+  "endAt": "2027-01-29T09:00:00.000Z",
+  "venue": "Lorong AI @ One-North",
+  "address": "Lorong AI @ One-North, 69 Ayer Rajah Cres., Singapore 139961",
+  "lat": 1.296139,
+  "lng": 103.786991,
+  "url": "https://luma.com/nsm9gavz",
+  "coverImageUrl": "https://images.lumacdn.com/gallery-images/yl/35c06a9f-fe5b-4598-93de-bdde26f03157",
+  "organiser": "Lorong AI",
+  "isFree": true,
+  "price": null,
+  "status": "approval",
+  "isOnline": false,
+  "tags": [],
+  "sourceIds": [
+   "lorong-ai"
+  ],
+  "companyIds": [],
+  "firstSeen": "2026-12-16"
  }
 ]
