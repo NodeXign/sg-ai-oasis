@@ -1,31 +1,5 @@
 [
  {
-  "id": "evt-U1SPHvLTSEq060y",
-  "title": "Hermes AI Agent Night - OpenBuilder & Amazon Web Services",
-  "startAt": "2026-12-16T10:00:00.000Z",
-  "endAt": "2026-12-16T13:00:00.000Z",
-  "venue": "",
-  "address": "",
-  "lat": null,
-  "lng": null,
-  "url": "https://luma.com/3ytnlt4r",
-  "coverImageUrl": "https://images.lumacdn.com/uploads/ai/41579743-d3a2-49a7-8f32-570e9ad790e2.jpg",
-  "organiser": "",
-  "isFree": true,
-  "price": null,
-  "status": "approval",
-  "isOnline": false,
-  "tags": [],
-  "sourceIds": [
-   "ai-at-singapore",
-   "luma-singapore"
-  ],
-  "companyIds": [
-   "aws"
-  ],
-  "firstSeen": "2026-11-22"
- },
- {
   "id": "evt-1dNYtcwPiHeyzur",
   "title": "Vibe Coders Christmas Jam: feat. Base44",
   "startAt": "2026-12-18T11:00:00.000Z",
@@ -62,7 +36,7 @@
   "organiser": "Hebbian Robotics",
   "isFree": true,
   "price": null,
-  "status": "approval",
+  "status": "waitlist",
   "isOnline": false,
   "tags": [],
   "sourceIds": [
@@ -217,6 +191,29 @@
   ],
   "companyIds": [],
   "firstSeen": "2026-12-09"
+ },
+ {
+  "id": "evt-RrI54OYEVXu6FNJ",
+  "title": "n8n Asia Tour: Meet the n8n Team & Singapore Community Event",
+  "startAt": "2027-01-11T10:00:00.000Z",
+  "endAt": "2027-01-11T13:00:00.000Z",
+  "venue": "WeWork - Office Space & Coworking",
+  "address": "WeWork - Office Space & Coworking, 30 Raffles Pl, Singapore 048622",
+  "lat": 1.2841724,
+  "lng": 103.85193079999999,
+  "url": "https://luma.com/n8n-chj4",
+  "coverImageUrl": "https://images.lumacdn.com/uploads/vc/049962f7-d190-4aaf-bda4-c4e3f71fcbd0.jpg",
+  "organiser": "n8n Community Events",
+  "isFree": true,
+  "price": null,
+  "status": "waitlist",
+  "isOnline": false,
+  "tags": [],
+  "sourceIds": [
+   "luma-singapore"
+  ],
+  "companyIds": [],
+  "firstSeen": "2026-12-17"
  },
  {
   "id": "evt-HUlvZDDftLcOgQU",
