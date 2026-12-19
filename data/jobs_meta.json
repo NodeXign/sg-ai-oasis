@@ -1,23 +1,15 @@
 {
-  "lastRun": "2026-12-18T09:55:00+08:00",
+  "lastRun": "2026-12-19T09:51:04+08:00",
   "companies": 38,
-  "openJobs": 2153,
-  "aiRelatedOpenJobs": 457,
-  "new": 22,
-  "verified": 1976,
-  "closed": 17,
+  "openJobs": 2154,
+  "aiRelatedOpenJobs": 464,
+  "new": 24,
+  "verified": 2079,
+  "closed": 24,
   "failedCompanies": [
     {
       "id": "cursor",
       "error": "HTTPError: HTTP Error 404: Not Found"
-    },
-    {
-      "id": "nvidia",
-      "error": "HTTPError: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "id": "tencent",
-      "error": "HTTPError: HTTP Error 429: Too Many Requests"
     }
   ]
 }

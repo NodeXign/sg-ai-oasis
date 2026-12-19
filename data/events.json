@@ -1,28 +1,5 @@
 [
  {
-  "id": "evt-1dNYtcwPiHeyzur",
-  "title": "Vibe Coders Christmas Jam: feat. Base44",
-  "startAt": "2026-12-18T11:00:00.000Z",
-  "endAt": "2026-12-18T14:00:00.000Z",
-  "venue": "",
-  "address": "",
-  "lat": null,
-  "lng": null,
-  "url": "https://luma.com/xmasbase44",
-  "coverImageUrl": "https://images.lumacdn.com/uploads/ug/c387a802-59fd-4b2d-8c01-0b394235f520.png",
-  "organiser": "AI Builders",
-  "isFree": true,
-  "price": null,
-  "status": "approval",
-  "isOnline": false,
-  "tags": [],
-  "sourceIds": [
-   "luma-singapore"
-  ],
-  "companyIds": [],
-  "firstSeen": "2026-11-30"
- },
- {
   "id": "evt-dq84aBjlxAHFDH3",
   "title": "Physical AI Hackathon by Hebbian Robotics & OpenAI",
   "startAt": "2026-12-20T01:00:00.000Z",
@@ -207,7 +184,7 @@
   "organiser": "n8n Community Events",
   "isFree": true,
   "price": null,
-  "status": "open",
+  "status": "waitlist",
   "isOnline": false,
   "tags": [],
   "sourceIds": [
@@ -335,14 +312,14 @@
  {
   "id": "evt-rEDmA5D1E11KHYk",
   "title": "Builder Show & Tell with Langfuse",
-  "startAt": "2027-01-19T09:30:00.000Z",
-  "endAt": "2027-01-19T12:30:00.000Z",
+  "startAt": "2027-01-19T10:00:00.000Z",
+  "endAt": "2027-01-19T13:00:00.000Z",
   "venue": "Temus",
   "address": "Temus, 80 Pasir Panjang Rd, #22-81, Singapore 117372",
   "lat": 1.2756022,
   "lng": 103.800651,
   "url": "https://luma.com/skl64qf9",
-  "coverImageUrl": "https://images.lumacdn.com/uploads/ig/dda0a751-e6da-4706-af3d-c684aa53d2cc.png",
+  "coverImageUrl": "https://images.lumacdn.com/uploads/9e/8ae363ae-308c-4b2f-860a-75f984b09343.png",
   "organiser": "AI Tinkerers Singapore",
   "isFree": true,
   "price": null,
