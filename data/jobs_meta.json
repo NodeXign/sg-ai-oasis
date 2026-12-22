@@ -1,11 +1,11 @@
 {
-  "lastRun": "2026-12-21T09:47:21+08:00",
+  "lastRun": "2026-12-22T11:40:43+08:00",
   "companies": 38,
-  "openJobs": 2126,
-  "aiRelatedOpenJobs": 461,
-  "new": 0,
-  "verified": 1985,
-  "closed": 1,
+  "openJobs": 2149,
+  "aiRelatedOpenJobs": 465,
+  "new": 25,
+  "verified": 1951,
+  "closed": 3,
   "failedCompanies": [
     {
       "id": "cursor",
