@@ -1,141 +1,136 @@
-import Link from 'next/link';
 import type { Lang } from '@/lib/types';
-import { getDict } from '@/lib/i18n';
+import { fmtShort, getDict } from '@/lib/i18n';
 import { eventSources, getUpcomingEvents } from '@/lib/events';
 import { getJobsData, openRolesByCompany } from '@/lib/jobs';
 import SiteHeader from '@/components/SiteHeader';
+import CommunityGraphPanel, {
+  type CommunityBridge,
+  type CommunityCategory,
+  type CommunityGraphNode,
+} from '@/components/CommunityGraphPanel';
 import CommunityConnectorPanel from '@/components/CommunityConnectorPanel';
 
 export const revalidate = 1800;
+
+const SOURCE_META: Record<
+  string,
+  { shortName: string; monogram: string; category: CommunityCategory }
+> = {
+  'ai-tinkerers-sg': { shortName: 'AI Tinkerers SG', monogram: 'AT', category: 'builders' },
+  'lorong-ai': { shortName: 'Lorong AI', monogram: 'LA', category: 'hubs' },
+  'claude-sg': { shortName: 'Claude SG', monogram: 'CS', category: 'builders' },
+  'ai-at-singapore': { shortName: 'AI @ Singapore', monogram: 'SG', category: 'calendars' },
+  'gdg-singapore': { shortName: 'GDG Singapore', monogram: 'GDG', category: 'builders' },
+  'gdg-cloud-singapore': { shortName: 'GDG Cloud SG', monogram: 'GC', category: 'builders' },
+  'notion-singapore': { shortName: 'Notion SG', monogram: 'NS', category: 'hubs' },
+  sginnovate: { shortName: 'SGInnovate', monogram: 'SGI', category: 'hubs' },
+  'luma-singapore': { shortName: 'Luma · Singapore', monogram: 'LU', category: 'calendars' },
+};
+
+function makeFallbackMonogram(name: string): string {
+  const words = name.trim().split(/\s+/).filter(Boolean);
+  if (words.length >= 2) return `${words[0][0]}${words[1][0]}`.toUpperCase();
+  return name.slice(0, 2).toUpperCase();
+}
 
 export default async function CommunityPage({ params }: { params: { lang: Lang } }) {
   const lang = params.lang;
   const dict = getDict(lang);
   const t = dict.community;
-  const p = t.partners;
 
-  const [events, jobsData] = await Promise.all([getUpcomingEvents(7), getJobsData()]);
+  const [events7d, events30d, jobsData] = await Promise.all([
+    getUpcomingEvents(7),
+    getUpcomingEvents(30),
+    getJobsData(),
+  ]);
   const openRoles = openRolesByCompany(jobsData.jobs);
 
   const stats = [
-    { value: events.length, label: t.statEvents },
+    { value: events7d.length, label: t.statEvents },
     { value: jobsData.jobs.length, label: t.statJobs },
     { value: Object.keys(openRoles).length, label: t.statCompanies },
     { value: eventSources.length, label: t.statSources },
   ];
 
+  const sourceIds = new Set(eventSources.map((s) => s.id));
+
+  const graphNodes: CommunityGraphNode[] = eventSources.map((src) => {
+    const meta = SOURCE_META[src.id] ?? {
+      shortName: src.name,
+      monogram: makeFallbackMonogram(src.name),
+      category: 'calendars' as CommunityCategory,
+    };
+    const matched = events30d.filter((e) => e.sourceIds.includes(src.id));
+    return {
+      id: src.id,
+      name: src.name,
+      shortName: meta.shortName,
+      monogram: meta.monogram,
+      category: meta.category,
+      url: src.url,
+      avatarUrl: src.avatarUrl,
+      avatarFit: src.avatarFit ?? 'cover',
+      aiFilter: src.aiFilter,
+      desc: lang === 'zh' ? src.descZh : src.descEn,
+      upcomingCount: matched.length,
+      upcomingEvents: matched.slice(0, 3).map((e) => ({
+        id: e.id,
+        title: e.title,
+        dateLabel: fmtShort(e.startAt, lang),
+        url: e.url,
+        isFree: e.isFree,
+      })),
+    };
+  });
+
+  // Connect communities that share synced events inside the 30-day window
+  const bridgeCounts = new Map<string, number>();
+  events30d.forEach((ev) => {
+    const ids = Array.from(new Set(ev.sourceIds.filter((id) => sourceIds.has(id)))).sort();
+    for (let i = 0; i < ids.length; i += 1) {
+      for (let j = i + 1; j < ids.length; j += 1) {
+        const key = `${ids[i]}::${ids[j]}`;
+        bridgeCounts.set(key, (bridgeCounts.get(key) ?? 0) + 1);
+      }
+    }
+  });
+  const bridges: CommunityBridge[] = Array.from(bridgeCounts.entries()).map(([key, sharedCount]) => {
+    const [fromId, toId] = key.split('::');
+    return { fromId, toId, sharedCount };
+  });
+
   return (
     <>
       <SiteHeader lang={lang} active="community" />
-      <main>
-        {/* Hero */}
-        <section className="container-page pb-10 pt-12 sm:pb-12 sm:pt-16">
-          <p className="eyebrow">{t.eyebrow}</p>
-          <h1 className="h-display mt-3 max-w-3xl">{t.title}</h1>
-          <p className="mt-4 max-w-2xl text-base text-muted sm:text-[17px]">{t.lead}</p>
-          <div className="mt-7 flex flex-wrap gap-2.5">
-            <a href="#connector" className="btn btn-primary btn-lg">
-              {t.ctaConnector}
-            </a>
-            <a href="#partners" className="btn btn-lg">
-              {t.ctaPartners}
-            </a>
+      <main className="community-shell pb-14 pt-6 sm:pb-16 sm:pt-8">
+        {/* Compact Purpose-Clear Header */}
+        <section className="flex flex-col justify-between gap-4 border-b border-[var(--border)] pb-5 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            <p className="eyebrow">{t.eyebrow}</p>
+            <h1 className="mt-1.5 text-2xl font-semibold leading-tight tracking-[-0.025em] sm:text-3xl">
+              {t.title}
+            </h1>
+            <p className="mt-1.5 text-sm text-muted sm:text-[15px]">{t.lead}</p>
           </div>
-          <dl className="mt-9 grid max-w-3xl grid-cols-2 gap-4 border-t border-[var(--border)] pt-6 sm:grid-cols-4">
+          <dl className="grid shrink-0 grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-4">
             {stats.map((s) => (
               <div key={s.label}>
-                <dd className="text-2xl font-semibold tracking-tight tabular-nums sm:text-3xl">{s.value}</dd>
-                <dt className="mt-1 text-[13px] leading-snug text-muted">{s.label}</dt>
+                <dd className="text-lg font-semibold leading-none tracking-tight tabular-nums sm:text-xl">
+                  {s.value}
+                </dd>
+                <dt className="mt-1 text-[11px] leading-snug text-muted">{s.label}</dt>
               </div>
             ))}
           </dl>
         </section>
 
-        {/* Section 1: MCP / OpenAPI / Agent Skill Connector */}
-        <section id="connector" className="container-page scroll-mt-20">
-          <CommunityConnectorPanel lang={lang} />
-        </section>
-
-        {/* Section 2: Local AI Communities & Partnerships */}
-        <section id="partners" className="mt-16 scroll-mt-20 border-t border-[var(--border)] bg-[#fafafa] py-14 sm:mt-20 sm:py-16">
-          <div className="container-page">
-            <p className="eyebrow">{p.eyebrow}</p>
-            <h2 className="h-section mt-2 max-w-2xl">{p.title}</h2>
-            <p className="mt-2 max-w-2xl text-muted">{p.lead}</p>
-
-            {/* Knowledge Graph Preview Callout */}
-            <div className="mt-6 rounded-lg border border-dashed border-[#b8cefe] bg-[var(--primary-soft)]/50 px-4 py-3.5 text-[13px]">
-              <p className="font-semibold text-[var(--primary)]">{p.graphNoticeTitle}</p>
-              <p className="mt-0.5 text-[var(--foreground)]">{p.graphNoticeBody}</p>
-            </div>
-
-            {/* Two Tracks */}
-            <div className="mt-6 grid gap-4 md:grid-cols-2">
-              {p.tracks.map((track) => (
-                <div key={track.tag} className="card flex flex-col justify-between p-5">
-                  <div>
-                    <span className="badge badge-primary">{track.tag}</span>
-                    <h3 className="mt-3 text-base font-semibold">{track.title}</h3>
-                    <p className="mt-1.5 text-[13px] leading-relaxed text-muted">{track.body}</p>
-                  </div>
-                  <div className="mt-4 pt-2">
-                    <Link href={track.href} className="link text-[13px] font-medium">
-                      {track.cta}
-                    </Link>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Verified Open Community Calendars */}
-            <div className="mt-12">
-              <h3 className="text-base font-semibold">{p.sourcesTitle}</h3>
-              <p className="mt-1 max-w-2xl text-[13px] text-muted">{p.sourcesLead}</p>
-              <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {eventSources.map((src) => (
-                  <li key={src.id} className="card hover-card flex flex-col justify-between p-4">
-                    <div>
-                      <div className="flex items-start justify-between gap-2">
-                        <span className="text-sm font-semibold">{src.name}</span>
-                        <span className="badge badge-muted shrink-0">
-                          {src.aiFilter ? p.sourceAiLabel : p.sourceOpenLabel}
-                        </span>
-                      </div>
-                      <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
-                        {lang === 'zh' ? src.descZh : src.descEn}
-                      </p>
-                    </div>
-                    <div className="mt-3 pt-1">
-                      <a
-                        href={src.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="link text-xs font-medium"
-                      >
-                        {src.url.replace(/^https?:\/\//, '')} ↗
-                      </a>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Partner Onboarding Card */}
-            <div className="card mt-10 flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center">
-              <div className="max-w-2xl">
-                <h3 className="text-base font-semibold">{p.joinTitle}</h3>
-                <p className="mt-1 text-[13px] leading-relaxed text-muted">{p.joinBody}</p>
-                <p className="mt-2 text-xs text-muted">{p.disclaimer}</p>
-              </div>
-              <a
-                href={p.joinHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary shrink-0"
-              >
-                {p.joinBtn}
-              </a>
-            </div>
+        {/* Main 2/3 + 1/3 Split Workspace */}
+        <section className="mt-6 grid gap-5 lg:grid-cols-12 lg:items-start">
+          <div id="partners" className="min-w-0 scroll-mt-20 lg:col-span-8">
+            <CommunityGraphPanel lang={lang} nodes={graphNodes} bridges={bridges} />
+          </div>
+          <div id="connector" className="min-w-0 scroll-mt-20 lg:sticky lg:top-20 lg:col-span-4">
+            <CommunityConnectorPanel lang={lang} />
           </div>
         </section>
       </main>

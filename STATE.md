@@ -1,9 +1,10 @@
 # 状态
 
-最后更新：2026-12-01 · Windows · Antigravity
+最后更新：2026-12-22 · Windows · Antigravity
 
 ## 下一步
 
+- 审阅并合并分支 `feat/community-orbit-split-layout` PR 到 `master` 触发 Vercel 正式发布，上线新版 `/[lang]/community`（左侧 2/3 星轨社区知识图谱 + 9 个官方公开社区 Logo + 右侧 1/3 MCP / GPT Plugin / Gemini / Cursor & VS Code 快捷接入栏）、`/.well-known/ai-plugin.json` 与 6 工具 `/api/mcp`（含 `search`、`fetch`），并在合并后抽查线上 `/zh/community`、`/.well-known/ai-plugin.json`、`POST /api/mcp`。
 - 审阅并合并当前分支 `fix/hide-admin-link-add-ai-tinkerers` PR 到 `master` 触发 Vercel 正式发布，上线「隐藏页脚后台入口 + 收录 AI Tinkerers Singapore 活动源与活动」。
 - 审阅并合并 `feat/analytics-layer` PR（替代仅装包无埋点的 PR #9），然后在 Vercel Dashboard → `sgaievent` → **Analytics** 点击 **Enable** 开启访客/PV 统计。
 - 在 PostHog Cloud（免费 100 万事件/月）创建项目后，将 `NEXT_PUBLIC_POSTHOG_KEY`（及按区选填 `NEXT_PUBLIC_POSTHOG_HOST`）写入 Vercel 环境变量并触发一次 Redeploy，即可查看工具使用、外链转化漏斗与 Admin 导出次数。
@@ -14,6 +15,12 @@
 - 下一阶段：按简历和目标岗位做私有的个人匹配。
 
 ## 已完成
+
+- 2026-12-22（Antigravity · 分支 `feat/community-orbit-split-layout`）：
+  - **社区页重构为 2/3 + 1/3 左右分栏与星轨知识图谱**（`app/[lang]/community/page.tsx`、`components/CommunityGraphPanel.tsx`、`app/globals.css`、`lib/i18n.ts`）：参考 `aimap.social` 的斜椭圆星轨结构，保留 `#1257FD` 主色与浅色中性风格；中心 `SG AI Oasis` 双光环枢纽连接 `data/sources.json` 全部 9 个公开社区节点及 `+ 加入社区` 合作席位，支持分类筛选、共同活动连线高亮、底部详情检视区及移动端堆叠。
+  - **接入 9 个社区官方公开 Logo 与刷新脚本**（`data/sources.json`、`lib/types.ts`、`scripts/sync_source_avatars.py`）：全部取自 Luma Calendar API / Bevy Cloudinary / 官方站点（不抓 LinkedIn），失败自动回退字母徽章，并附 `--dry-run` 刷新脚本与授权替换说明。
+  - **扩展 MCP 至 GPT Plugin / ChatGPT `search`+`fetch` / Gemini / 一键直连**（`lib/public-api.ts`、`app/api/mcp/route.ts`、`app/.well-known/ai-plugin.json/route.ts`、`app/api/openapi.json/route.ts`、`public/sg-ai-oasis-icon.svg`、`components/CommunityConnectorPanel.tsx`、`docs/CONNECTORS.md`）：MCP 工具扩至 6 个（新增标准 `search`/`fetch`），补充 `/.well-known/ai-plugin.json` 与 `x-openai-isConsequential: false`；右侧栏增加 Cursor / VS Code 真一键深链、Claude / ChatGPT 复制直达及 Gemini CLI 配置 Tab。
+  - **验证通过**：`python scripts/sync_source_avatars.py --dry-run`、`npx.cmd tsc --noEmit`、`npm.cmd run build`（19/19 路由，含 `ƒ /.well-known/ai-plugin.json`）、本地生产冒烟测试（6 工具 / `search` / `fetch` / `ai-plugin.json` 全 200）及桌面浏览器实测（9/9 Logo 加载、MCP 测通 6 工具、Tab 无溢出）。
 
 - 2026-12-01（Antigravity · 分支 `fix/hide-admin-link-add-ai-tinkerers`）：
   - **移除公开后台入口**：从 `components/SiteFooter.tsx` 与 `lib/i18n.ts` 移除页脚「小红书导出后台 / XHS Export Admin」链接，并在 `app/[lang]/admin/page.tsx` 添加 `robots: { index: false, follow: false }`；保留 `/zh/admin` 与 `/en/admin` 直接域名路径访问。

@@ -7,7 +7,9 @@
     "url": "https://luma.com/sg-ai",
     "aiFilter": false,
     "descEn": "A community calendar on Luma. Anyone can submit an AI event in Singapore; we list every upcoming entry.",
-    "descZh": "Luma 上的社区日历，任何人都可以提交新加坡的 AI 活动。这里收录它的全部近期活动。"
+    "descZh": "Luma 上的社区日历，任何人都可以提交新加坡的 AI 活动。这里收录它的全部近期活动。",
+    "avatarUrl": "https://images.lumacdn.com/calendars/bj/ed9fc975-9aea-4f58-91a8-ab9fc2df06e6",
+    "avatarFit": "cover"
   },
   {
     "id": "luma-singapore",
@@ -17,7 +19,9 @@
     "url": "https://luma.com/singapore",
     "aiFilter": true,
     "descEn": "Luma's public city listing for Singapore. We keep only events whose title mentions AI topics.",
-    "descZh": "Luma 的新加坡城市公开列表。这里只保留标题里提到 AI 相关主题的活动。"
+    "descZh": "Luma 的新加坡城市公开列表。这里只保留标题里提到 AI 相关主题的活动。",
+    "avatarUrl": "https://luma.com/apple-touch-icon.png",
+    "avatarFit": "cover"
   },
   {
     "id": "gdg-singapore",
@@ -27,7 +31,9 @@
     "url": "https://gdg.community.dev/gdg-singapore/",
     "aiFilter": false,
     "descEn": "Google Developer Group Singapore's official Bevy chapter (DevFest, Google I/O Extended, Gemini & agent workshops).",
-    "descZh": "Google Developer Group Singapore 官方 Bevy 社区页，收录 DevFest、Google I/O Extended 与 Gemini / Agent 工作坊。"
+    "descZh": "Google Developer Group Singapore 官方 Bevy 社区页，收录 DevFest、Google I/O Extended 与 Gemini / Agent 工作坊。",
+    "avatarUrl": "https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2.0,f_auto,g_center,h_200,q_auto:good,w_200/v1/gcs/platform-data-goog/chapter_banners/GDG%20Logo%20-%20Redesign%202026_ZcAc3sq.jpg",
+    "avatarFit": "cover"
   },
   {
     "id": "gdg-cloud-singapore",
@@ -37,7 +43,9 @@
     "url": "https://gdg.community.dev/gdg-cloud-singapore/",
     "aiFilter": false,
     "descEn": "Google Developer Group Cloud Singapore's official Bevy chapter for cloud and AI practitioner events.",
-    "descZh": "GDG Cloud Singapore 官方 Bevy 社区页，收录新加坡云原生与 AI 实践活动。"
+    "descZh": "GDG Cloud Singapore 官方 Bevy 社区页，收录新加坡云原生与 AI 实践活动。",
+    "avatarUrl": "https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2.0,f_auto,g_center,h_192,q_auto:good,w_192/v1/gcs/platform-data-goog/contentbuilder/GDG_Bevy_Favicon_y29LtMy.png",
+    "avatarFit": "cover"
   },
   {
     "id": "notion-singapore",
@@ -47,7 +55,9 @@
     "url": "https://luma.com/notionsingapore",
     "aiFilter": false,
     "descEn": "Notion Singapore Community's official Luma calendar for workshops, build bars, and AI productivity meetups.",
-    "descZh": "Notion Singapore 官方社区 Luma 日历，收录工作坊、Build Bar 与 AI 效率聚会。"
+    "descZh": "Notion Singapore 官方社区 Luma 日历，收录工作坊、Build Bar 与 AI 效率聚会。",
+    "avatarUrl": "https://images.lumacdn.com/calendars/86/81b3818a-dab8-4dfb-b914-d7b557733647.png",
+    "avatarFit": "cover"
   },
   {
     "id": "lorong-ai",
@@ -57,7 +67,9 @@
     "url": "https://luma.com/lorong-ai",
     "aiFilter": false,
     "descEn": "Lorong AI's official Luma calendar (embedded on lorong.ai/events), hosting Singapore AI talks, demos, and hackathons at One-North.",
-    "descZh": "Lorong AI 官方 Luma 日历（与 lorong.ai/events 同步），收录 One-North 基地的高频 AI 分享、Demo 与黑客松。"
+    "descZh": "Lorong AI 官方 Luma 日历（与 lorong.ai/events 同步），收录 One-North 基地的高频 AI 分享、Demo 与黑客松。",
+    "avatarUrl": "https://images.lumacdn.com/uploads/24/b000c521-83dd-472e-a281-7faa5bbe504f.jpg",
+    "avatarFit": "cover"
   },
   {
     "id": "claude-sg",
@@ -67,7 +79,9 @@
     "url": "https://luma.com/claudesg",
     "aiFilter": false,
     "descEn": "Claude SG Community's official Luma calendar for Claude and Claude Code workshops in Singapore.",
-    "descZh": "Claude SG 社区 Luma 日历，收录新加坡的 Claude 与 Claude Code 实践工作坊。"
+    "descZh": "Claude SG 社区 Luma 日历，收录新加坡的 Claude 与 Claude Code 实践工作坊。",
+    "avatarUrl": "https://images.lumacdn.com/calendars/b1/cc90b966-8310-48e4-9075-1e8d7ad4d070.png",
+    "avatarFit": "cover"
   },
   {
     "id": "sginnovate",
@@ -77,7 +91,10 @@
     "url": "https://www.sginnovate.com/events",
     "aiFilter": true,
     "descEn": "SGInnovate's public upcoming events page. We keep Singapore/online deep-tech events matching AI topics.",
-    "descZh": "SGInnovate 官方近期活动页。这里仅保留新加坡本地或线上、且主题与 AI 相关的深科技活动。"
+    "descZh": "SGInnovate 官方近期活动页。这里仅保留新加坡本地或线上、且主题与 AI 相关的深科技活动。",
+    "avatarUrl": "https://www.sginnovate.com/themes/custom/sginnovate/images/brand-logo.png",
+    "avatarFit": "contain",
+    "avatarLocked": true
   },
   {
     "id": "ai-tinkerers-sg",
@@ -87,6 +104,9 @@
     "url": "https://luma.com/ai-tinkerers-sg",
     "aiFilter": false,
     "descEn": "AI Tinkerers Singapore's official Luma calendar for hands-on AI builder demos, technical meetups, and show-and-tell sessions.",
-    "descZh": "AI Tinkerers Singapore 官方 Luma 日历，收录面向 AI 实践者与开发者的 Demo 演示、技术分享与 Show & Tell 聚会。"
+    "descZh": "AI Tinkerers Singapore 官方 Luma 日历，收录面向 AI 实践者与开发者的 Demo 演示、技术分享与 Show & Tell 聚会。",
+    "avatarUrl": "https://images.aitinkerers.org/cdn-cgi/image/width=240,fit=scale-down,format=auto,quality=75/ai_tinkerers/logos/ai_tinkerers_-_singapore_laptop-sticker_190_c8bd19a77b5e9403522cd08f3037c7a7.png",
+    "avatarFit": "contain",
+    "avatarLocked": true
   }
 ]

@@ -37,6 +37,7 @@ export function GET() {
       '/api/v1/events': {
         get: {
           operationId: 'listUpcomingEvents',
+          'x-openai-isConsequential': false,
           summary: 'List upcoming AI events in Singapore',
           description:
             'Returns upcoming public Singapore AI events within the next `days` days (default 7, max 60), sorted chronologically, with MRT proximity and linked hiring companies.',
@@ -105,6 +106,7 @@ export function GET() {
       '/api/v1/jobs': {
         get: {
           operationId: 'searchJobs',
+          'x-openai-isConsequential': false,
           summary: 'Search open AI & tech jobs in Singapore and Remote Global',
           description:
             'Searches open roles verified from official company careers boards (Greenhouse, Lever, Ashby, etc.), preserving original job titles and direct application URLs.',
@@ -170,6 +172,7 @@ export function GET() {
       '/api/v1/hiring-hosts': {
         get: {
           operationId: 'listHiringHosts',
+          'x-openai-isConsequential': false,
           summary: 'List hiring companies showing up at upcoming Singapore AI events',
           description:
             'Joins upcoming Singapore AI events with companies actively hiring on SG AI Oasis, returning chronological event-company matches and sample open roles.',
@@ -208,6 +211,7 @@ export function GET() {
       '/api/v1/gonogo': {
         post: {
           operationId: 'evaluateEventGoNoGo',
+          'x-openai-isConsequential': false,
           summary: 'Deterministically score whether an upcoming event is worth attending (Go / Edge / Not Go)',
           description:
             'Runs the SG AI Oasis deterministic Go/No-Go rule engine across Learning, Networking, and Career Alignment dimensions, returning weighted total score, verdict (go | edge | not_go), time commitment estimate, and a reflective prompt.',

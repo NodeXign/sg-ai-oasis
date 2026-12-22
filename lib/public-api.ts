@@ -1,5 +1,5 @@
 import type { Company, Job, JobFunction, JobSeniority, Lang, SgEvent } from '@/lib/types';
-import { getUpcomingEvents, eventsLastRun, sgDayKey } from '@/lib/events';
+import { eventSources, getUpcomingEvents, eventsLastRun, sgDayKey } from '@/lib/events';
 import { getJobsData, openRolesByCompany } from '@/lib/jobs';
 import { resolveEventGeo } from '@/lib/sg-geo';
 import { getNearestMrt } from '@/lib/mrt-stations';
@@ -662,5 +662,198 @@ export async function evaluateEventGoNoGo(params: EvaluateGoNoGoParams) {
     },
     gonogoUrl: pubEvent.gonogoUrl,
     disclaimer: DISCLAIMER,
+  };
+}
+
+// ─── ChatGPT Remote MCP / Deep Research standard `search` & `fetch` ──────────
+export interface CatalogSearchResult {
+  id: string;
+  title: string;
+  url: string;
+}
+
+export async function searchPublicCatalog(
+  rawQuery: string,
+  limit = 15,
+): Promise<{ results: CatalogSearchResult[] }> {
+  const q = rawQuery.trim().toLowerCase();
+  const max = clampInt(limit, 1, 50, 15);
+  const [events, jobsData] = await Promise.all([getUpcomingEvents(30), getJobsData()]);
+  const companyById: Record<string, Company> = Object.fromEntries(
+    jobsData.companies.map((c) => [c.id, c]),
+  );
+
+  const results: CatalogSearchResult[] = [];
+
+  for (const ev of events) {
+    if (results.length >= max) break;
+    const companyNames = ev.companyIds.map((id) => companyById[id]?.name ?? id).join(' ');
+    const hay = `${ev.title} ${ev.organiser} ${ev.venue} ${ev.tags.join(' ')} ${companyNames}`.toLowerCase();
+    if (!q || hay.includes(q)) {
+      results.push({
+        id: `event:${ev.id}`,
+        title: `[Event] ${ev.title}`,
+        url: ev.url,
+      });
+    }
+  }
+
+  for (const src of eventSources) {
+    if (results.length >= max) break;
+    const hay = `${src.id} ${src.name} ${src.descEn} ${src.descZh}`.toLowerCase();
+    if (!q || hay.includes(q)) {
+      results.push({
+        id: `community:${src.id}`,
+        title: `[Community] ${src.name}`,
+        url: src.url,
+      });
+    }
+  }
+
+  if (q && results.length < max) {
+    for (const job of jobsData.jobs) {
+      if (results.length >= max) break;
+      const compName = companyById[job.companyId]?.name ?? job.companyId;
+      const hay = `${job.title} ${job.roleFamily} ${job.location} ${compName}`.toLowerCase();
+      if (hay.includes(q)) {
+        results.push({
+          id: `job:${job.id}`,
+          title: `[Job] ${job.title} — ${compName}`,
+          url: job.applyUrl,
+        });
+      }
+    }
+  }
+
+  return { results };
+}
+
+export async function fetchPublicRecord(rawId: string): Promise<{
+  id: string;
+  title: string;
+  text: string;
+  url: string;
+  metadata: Record<string, unknown>;
+}> {
+  const id = rawId.trim();
+  if (!id) {
+    throw new PublicApiError(400, 'Missing record id. Pass an id returned by the search tool.');
+  }
+
+  const [events, jobsData] = await Promise.all([getUpcomingEvents(60), getJobsData()]);
+  const openRoles = openRolesByCompany(jobsData.jobs);
+  const companyById: Record<string, Company> = Object.fromEntries(
+    jobsData.companies.map((c) => [c.id, c]),
+  );
+
+  // Community source lookup
+  if (id.startsWith('community:')) {
+    const srcId = id.slice('community:'.length);
+    const src = eventSources.find((s) => s.id === srcId);
+    if (!src) {
+      throw new PublicApiError(404, `Community source not found for id "${id}".`);
+    }
+    const upcoming = events.filter((e) => e.sourceIds.includes(src.id)).slice(0, 10);
+    const lines = [
+      `Community: ${src.name}`,
+      `Calendar URL: ${src.url}`,
+      `AI filter: ${src.aiFilter ? 'AI-filtered' : 'All upcoming events'}`,
+      `Description: ${src.descEn}`,
+      `Upcoming synced events (next 60 days): ${upcoming.length}`,
+      ...upcoming.map((e) => `- ${e.startAt} | ${e.title} | ${e.url}`),
+      '',
+      DISCLAIMER,
+    ];
+    return {
+      id: `community:${src.id}`,
+      title: src.name,
+      text: lines.join('\n'),
+      url: src.url,
+      metadata: {
+        kind: 'community',
+        sourceId: src.id,
+        aiFilter: src.aiFilter,
+        upcomingCount: upcoming.length,
+        hubUrl: `${SITE_URL}/en/community`,
+      },
+    };
+  }
+
+  // Open job lookup
+  if (id.startsWith('job:')) {
+    const jobId = id.slice('job:'.length);
+    const job = jobsData.jobs.find((j) => j.id === jobId);
+    if (!job) {
+      throw new PublicApiError(404, `Open job not found for id "${id}".`);
+    }
+    const comp = companyById[job.companyId];
+    const lines = [
+      `Role: ${job.title}`,
+      `Company: ${comp?.name ?? job.companyId}`,
+      `Location: ${job.location}`,
+      `Function: ${job.category}`,
+      `Seniority: ${job.seniority}`,
+      `AI-related: ${job.isAiRelated ? 'Yes' : 'No'}`,
+      `Last verified: ${job.lastVerified}`,
+      `Official apply URL: ${job.applyUrl}`,
+      '',
+      DISCLAIMER,
+    ];
+    return {
+      id: `job:${job.id}`,
+      title: `${job.title} — ${comp?.name ?? job.companyId}`,
+      text: lines.join('\n'),
+      url: job.applyUrl,
+      metadata: {
+        kind: 'job',
+        companyId: job.companyId,
+        companyName: comp?.name ?? job.companyId,
+        location: job.location,
+        category: job.category,
+        seniority: job.seniority,
+        isAiRelated: job.isAiRelated,
+        lastVerified: job.lastVerified,
+      },
+    };
+  }
+
+  // Event lookup (supports both `event:<id>` and bare `<id>`)
+  const eventId = id.startsWith('event:') ? id.slice('event:'.length) : id;
+  const ev = events.find((e) => e.id === eventId);
+  if (!ev) {
+    throw new PublicApiError(404, `Record not found for id "${id}".`);
+  }
+  const pubEvent = buildPublicEvent(ev, companyById, openRoles, 'en');
+  const hiringText =
+    pubEvent.hiringCompanies.length > 0
+      ? pubEvent.hiringCompanies.map((c) => `${c.name} (${c.openRoles} open roles)`).join(', ')
+      : 'None linked';
+  const lines = [
+    `Event: ${pubEvent.title}`,
+    `When: ${pubEvent.whenLabel}`,
+    `Venue: ${pubEvent.venue}`,
+    `Organiser: ${pubEvent.organiser || '—'}`,
+    `Status: ${pubEvent.status}`,
+    `Free: ${pubEvent.isFree === null ? 'Unknown' : pubEvent.isFree ? 'Yes' : pubEvent.price ?? 'Paid'}`,
+    `Linked hiring companies: ${hiringText}`,
+    `Official registration URL: ${pubEvent.url}`,
+    `Go/No-Go evaluator: ${pubEvent.gonogoUrl}`,
+    '',
+    DISCLAIMER,
+  ];
+  return {
+    id: `event:${pubEvent.id}`,
+    title: pubEvent.title,
+    text: lines.join('\n'),
+    url: pubEvent.url,
+    metadata: {
+      kind: 'event',
+      eventId: pubEvent.id,
+      startAt: pubEvent.startAt,
+      isOnline: pubEvent.isOnline,
+      isFree: pubEvent.isFree,
+      hiringCompanies: pubEvent.hiringCompanies,
+      gonogoUrl: pubEvent.gonogoUrl,
+    },
   };
 }
