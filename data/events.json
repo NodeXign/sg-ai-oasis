@@ -304,6 +304,31 @@
   "firstSeen": "2026-12-06"
  },
  {
+  "id": "evt-OQ8zxj0ZVpCswDW",
+  "title": "Hermes AI Agent Night - OpenBuilder & Google Deepmind",
+  "startAt": "2027-01-20T10:00:00.000Z",
+  "endAt": "2027-01-20T13:00:00.000Z",
+  "venue": "",
+  "address": "",
+  "lat": null,
+  "lng": null,
+  "url": "https://luma.com/zimn1vd3",
+  "coverImageUrl": "https://images.lumacdn.com/uploads/41/b83535fd-ea6d-4f36-b60e-cc11feff5547.jpg",
+  "organiser": "",
+  "isFree": true,
+  "price": null,
+  "status": "approval",
+  "isOnline": false,
+  "tags": [],
+  "sourceIds": [
+   "luma-singapore"
+  ],
+  "companyIds": [
+   "google"
+  ],
+  "firstSeen": "2026-12-24"
+ },
+ {
   "id": "evt-iCFSmT6SAD0E09P",
   "title": "AI Deployment Workshop: Securing AI in Healthcare",
   "startAt": "2027-01-21T01:30:00.000Z",
@@ -337,7 +362,7 @@
   "lat": null,
   "lng": null,
   "url": "https://luma.com/AI-Salon-Singapore-Jan-2027",
-  "coverImageUrl": "https://images.lumacdn.com/uploads/nx/f5913339-5f30-4d74-b3b1-a0c13f2bbbd5.png",
+  "coverImageUrl": "https://images.lumacdn.com/uploads/w6/a8a609da-acc1-473d-a03a-a1231c43150c.png",
   "organiser": "AI Salon (www.AiSalon.ai)",
   "isFree": true,
   "price": null,
