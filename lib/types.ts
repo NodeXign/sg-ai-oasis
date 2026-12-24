@@ -40,6 +40,9 @@ export interface EventSource {
   aiFilter: boolean;
   descEn: string;
   descZh: string;
+  avatarUrl?: string;
+  avatarFit?: 'cover' | 'contain';
+  avatarLocked?: boolean;
 }
 
 export type JobFunction =

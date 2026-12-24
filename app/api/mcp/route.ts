@@ -9,10 +9,12 @@ import {
   SITE_URL,
   clampInt,
   evaluateEventGoNoGo,
+  fetchPublicRecord,
   parseLang,
   queryHiringHosts,
   queryOpenJobs,
   queryUpcomingEvents,
+  searchPublicCatalog,
   type WeightInput,
 } from '@/lib/public-api';
 
@@ -245,6 +247,52 @@ const MCP_TOOLS: McpToolDef[] = [
       openWorldHint: false,
     },
   },
+  {
+    name: 'search',
+    title: 'Search SG AI Oasis Catalog (ChatGPT Compatible)',
+    description:
+      'Unified read-only search across upcoming Singapore AI events, indexed communities, and verified open jobs. Returns `{ results: [{ id, title, url }] }` compatible with ChatGPT remote MCP connectors and deep research.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        query: {
+          type: 'string',
+          description: 'Search query (e.g. "Claude", "Supabase", "AI Tinkerers", "agent").',
+        },
+      },
+      required: ['query'],
+      additionalProperties: false,
+    },
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
+  },
+  {
+    name: 'fetch',
+    title: 'Fetch SG AI Oasis Record (ChatGPT Compatible)',
+    description:
+      'Fetch full details for a single event, community, or open job ID returned by `search` (`event:<id>`, `community:<id>`, or `job:<id>`). Compatible with ChatGPT remote MCP connectors and deep research.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        id: {
+          type: 'string',
+          description: 'Exact record identifier returned by `search`.',
+        },
+      },
+      required: ['id'],
+      additionalProperties: false,
+    },
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
+  },
 ];
 
 type JsonRpcId = string | number | null;
@@ -345,6 +393,14 @@ async function handleToolCall(params: Record<string, unknown>) {
         });
         break;
       }
+
+      case 'search':
+        payload = await searchPublicCatalog(asString(args.query) ?? '');
+        break;
+
+      case 'fetch':
+        payload = await fetchPublicRecord(asString(args.id) ?? '');
+        break;
 
       default:
         throw new PublicApiError(400, `Unknown tool "${name}".`, {
@@ -447,6 +503,7 @@ export function GET() {
       transport: 'streamable-http-stateless',
       endpoint: `${SITE_URL}/api/mcp`,
       openapi: `${SITE_URL}/api/openapi.json`,
+      pluginManifest: `${SITE_URL}/.well-known/ai-plugin.json`,
       tools: MCP_TOOLS.map((t) => t.name),
     },
     {

@@ -6,31 +6,56 @@ SG AI Oasis exposes a **strictly read-only, zero-auth, stateless** interface so 
 - **Remote MCP Endpoint (Streamable HTTP / JSON-RPC 2.0)**: `https://sgaioasis.vercel.app/api/mcp`
 - **Public REST Base URL**: `https://sgaioasis.vercel.app/api/v1`
 - **OpenAPI 3.1 Spec**: `https://sgaioasis.vercel.app/api/openapi.json`
+- **GPT Plugin Manifest**: `https://sgaioasis.vercel.app/.well-known/ai-plugin.json`
 - **Open-Source Agent Skill**: [`skills/sg-ai-oasis/SKILL.md`](../skills/sg-ai-oasis/SKILL.md)
 
 ---
 
 ## 1. Claude Custom Connector (Web / Desktop)
 
-1. Open **Claude → Settings → Connectors → Add custom connector**.
+1. Open **Claude → Settings → Connectors → Add custom connector** (`https://claude.ai/settings/connectors`).
 2. Set:
    - **Name**: `SG AI Oasis`
    - **Remote MCP Server URL**: `https://sgaioasis.vercel.app/api/mcp`
    - **Authentication**: None / No OAuth required
-3. Enable the 4 read-only tools:
+3. Enable the 6 read-only tools:
    - `list_upcoming_events`
    - `search_jobs`
    - `list_hiring_hosts`
    - `evaluate_event_gonogo`
+   - `search` (ChatGPT remote MCP / Deep Research compatible)
+   - `fetch` (ChatGPT remote MCP / Deep Research compatible)
 
 ---
 
-## 2. Claude Code / Cursor / Codex (MCP Client Config)
+## 2. Cursor, VS Code, Claude Code & Gemini CLI
+
+### One-Click Deep Links (Cursor & VS Code)
+- **Cursor**: `cursor://anysphere.cursor-deeplink/mcp/install?name=sg-ai-oasis&config=eyJ1cmwiOiJodHRwczovL3NnYWlvYXNpcy52ZXJjZWwuYXBwL2FwaS9tY3AifQ%3D%3D`
+- **VS Code**: `vscode:mcp/install?%7B%22name%22%3A%22sg-ai-oasis%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fsgaioasis.vercel.app%2Fapi%2Fmcp%22%7D`
 
 ### Claude Code CLI
 
 ```bash
 claude mcp add --transport http sg-ai-oasis https://sgaioasis.vercel.app/api/mcp
+```
+
+### Gemini CLI / Antigravity
+
+```bash
+gemini mcp add --transport http sg-ai-oasis https://sgaioasis.vercel.app/api/mcp
+```
+
+Or add to `~/.gemini/settings.json`:
+
+```json
+{
+  "mcpServers": {
+    "sg-ai-oasis": {
+      "httpUrl": "https://sgaioasis.vercel.app/api/mcp"
+    }
+  }
+}
 ```
 
 ### Standard `mcpServers` JSON (Cursor, Windsurf, Claude Desktop, etc.)
@@ -48,13 +73,18 @@ claude mcp add --transport http sg-ai-oasis https://sgaioasis.vercel.app/api/mcp
 
 ---
 
-## 3. ChatGPT Custom GPT Actions (OpenAPI 3.1)
+## 3. ChatGPT Remote MCP Connector & Custom GPT Actions / Plugin
 
-1. Create or edit a Custom GPT in ChatGPT.
+### Option A: ChatGPT Remote MCP Connector (includes `search` & `fetch`)
+Connect `https://sgaioasis.vercel.app/api/mcp` as a custom MCP server in ChatGPT Connectors / Developer Mode (Authentication: None). The endpoint implements both domain tools and OpenAI's standard `search` / `fetch` read-only contract.
+
+### Option B: Custom GPT Actions / GPT Plugin Manifest
+1. Create or edit a Custom GPT at `https://chatgpt.com/gpts/editor`.
 2. Under **Actions → Import from URL**, paste:
    ```text
    https://sgaioasis.vercel.app/api/openapi.json
    ```
+   (All read-only operations are annotated with `x-openai-isConsequential: false`; a standard plugin manifest is also published at `https://sgaioasis.vercel.app/.well-known/ai-plugin.json`.)
 3. Set **Authentication** to **None**.
 4. Recommended instruction snippet for your GPT:
    > Always query SG AI Oasis endpoints for live Singapore AI events and verified open roles. Keep official event and job titles verbatim, include official registration/apply links, and remind users that attending an event does not guarantee a referral or interview.
