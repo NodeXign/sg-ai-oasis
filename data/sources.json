@@ -108,5 +108,47 @@
     "avatarUrl": "https://images.aitinkerers.org/cdn-cgi/image/width=240,fit=scale-down,format=auto,quality=75/ai_tinkerers/logos/ai_tinkerers_-_singapore_laptop-sticker_190_c8bd19a77b5e9403522cd08f3037c7a7.png",
     "avatarFit": "contain",
     "avatarLocked": true
+  },
+  {
+    "id": "eventbrite-sg-ai",
+    "name": "Eventbrite · Singapore AI",
+    "kind": "eventbrite-html",
+    "apiId": "singapore--singapore/ai",
+    "url": "https://www.eventbrite.sg/d/singapore--singapore/ai/",
+    "aiFilter": true,
+    "descEn": "Eventbrite's public Singapore AI listing. We sync upcoming pages and keep only AI/tech events with Singapore or online venues.",
+    "descZh": "Eventbrite 新加坡 AI 公开活动列表。每日自动抓取前几页并仅保留 AI / 科技主题的新加坡本地或线上活动。",
+    "avatarUrl": "https://www.eventbrite.sg/favicon.ico",
+    "avatarFit": "contain",
+    "avatarLocked": true
+  },
+  {
+    "id": "meetup-sg-ai",
+    "name": "Meetup · Singapore Tech & AI",
+    "kind": "meetup-html",
+    "apiId": "sg-tech-546",
+    "url": "https://www.meetup.com/find/?location=sg--singapore--Singapore&source=EVENTS&categoryId=546",
+    "extraUrls": [
+      "https://www.meetup.com/find/?keywords=AI&location=sg--singapore--Singapore&source=EVENTS"
+    ],
+    "aiFilter": true,
+    "descEn": "Meetup's public Singapore Tech category and AI keyword listings. We keep only events mentioning AI topics in Singapore or online.",
+    "descZh": "Meetup 新加坡科技分类与 AI 关键词公开活动列表，仅保留标题或标签包含 AI 主题的新加坡本地或线上活动。",
+    "avatarUrl": "https://www.meetup.com/favicon.ico",
+    "avatarFit": "contain",
+    "avatarLocked": true
+  },
+  {
+    "id": "peatix-sg-ai",
+    "name": "Peatix · Singapore AI",
+    "kind": "peatix-json",
+    "apiId": "AI",
+    "url": "https://peatix.com/search?lang=en&loc=Singapore&lat=1.2811865999999998&lng=103.8503404&q=AI",
+    "aiFilter": true,
+    "descEn": "Peatix's public Singapore AI event search feed. We keep upcoming AI/tech events in Singapore or online and leave TBA venues off the map.",
+    "descZh": "Peatix 新加坡 AI 公开搜索列表，收录近期 AI / 科技活动，未公布详细地址的场次不上地图。",
+    "avatarUrl": "https://peatix.com/apple-touch-icon.png",
+    "avatarFit": "contain",
+    "avatarLocked": true
   }
 ]

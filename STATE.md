@@ -16,6 +16,10 @@
 
 ## 已完成
 
+- 2026-12-27（Mac · Antigravity · 分支 `feat/add-eb-meetup-peatix-and-stay-sg-logo`）：
+  - **新增 3 个开放 AI 活动源并扩展 `scripts/events_sync.py`（纯标准库）**：接入 `Eventbrite · Singapore AI`（`eventbrite-html`，解析 `__SERVER_DATA__` / JSON-LD）、`Meetup · Singapore Tech & AI`（`meetup-html`，解析 `__NEXT_DATA__` Apollo 状态，同时覆盖 Tech 分类 `categoryId=546` 与 `keywords=AI`）、`Peatix · Singapore AI`（`peatix-json`，公开搜索 JSON）；均启用 `aiFilter: true`、剔除海外线下活动、TBA/隐藏地址保持 `lat/lng = null` 不上地图；同步在 `/community` 星轨图谱新增 3 个外环节点（共 12 个源）。
+  - **全站品牌 Logo 替换为「人在坡岛 / Stay SG」标志**：落盘 `public/stay-sg-logo.png`、128×128 透明方底图标 `public/stay-sg-icon-square.png` 与 `app/icon.png`（favicon）；更新 `SiteHeader.tsx`、社区星轨图谱中心枢纽 `CommunityGraphPanel.tsx` / `.orbit-hub`、`app/[lang]/layout.tsx` metadata 图标及 `/.well-known/ai-plugin.json`。
+
 - 2026-12-27（Mac · Antigravity · 分支 `feat/meta-muse-connector`）：
   - **新增 Meta Muse & Muse Code 接入标签页**（`lib/i18n.ts`、`components/CommunityConnectorPanel.tsx`、`docs/CONNECTORS.md`）：在 `/zh/community` 与 `/en/community` 的右侧 MCP 接入面板新增第 6 个 Tab「Meta Muse」（正好补齐 `grid-cols-3` 两行对称布局），内含方式 A「对话一键开通 Custom Connector 提示词 + 一键复制」与方式 B「Muse Code `~/.config/muse/settings.json` 配置（含 `schema_version: 1`）+ 一键复制」；同步更新 `CONNECTORS.md`（新增第 2 节并顺延章节编号）。
 

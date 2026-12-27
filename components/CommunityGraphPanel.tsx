@@ -55,6 +55,9 @@ const NODE_POSITIONS: Record<string, OrbitSlot> = {
   'notion-singapore': { x: 568, y: 78, orbit: 'outer' },
   sginnovate: { x: 806, y: 258, orbit: 'outer' },
   'luma-singapore': { x: 442, y: 488, orbit: 'outer' },
+  'eventbrite-sg-ai': { x: 168, y: 142, orbit: 'outer' },
+  'meetup-sg-ai': { x: 756, y: 130, orbit: 'outer' },
+  'peatix-sg-ai': { x: 196, y: 454, orbit: 'outer' },
 };
 
 const JOIN_SLOT: OrbitSlot = { x: 768, y: 476, orbit: 'outer' };
@@ -336,12 +339,11 @@ export default function CommunityGraphPanel({
             aria-pressed={selectedId === HUB_ID}
           >
             <span className="orbit-hub">
-              <span className="flex flex-col items-center leading-none">
-                <span className="text-[19px] font-bold tracking-tight">SG</span>
-                <span className="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-white/85">
-                  Oasis
-                </span>
-              </span>
+              <img
+                src="/stay-sg-logo.png"
+                alt="Stay SG · SG AI Oasis"
+                className="h-12 w-12 object-contain"
+              />
             </span>
             <span className="orbit-pill orbit-pill--hub">{g.hubName}</span>
           </button>

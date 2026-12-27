@@ -776,13 +776,14 @@ a:focus-visible, button:focus-visible {
   border-radius: 999px;
   display: grid;
   place-items: center;
-  background: var(--primary);
-  color: #ffffff;
-  border: 2.5px solid #ffffff;
+  background: #ffffff;
+  color: var(--foreground);
+  border: 2.5px solid var(--primary);
+  overflow: hidden;
   box-shadow:
     0 0 0 6px rgb(18 87 253 / 0.11),
     0 0 0 13px rgb(18 87 253 / 0.05),
-    0 10px 26px rgb(18 87 253 / 0.28);
+    0 10px 26px rgb(18 87 253 / 0.24);
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
 }
 .orbit-node:hover .orbit-hub,

@@ -20,6 +20,10 @@ export function generateMetadata({ params }: { params: { lang: string } }): Meta
     metadataBase: new URL('https://sgaioasis.vercel.app'),
     title: t.siteTitle,
     description: t.siteDescription,
+    icons: {
+      icon: '/stay-sg-icon-square.png',
+      apple: '/stay-sg-icon-square.png',
+    },
     keywords: [
       'SG AI Oasis',
       'Singapore AI events',
