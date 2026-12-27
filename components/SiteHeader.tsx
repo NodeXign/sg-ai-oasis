@@ -14,12 +14,14 @@ export default function SiteHeader({ lang, active }: { lang: Lang; active: Activ
     <header className="sticky top-0 z-[1000] border-b border-[var(--border)] bg-white/85 backdrop-blur">
       <div className="container-page flex h-14 items-center justify-between gap-2 sm:gap-3">
         <div className="flex min-w-0 items-center gap-2 sm:gap-6">
-          <Link href={`/${lang}`} className="flex shrink-0 items-center gap-2 text-[15px] font-semibold tracking-tight">
-            <img
-              src="/stay-sg-logo.png"
-              alt="Stay SG · SG AI Oasis"
-              className="h-7 w-auto shrink-0 object-contain sm:h-8"
-            />
+          <Link href={`/${lang}`} className="flex shrink-0 items-center gap-2.5 text-[15px] font-semibold tracking-tight">
+            <span className="grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-full border border-[#d4d4d4] bg-white p-1 shadow-[0_1px_2px_rgba(15,23,42,0.06)] sm:h-9 sm:w-9">
+              <img
+                src="/stay-sg-logo.png"
+                alt="Stay SG · SG AI Oasis"
+                className="h-full w-full object-contain"
+              />
+            </span>
             <span className="hidden sm:inline">AI Oasis</span>
           </Link>
           <nav className="no-scrollbar flex min-w-0 items-center gap-0 overflow-x-auto sm:gap-0.5" aria-label="Main">

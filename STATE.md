@@ -16,6 +16,9 @@
 
 ## 已完成
 
+- 2026-12-27（Mac · Antigravity · 分支 `fix/circular-stay-sg-logo`）：
+  - **Stay SG 品牌 Logo 改为圆形徽章框**：`SiteHeader.tsx` 为顶栏 Logo 增加圆形白底细边框容器（`h-8 w-8 sm:h-9 sm:w-9 rounded-full p-1`），消除偏大顶边问题；重制 256×256 抗锯齿圆形徽章 `public/stay-sg-icon-square.png` 与 `app/icon.png`。
+
 - 2026-12-27（Mac · Antigravity · 分支 `feat/add-eb-meetup-peatix-and-stay-sg-logo`）：
   - **新增 3 个开放 AI 活动源并扩展 `scripts/events_sync.py`（纯标准库）**：接入 `Eventbrite · Singapore AI`（`eventbrite-html`，解析 `__SERVER_DATA__` / JSON-LD）、`Meetup · Singapore Tech & AI`（`meetup-html`，解析 `__NEXT_DATA__` Apollo 状态，同时覆盖 Tech 分类 `categoryId=546` 与 `keywords=AI`）、`Peatix · Singapore AI`（`peatix-json`，公开搜索 JSON）；均启用 `aiFilter: true`、剔除海外线下活动、TBA/隐藏地址保持 `lat/lng = null` 不上地图；同步在 `/community` 星轨图谱新增 3 个外环节点（共 12 个源）。
   - **全站品牌 Logo 替换为「人在坡岛 / Stay SG」标志**：落盘 `public/stay-sg-logo.png`、128×128 透明方底图标 `public/stay-sg-icon-square.png` 与 `app/icon.png`（favicon）；更新 `SiteHeader.tsx`、社区星轨图谱中心枢纽 `CommunityGraphPanel.tsx` / `.orbit-hub`、`app/[lang]/layout.tsx` metadata 图标及 `/.well-known/ai-plugin.json`。
