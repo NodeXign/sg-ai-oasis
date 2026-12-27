@@ -12,6 +12,9 @@ export default function SiteFooter({ lang }: { lang: Lang }) {
           <p>{t.footer.disclaimer}</p>
         </div>
         <div className="flex shrink-0 items-center gap-4">
+          <Link className="link shrink-0" href={`/${lang}/about`}>
+            {t.footer.about}
+          </Link>
           <Link className="link shrink-0" href={`/${lang}/community`}>
             {t.footer.community}
           </Link>
