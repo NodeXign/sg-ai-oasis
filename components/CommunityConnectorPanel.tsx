@@ -4,8 +4,9 @@ import { useState } from 'react';
 import type { Lang } from '@/lib/types';
 import { getDict } from '@/lib/i18n';
 
-type ClientTabKey = 'claude' | 'chatgpt' | 'gemini' | 'cursor' | 'skill';
+type ClientTabKey = 'claude' | 'muse' | 'chatgpt' | 'gemini' | 'cursor' | 'skill';
 type ChatGptMode = 'mcp' | 'plugin';
+type CopiedKey = 'url' | 'snippet' | 'musePrompt' | 'museJson' | null;
 
 const MCP_URL = 'https://sgaioasis.vercel.app/api/mcp';
 const OPENAPI_URL = 'https://sgaioasis.vercel.app/api/openapi.json';
@@ -22,8 +23,19 @@ const VSCODE_DEEPLINK = `vscode:mcp/install?${encodeURIComponent(
   JSON.stringify({ name: 'sg-ai-oasis', type: 'http', url: MCP_URL }),
 )}`;
 
+const MUSE_CODE_SNIPPET = `{
+  "schema_version": 1,
+  "mcp_servers": {
+    "sg-ai-oasis": {
+      "transport": "streamable_http",
+      "url": "${MCP_URL}"
+    }
+  }
+}`;
+
 const TAB_SNIPPETS: Record<Exclude<ClientTabKey, 'chatgpt'>, string> = {
   claude: MCP_URL,
+  muse: MUSE_CODE_SNIPPET,
   gemini: `# Gemini CLI (writes ~/.gemini/settings.json)
 gemini mcp add --transport http sg-ai-oasis ${MCP_URL}
 
@@ -57,13 +69,13 @@ ${OPENAPI_URL}
 ${PLUGIN_MANIFEST_URL}`,
 };
 
-const TAB_ORDER: ClientTabKey[] = ['claude', 'chatgpt', 'gemini', 'cursor', 'skill'];
+const TAB_ORDER: ClientTabKey[] = ['claude', 'muse', 'chatgpt', 'gemini', 'cursor', 'skill'];
 
 export default function CommunityConnectorPanel({ lang }: { lang: Lang }) {
   const c = getDict(lang).community.connector;
   const [activeTab, setActiveTab] = useState<ClientTabKey>('claude');
   const [chatGptMode, setChatGptMode] = useState<ChatGptMode>('plugin');
-  const [copiedKey, setCopiedKey] = useState<'url' | 'snippet' | null>(null);
+  const [copiedKey, setCopiedKey] = useState<CopiedKey>(null);
   const [quickNotice, setQuickNotice] = useState<string | null>(null);
   const [testState, setTestState] = useState<{
     status: 'idle' | 'loading' | 'ok' | 'err';
@@ -92,7 +104,7 @@ export default function CommunityConnectorPanel({ lang }: { lang: Lang }) {
     }
   }
 
-  async function copyText(text: string, key: 'url' | 'snippet') {
+  async function copyText(text: string, key: Exclude<CopiedKey, null>) {
     await writeClipboard(text);
     setCopiedKey(key);
     window.setTimeout(() => {
@@ -220,7 +232,7 @@ export default function CommunityConnectorPanel({ lang }: { lang: Lang }) {
         )}
       </div>
 
-      {/* 5-Platform Client Setup Tabs */}
+      {/* 6-Platform Client Setup Tabs */}
       <div className="mt-4">
         <div
           className="tabs grid h-auto w-full grid-cols-3 gap-1 p-1"
@@ -251,65 +263,115 @@ export default function CommunityConnectorPanel({ lang }: { lang: Lang }) {
             {c.tabs[activeTab].note}
           </p>
 
-          {activeTab === 'chatgpt' && (
-            <div className="mt-2.5 flex gap-1.5">
-              <button
-                type="button"
-                onClick={() => setChatGptMode('plugin')}
-                className={`kw-chip !h-7 flex-1 justify-center !text-[11px] ${
-                  chatGptMode === 'plugin' ? 'kw-chip--selected' : ''
-                }`}
-              >
-                {c.tabs.chatgpt.modePlugin}
-              </button>
-              <button
-                type="button"
-                onClick={() => setChatGptMode('mcp')}
-                className={`kw-chip !h-7 flex-1 justify-center !text-[11px] ${
-                  chatGptMode === 'mcp' ? 'kw-chip--selected' : ''
-                }`}
-              >
-                {c.tabs.chatgpt.modeMcp}
-              </button>
+          {activeTab === 'muse' ? (
+            <div className="mt-3 space-y-2.5">
+              <div className="rounded-md border border-[var(--border)] bg-white p-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h4 className="text-xs font-semibold text-[var(--foreground)]">
+                    {c.museGuide.promptTitle}
+                  </h4>
+                  <button
+                    type="button"
+                    onClick={() => copyText(c.museGuide.promptText, 'musePrompt')}
+                    className="btn btn-primary btn-sm shrink-0 !h-7 !px-2.5 !text-xs"
+                  >
+                    {copiedKey === 'musePrompt' ? c.copied : c.museGuide.promptCopyBtn}
+                  </button>
+                </div>
+                <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
+                  {c.museGuide.promptDesc}
+                </p>
+                <pre className="mt-2 overflow-x-auto whitespace-pre-wrap rounded-md border border-[var(--border)] bg-[#fafafa] p-2.5 font-mono text-[11px] leading-relaxed text-[var(--foreground)]">
+                  <code>{c.museGuide.promptText}</code>
+                </pre>
+              </div>
+
+              <div className="rounded-md border border-[var(--border)] bg-white p-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h4 className="text-xs font-semibold text-[var(--foreground)]">
+                    {c.museGuide.jsonTitle}
+                  </h4>
+                  <button
+                    type="button"
+                    onClick={() => copyText(MUSE_CODE_SNIPPET, 'museJson')}
+                    className="btn btn-sm shrink-0 !h-7 !px-2.5 !text-xs"
+                  >
+                    {copiedKey === 'museJson' ? c.copied : c.museGuide.jsonCopyBtn}
+                  </button>
+                </div>
+                <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
+                  {c.museGuide.jsonDesc}
+                </p>
+                <pre className="mt-2 overflow-x-auto rounded-md border border-[var(--border)] bg-[#fafafa] p-2.5 font-mono text-[11px] leading-relaxed text-[var(--foreground)]">
+                  <code>{MUSE_CODE_SNIPPET}</code>
+                </pre>
+              </div>
             </div>
+          ) : (
+            <>
+              {activeTab === 'chatgpt' && (
+                <div className="mt-2.5 flex gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setChatGptMode('plugin')}
+                    className={`kw-chip !h-7 flex-1 justify-center !text-[11px] ${
+                      chatGptMode === 'plugin' ? 'kw-chip--selected' : ''
+                    }`}
+                  >
+                    {c.tabs.chatgpt.modePlugin}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setChatGptMode('mcp')}
+                    className={`kw-chip !h-7 flex-1 justify-center !text-[11px] ${
+                      chatGptMode === 'mcp' ? 'kw-chip--selected' : ''
+                    }`}
+                  >
+                    {c.tabs.chatgpt.modeMcp}
+                  </button>
+                </div>
+              )}
+
+              <pre className="mt-2.5 overflow-x-auto rounded-md border border-[var(--border)] bg-white p-2.5 font-mono text-[11px] leading-relaxed text-[var(--foreground)]">
+                <code>{activeSnippet}</code>
+              </pre>
+
+              <div className="mt-2.5 flex flex-col gap-1.5">
+                <button
+                  type="button"
+                  onClick={() =>
+                    copyText(
+                      activeTab === 'chatgpt' && chatGptMode === 'plugin'
+                        ? OPENAPI_URL
+                        : activeSnippet,
+                      'snippet',
+                    )
+                  }
+                  className="btn btn-sm w-full"
+                >
+                  {copiedKey === 'snippet' ? c.copied : c.copySnippet}
+                </button>
+                {activeTab === 'claude' && c.tabs.claude.actionLabel && (
+                  <button
+                    type="button"
+                    onClick={() => copyAndOpen(MCP_URL, CLAUDE_CONNECTORS_URL, 'Claude Connectors')}
+                    className="btn btn-primary btn-sm w-full"
+                  >
+                    {c.tabs.claude.actionLabel} ↗
+                  </button>
+                )}
+                {activeTab === 'chatgpt' && c.tabs.chatgpt.actionLabel && (
+                  <button
+                    type="button"
+                    onClick={() => copyAndOpen(OPENAPI_URL, CHATGPT_EDITOR_URL, 'ChatGPT GPT Editor')}
+                    className="btn btn-primary btn-sm w-full"
+                  >
+                    {c.tabs.chatgpt.actionLabel} ↗
+                  </button>
+                )}
+              </div>
+            </>
           )}
-
-          <pre className="mt-2.5 overflow-x-auto rounded-md border border-[var(--border)] bg-white p-2.5 font-mono text-[11px] leading-relaxed text-[var(--foreground)]">
-            <code>{activeSnippet}</code>
-          </pre>
-
-          <div className="mt-2.5 flex flex-col gap-1.5">
-            <button
-              type="button"
-              onClick={() =>
-                copyText(
-                  activeTab === 'chatgpt' && chatGptMode === 'plugin' ? OPENAPI_URL : activeSnippet,
-                  'snippet',
-                )
-              }
-              className="btn btn-sm w-full"
-            >
-              {copiedKey === 'snippet' ? c.copied : c.copySnippet}
-            </button>
-            {activeTab === 'claude' && c.tabs.claude.actionLabel && (
-              <button
-                type="button"
-                onClick={() => copyAndOpen(MCP_URL, CLAUDE_CONNECTORS_URL, 'Claude Connectors')}
-                className="btn btn-primary btn-sm w-full"
-              >
-                {c.tabs.claude.actionLabel} ↗
-              </button>
-            )}
-            {activeTab === 'chatgpt' && c.tabs.chatgpt.actionLabel && (
-              <button
-                type="button"
-                onClick={() => copyAndOpen(OPENAPI_URL, CHATGPT_EDITOR_URL, 'ChatGPT GPT Editor')}
-                className="btn btn-primary btn-sm w-full"
-              >
-                {c.tabs.chatgpt.actionLabel} ↗
-              </button>
-            )}
-          </div>
         </div>
       </div>
 

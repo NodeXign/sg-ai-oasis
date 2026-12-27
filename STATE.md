@@ -1,6 +1,6 @@
 # 状态
 
-最后更新：2026-12-22 · Windows · Antigravity
+最后更新：2026-12-27 · Mac · Antigravity
 
 ## 下一步
 
@@ -15,6 +15,9 @@
 - 下一阶段：按简历和目标岗位做私有的个人匹配。
 
 ## 已完成
+
+- 2026-12-27（Mac · Antigravity · 分支 `feat/meta-muse-connector`）：
+  - **新增 Meta Muse & Muse Code 接入标签页**（`lib/i18n.ts`、`components/CommunityConnectorPanel.tsx`、`docs/CONNECTORS.md`）：在 `/zh/community` 与 `/en/community` 的右侧 MCP 接入面板新增第 6 个 Tab「Meta Muse」（正好补齐 `grid-cols-3` 两行对称布局），内含方式 A「对话一键开通 Custom Connector 提示词 + 一键复制」与方式 B「Muse Code `~/.config/muse/settings.json` 配置（含 `schema_version: 1`）+ 一键复制」；同步更新 `CONNECTORS.md`（新增第 2 节并顺延章节编号）。
 
 - 2026-12-22（Antigravity · 分支 `feat/community-orbit-split-layout`）：
   - **社区页重构为 2/3 + 1/3 左右分栏与星轨知识图谱**（`app/[lang]/community/page.tsx`、`components/CommunityGraphPanel.tsx`、`app/globals.css`、`lib/i18n.ts`）：参考 `aimap.social` 的斜椭圆星轨结构，保留 `#1257FD` 主色与浅色中性风格；中心 `SG AI Oasis` 双光环枢纽连接 `data/sources.json` 全部 9 个公开社区节点及 `+ 加入社区` 合作席位，支持分类筛选、共同活动连线高亮、底部详情检视区及移动端堆叠。

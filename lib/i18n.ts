@@ -390,8 +390,8 @@ const zh = {
     connector: {
       badgeProtocol: 'MCP · GPT Plugin · 只读',
       badgeAuth: '免 API Key',
-      title: '接入 MCP / GPT / Gemini',
-      lead: '免认证远程 HTTP 端点，支持 Claude Connector、ChatGPT（MCP 与 GPT Plugin）、Gemini CLI、Cursor / VS Code 与开源 Skill。',
+      title: '接入 MCP / GPT / Muse / Gemini',
+      lead: '免认证远程 HTTP 端点，支持 Claude Connector、Meta Muse、ChatGPT（MCP 与 GPT Plugin）、Gemini CLI、Cursor / VS Code 与开源 Skill。',
       endpointLabel: '远程 MCP 端点',
       copyUrl: '复制链接',
       copySnippet: '复制配置',
@@ -421,6 +421,7 @@ const zh = {
       ],
       tabLabels: {
         claude: 'Claude',
+        muse: 'Meta Muse',
         chatgpt: 'ChatGPT / GPT',
         gemini: 'Gemini',
         cursor: 'Cursor / Code',
@@ -430,6 +431,10 @@ const zh = {
         claude: {
           note: 'Claude 网页端 / 桌面端 → Settings → Connectors → Add custom connector，粘贴以下远程 MCP URL（免认证）：',
           actionLabel: '复制并打开 Claude Connectors',
+        },
+        muse: {
+          note: '支持 Meta Muse 个人助手（对话一键开通 Custom Connector）与 Muse Code 终端开发版（本地 settings.json 配置），均为免认证只读远程 MCP：',
+          actionLabel: '',
         },
         chatgpt: {
           note: '支持双路径：① ChatGPT 远程 MCP Connector（已内置 search / fetch 工具）填 /api/mcp；② Custom GPT Actions / Plugin 填 OpenAPI 3.1 或 ai-plugin.json：',
@@ -449,6 +454,15 @@ const zh = {
           note: '将开源 SKILL.md 安装到 ~/.agents/skills/sg-ai-oasis/，供 Claude Code、Codex、Antigravity 或 OpenClaw 调用：',
           actionLabel: '',
         },
+      },
+      museGuide: {
+        promptTitle: '方式 A · Meta Muse 对话一键开通（App / Web / WhatsApp）',
+        promptDesc: '直接把下面这句话发给 Meta Muse，它会自动在安全环境中为你创建并启用 SG AI Oasis 的 Custom Connector：',
+        promptCopyBtn: '复制开通提示词',
+        promptText: '请为远程 MCP 服务器 https://sgaioasis.vercel.app/api/mcp 创建一个名为 "SG AI Oasis" 的 Custom Connector，传输协议使用 Streamable HTTP，免认证只读访问，并测试列出可用工具。',
+        jsonTitle: '方式 B · Muse Code 配置文件（~/.config/muse/settings.json）',
+        jsonDesc: '在 Muse Code 本地配置中加入下方片段（保留 schema_version: 1），启动后输入 /mcp 即可验证 6 个只读工具：',
+        jsonCopyBtn: '复制 JSON 配置',
       },
       securityNote: '安全边界：全链路严格只读、免登录、不收集简历或个人信息、零后台大模型调用；参加活动不代表必然获得内推或面试。',
     },
@@ -872,8 +886,8 @@ const en: Dict = {
     connector: {
       badgeProtocol: 'MCP · GPT Plugin · Read-Only',
       badgeAuth: 'No API Key',
-      title: 'Connect MCP / GPT / Gemini',
-      lead: 'Zero-auth stateless HTTP endpoint for Claude Connectors, ChatGPT (MCP & Custom GPT Plugin), Gemini CLI, Cursor / VS Code, and Agent Skills.',
+      title: 'Connect MCP / GPT / Muse / Gemini',
+      lead: 'Zero-auth stateless HTTP endpoint for Claude Connectors, Meta Muse, ChatGPT (MCP & Custom GPT Plugin), Gemini CLI, Cursor / VS Code, and Agent Skills.',
       endpointLabel: 'Remote MCP URL',
       copyUrl: 'Copy URL',
       copySnippet: 'Copy snippet',
@@ -903,6 +917,7 @@ const en: Dict = {
       ],
       tabLabels: {
         claude: 'Claude',
+        muse: 'Meta Muse',
         chatgpt: 'ChatGPT / GPT',
         gemini: 'Gemini',
         cursor: 'Cursor / Code',
@@ -912,6 +927,10 @@ const en: Dict = {
         claude: {
           note: 'Claude Web / Desktop → Settings → Connectors → Add custom connector, paste the remote MCP URL (no auth):',
           actionLabel: 'Copy & Open Claude Connectors',
+        },
+        muse: {
+          note: 'Works with both Meta Muse (conversational Custom Connector in App / Web / WhatsApp) and Muse Code (local settings.json), with zero auth required:',
+          actionLabel: '',
         },
         chatgpt: {
           note: 'Two supported paths: ① ChatGPT Remote MCP Connector (includes search & fetch) via /api/mcp; ② Custom GPT Actions / Plugin via OpenAPI 3.1 or ai-plugin.json:',
@@ -931,6 +950,15 @@ const en: Dict = {
           note: 'Install SKILL.md into ~/.agents/skills/sg-ai-oasis/ for Claude Code, Codex, Antigravity, or OpenClaw:',
           actionLabel: '',
         },
+      },
+      museGuide: {
+        promptTitle: 'Option A · Meta Muse Chat (App / Web / WhatsApp)',
+        promptDesc: 'Send this prompt directly to Meta Muse to create and enable the read-only SG AI Oasis Custom Connector automatically:',
+        promptCopyBtn: 'Copy prompt',
+        promptText: 'Create a Custom Connector named "SG AI Oasis" for this remote MCP server: https://sgaioasis.vercel.app/api/mcp. Use Streamable HTTP with no authentication required (read-only public endpoint), then list available tools.',
+        jsonTitle: 'Option B · Muse Code Config (~/.config/muse/settings.json)',
+        jsonDesc: 'Add this block to your Muse Code settings (keep schema_version: 1), then run /mcp in your session to verify the 6 read-only tools:',
+        jsonCopyBtn: 'Copy JSON',
       },
       securityNote: 'Scope & safety: strictly read-only, zero sign-in, no resumes or PII collected, zero runtime LLM calls. Attending an event does not guarantee a referral or interview.',
     },
