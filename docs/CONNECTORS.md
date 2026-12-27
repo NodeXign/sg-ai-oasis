@@ -1,6 +1,6 @@
 # SG AI Oasis — MCP, Public REST API & Agent Skill Guide
 
-SG AI Oasis exposes a **strictly read-only, zero-auth, stateless** interface so community builders can connect Claude, ChatGPT, Cursor, Codex, or custom bots directly to Singapore's live AI event & open-job graph.
+SG AI Oasis exposes a **strictly read-only, zero-auth, stateless** interface so community builders can connect Claude, Meta Muse, ChatGPT, Cursor, Codex, or custom bots directly to Singapore's live AI event & open-job graph.
 
 - **Interactive Community & Connector Page**: `https://sgaioasis.vercel.app/en/community` (`/zh/community`)
 - **Remote MCP Endpoint (Streamable HTTP / JSON-RPC 2.0)**: `https://sgaioasis.vercel.app/api/mcp`
@@ -28,7 +28,33 @@ SG AI Oasis exposes a **strictly read-only, zero-auth, stateless** interface so 
 
 ---
 
-## 2. Cursor, VS Code, Claude Code & Gemini CLI
+## 2. Meta Muse & Muse Code (Remote MCP)
+
+### Option A: Consumer Meta Muse Chat (App / Web / WhatsApp)
+Send this prompt directly to Meta Muse to create a read-only Custom Connector automatically (no authentication required):
+
+```text
+Create a Custom Connector named "SG AI Oasis" for this remote MCP server: https://sgaioasis.vercel.app/api/mcp. Use Streamable HTTP with no authentication required (read-only public endpoint), then list available tools.
+```
+
+### Option B: Muse Code (`~/.config/muse/settings.json`)
+Add this block (keep `"schema_version": 1`), then run `/mcp` inside your Muse Code session to verify the 6 read-only tools:
+
+```json
+{
+  "schema_version": 1,
+  "mcp_servers": {
+    "sg-ai-oasis": {
+      "transport": "streamable_http",
+      "url": "https://sgaioasis.vercel.app/api/mcp"
+    }
+  }
+}
+```
+
+---
+
+## 3. Cursor, VS Code, Claude Code & Gemini CLI
 
 ### One-Click Deep Links (Cursor & VS Code)
 - **Cursor**: `cursor://anysphere.cursor-deeplink/mcp/install?name=sg-ai-oasis&config=eyJ1cmwiOiJodHRwczovL3NnYWlvYXNpcy52ZXJjZWwuYXBwL2FwaS9tY3AifQ%3D%3D`
@@ -73,7 +99,7 @@ Or add to `~/.gemini/settings.json`:
 
 ---
 
-## 3. ChatGPT Remote MCP Connector & Custom GPT Actions / Plugin
+## 4. ChatGPT Remote MCP Connector & Custom GPT Actions / Plugin
 
 ### Option A: ChatGPT Remote MCP Connector (includes `search` & `fetch`)
 Connect `https://sgaioasis.vercel.app/api/mcp` as a custom MCP server in ChatGPT Connectors / Developer Mode (Authentication: None). The endpoint implements both domain tools and OpenAI's standard `search` / `fetch` read-only contract.
@@ -91,7 +117,7 @@ Connect `https://sgaioasis.vercel.app/api/mcp` as a custom MCP server in ChatGPT
 
 ---
 
-## 4. Open-Source Agent Skill
+## 5. Open-Source Agent Skill
 
 Copy [`skills/sg-ai-oasis/SKILL.md`](../skills/sg-ai-oasis/SKILL.md) into your agent's skills directory (for Claude Code, Codex, Antigravity, or OpenClaw):
 
@@ -103,7 +129,7 @@ curl -fsSL https://raw.githubusercontent.com/NodeXign/sg-ai-oasis/master/skills/
 
 ---
 
-## 5. REST API & `curl` Quick Test
+## 6. REST API & `curl` Quick Test
 
 ### Upcoming Events
 
@@ -146,7 +172,7 @@ curl -s -X POST "https://sgaioasis.vercel.app/api/mcp" \
 
 ---
 
-## 6. Security, Caching & Scope Boundaries
+## 7. Security, Caching & Scope Boundaries
 
 - **Strictly Read-Only**: Only public synced events (`publishToSite !== false`) and open verified roles are exposed. Private admin studio endpoints and non-public friend notes are never exposed.
 - **No PII / Zero LLM Runtime Calls**: All filtering and Go/No-Go scoring run deterministically on server data without storing user resumes or personal credentials.
