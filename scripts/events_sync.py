@@ -8,6 +8,9 @@ Reads open Singapore event sources listed in data/sources.json and writes data/e
   - luma-place      : public Luma Singapore city discovery API
   - bevy-chapter    : public Bevy JSON API (e.g. GDG Singapore / GDG Cloud Singapore)
   - sginnovate-html : public SGInnovate upcoming events HTML + detail pages
+  - eventbrite-html : public Eventbrite search HTML (__SERVER_DATA__ / JSON-LD)
+  - meetup-html     : public Meetup search HTML (__NEXT_DATA__ Apollo state)
+  - peatix-json     : public Peatix search JSON endpoint
 
 Each event keeps its original name, time, venue and registration link.
 Organisers are stored as the hosting calendar/organisation name only;
@@ -377,6 +380,369 @@ def fetch_sginnovate(source: dict) -> list[dict]:
     return out
 
 
+def _in_sg_bounds(lat: float | None, lng: float | None) -> bool:
+    return (
+        isinstance(lat, (int, float))
+        and isinstance(lng, (int, float))
+        and 1.15 <= lat <= 1.50
+        and 103.55 <= lng <= 104.10
+    )
+
+
+def _safe_float(val) -> float | None:
+    try:
+        return float(val) if val not in (None, '') else None
+    except (TypeError, ValueError):
+        return None
+
+
+def _parse_local_datetime(date_str: str | None, time_str: str | None) -> str | None:
+    if not date_str:
+        return None
+    try:
+        base = datetime.strptime(date_str.strip()[:10], '%Y-%m-%d')
+    except ValueError:
+        return None
+    hh, mm = 9, 0
+    if time_str:
+        tm = re.match(r'^(\d{1,2}):(\d{2})', time_str.strip())
+        if tm:
+            hh, mm = int(tm.group(1)), int(tm.group(2))
+    return to_utc_iso(base.replace(hour=hh, minute=mm, tzinfo=SGT))
+
+
+# ─── Eventbrite (public HTML __SERVER_DATA__ / JSON-LD) ───────
+def fetch_eventbrite(source: dict) -> list[dict]:
+    base_url = source['url']
+    out: list[dict] = []
+    seen: set[str] = set()
+    for page_num in range(1, 4):
+        sep = '&' if '?' in base_url else '?'
+        page_url = base_url if page_num == 1 else f'{base_url}{sep}page={page_num}'
+        raw_html = http_get(page_url, headers=BROWSER_UA).decode('utf-8', 'replace')
+        results: list[dict] = []
+        page_count = 1
+        m = re.search(r'window\.__SERVER_DATA__\s*=\s*(\{.*?\});', raw_html, re.S)
+        if m:
+            try:
+                sd = json.loads(m.group(1))
+                ev_block = (sd.get('search_data') or {}).get('events') or {}
+                results = ev_block.get('results') or []
+                page_count = int(((ev_block.get('pagination') or {}).get('page_count')) or 1)
+            except Exception:
+                results = []
+        if results:
+            for item in results:
+                eid = str(item.get('id') or '').strip()
+                if not eid or eid in seen:
+                    continue
+                seen.add(eid)
+                norm = _normalise_eventbrite_sd(item, source)
+                if norm:
+                    out.append(norm)
+        else:
+            # Fallback to JSON-LD itemListElement
+            lds = re.findall(r'<script[^>]+type="application/ld\+json"[^>]*>(.*?)</script>', raw_html, re.S)
+            for raw_ld in lds:
+                try:
+                    obj = json.loads(raw_ld)
+                except Exception:
+                    continue
+                if isinstance(obj, dict) and isinstance(obj.get('itemListElement'), list):
+                    for li in obj['itemListElement']:
+                        it = li.get('item') or {}
+                        norm = _normalise_eventbrite_ld(it, source)
+                        if norm and norm['id'] not in seen:
+                            seen.add(norm['id'])
+                            out.append(norm)
+            break
+        if page_num >= page_count:
+            break
+    return out
+
+
+def _normalise_eventbrite_sd(ev: dict, source: dict) -> dict | None:
+    title = (ev.get('name') or '').strip()
+    start_iso = _parse_local_datetime(ev.get('start_date'), ev.get('start_time'))
+    if not title or not start_iso:
+        return None
+    end_iso = _parse_local_datetime(ev.get('end_date'), ev.get('end_time')) if ev.get('end_date') else None
+    is_online = bool(ev.get('is_online_event'))
+    pv = ev.get('primary_venue') or {}
+    addr = pv.get('address') or {}
+    country = (addr.get('country') or '').upper()
+    if country and country != 'SG' and not is_online:
+        return None
+
+    raw_venue = (pv.get('name') or '').strip()
+    raw_address = (addr.get('localized_address_display') or addr.get('address_1') or '').strip()
+    hidden = is_online or not raw_address or bool(HIDDEN_LOC_PATTERN.search(f'{raw_venue} {raw_address}'))
+    lat = _safe_float(addr.get('latitude')) if not hidden else None
+    lng = _safe_float(addr.get('longitude')) if not hidden else None
+    if not _in_sg_bounds(lat, lng):
+        lat, lng = None, None
+
+    raw_url = (ev.get('url') or source['url']).split('?')[0]
+    img = ev.get('image') or {}
+    cover = img.get('url') if isinstance(img, dict) else None
+    org_obj = ev.get('primary_organizer') or {}
+    organiser = (org_obj.get('name') or 'Eventbrite').strip()
+
+    is_free = ev.get('is_free')
+    price_str = None
+    ta = ev.get('ticket_availability') or {}
+    if isinstance(ta, dict):
+        if is_free is None and ta.get('is_free') is not None:
+            is_free = bool(ta.get('is_free'))
+        min_p = ta.get('minimum_ticket_price') or {}
+        if isinstance(min_p, dict) and min_p.get('major_value'):
+            try:
+                val = float(min_p['major_value'])
+                if val == 0:
+                    is_free = True
+                else:
+                    is_free = False
+                    price_str = f"{(min_p.get('currency') or 'SGD').upper()} {val:g}"
+            except (TypeError, ValueError):
+                pass
+
+    raw_tags = [t.get('display_name') or t.get('localized') for t in (ev.get('tags') or []) if isinstance(t, dict)]
+    tags = [t.strip() for t in raw_tags if isinstance(t, str) and t.strip()]
+    return {
+        'id': f"eb-{ev['id']}",
+        'title': title,
+        'startAt': start_iso,
+        'endAt': end_iso,
+        'venue': '' if hidden else raw_venue,
+        'address': '' if hidden else raw_address,
+        'lat': lat,
+        'lng': lng,
+        'url': raw_url,
+        'coverImageUrl': cover,
+        'organiser': organiser,
+        'isFree': bool(is_free) if is_free is not None else None,
+        'price': price_str,
+        'status': 'open',
+        'isOnline': is_online,
+        'tags': tags,
+        'sourceIds': [source['id']],
+    }
+
+
+def _normalise_eventbrite_ld(it: dict, source: dict) -> dict | None:
+    title = (it.get('name') or '').strip()
+    raw_url = (it.get('url') or '').split('?')[0]
+    start_iso = _parse_local_datetime(it.get('startDate'), None) if len(str(it.get('startDate') or '')) == 10 else normalise_iso(it.get('startDate'))
+    if not title or not start_iso or not raw_url:
+        return None
+    m_id = re.search(r'(\d{8,})', raw_url)
+    eid = m_id.group(1) if m_id else re.sub(r'[^a-z0-9]+', '-', title.lower())[:40]
+    loc = it.get('location') or {}
+    addr = loc.get('address') or {}
+    country = (addr.get('addressCountry') or '').upper()
+    if country and country != 'SG':
+        return None
+    geo = loc.get('geo') or {}
+    lat, lng = _safe_float(geo.get('latitude')), _safe_float(geo.get('longitude'))
+    if not _in_sg_bounds(lat, lng):
+        lat, lng = None, None
+    return {
+        'id': f'eb-{eid}',
+        'title': title,
+        'startAt': start_iso,
+        'endAt': None,
+        'venue': (loc.get('name') or '').strip(),
+        'address': (addr.get('streetAddress') or '').strip(),
+        'lat': lat,
+        'lng': lng,
+        'url': raw_url,
+        'coverImageUrl': it.get('image'),
+        'organiser': 'Eventbrite',
+        'isFree': None,
+        'price': None,
+        'status': 'open',
+        'isOnline': False,
+        'tags': [],
+        'sourceIds': [source['id']],
+    }
+
+
+# ─── Meetup (public HTML __NEXT_DATA__ Apollo state) ───────────
+def fetch_meetup(source: dict) -> list[dict]:
+    urls = [source['url']] + list(source.get('extraUrls') or [])
+    out: list[dict] = []
+    seen: set[str] = set()
+    for url in urls:
+        raw_html = http_get(url, headers=BROWSER_UA).decode('utf-8', 'replace')
+        nm = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', raw_html, re.S)
+        if not nm:
+            continue
+        nd = json.loads(nm.group(1))
+        apollo = ((nd.get('props') or {}).get('pageProps') or {}).get('__APOLLO_STATE__') or {}
+        for k, ev in apollo.items():
+            if not k.startswith('Event:') or not isinstance(ev, dict):
+                continue
+            eid = str(ev.get('id') or '').strip()
+            if not eid or eid in seen:
+                continue
+            norm = _normalise_meetup(ev, apollo, source)
+            if norm:
+                seen.add(eid)
+                out.append(norm)
+    return out
+
+
+def _resolve_ref(val, apollo: dict) -> dict:
+    if isinstance(val, dict) and '__ref' in val:
+        return apollo.get(val['__ref']) or {}
+    return val if isinstance(val, dict) else {}
+
+
+def _normalise_meetup(ev: dict, apollo: dict, source: dict) -> dict | None:
+    title = (ev.get('title') or '').strip()
+    start_iso = normalise_iso(ev.get('dateTime'))
+    if not title or not start_iso:
+        return None
+    venue = _resolve_ref(ev.get('venue'), apollo)
+    group = _resolve_ref(ev.get('group'), apollo)
+    photo = _resolve_ref(ev.get('featuredEventPhoto'), apollo)
+
+    v_name = (venue.get('name') or '').strip()
+    v_addr = (venue.get('address') or '').strip()
+    v_country = (venue.get('country') or '').strip().lower()
+    is_online = (
+        str(ev.get('eventType') or '').upper() == 'ONLINE'
+        or bool(ev.get('isOnline'))
+        or v_name.lower() == 'online event'
+    )
+    if v_country and v_country != 'sg' and not is_online:
+        return None
+    hidden = is_online or not v_addr or bool(HIDDEN_LOC_PATTERN.search(f'{v_name} {v_addr}'))
+    lat = _safe_float(venue.get('lat')) if not hidden else None
+    lng = _safe_float(venue.get('lng')) if not hidden else None
+    if not _in_sg_bounds(lat, lng):
+        lat, lng = None, None
+
+    fee = ev.get('feeSettings')
+    is_free, price_str = None, None
+    if isinstance(fee, dict):
+        amt = fee.get('amount')
+        if isinstance(amt, (int, float)):
+            if amt == 0:
+                is_free = True
+            else:
+                is_free = False
+                price_str = f"{(fee.get('currency') or 'SGD').upper()} {amt:g}"
+
+    return {
+        'id': f"meetup-{ev['id']}",
+        'title': title,
+        'startAt': start_iso,
+        'endAt': normalise_iso(ev.get('endTime')),
+        'venue': '' if hidden else v_name,
+        'address': '' if hidden else v_addr,
+        'lat': lat,
+        'lng': lng,
+        'url': ev.get('eventUrl') or source['url'],
+        'coverImageUrl': photo.get('highResUrl') or photo.get('source'),
+        'organiser': (group.get('name') or 'Meetup').strip(),
+        'isFree': is_free,
+        'price': price_str,
+        'status': 'open',
+        'isOnline': is_online,
+        'tags': [],
+        'sourceIds': [source['id']],
+    }
+
+
+# ─── Peatix (public JSON search endpoint) ──────────────────────
+def fetch_peatix(source: dict) -> list[dict]:
+    query = source.get('apiId') or 'AI'
+    out: list[dict] = []
+    seen: set[str] = set()
+    px_headers = {**BROWSER_UA, 'X-Requested-With': 'XMLHttpRequest'}
+    for page_num in range(1, 4):
+        api_url = (
+            f'https://peatix.com/search/events?q={query}&country=SG'
+            f'&l.ll=1.2811865999999998,103.8503404&p={page_num}&size=20&v=3.4'
+        )
+        data = http_json(api_url, headers=px_headers)
+        jd = data.get('json_data') or {}
+        if jd.get('isDummy'):
+            break
+        events = jd.get('events') or []
+        if not events:
+            break
+        for ev in events:
+            eid = str(ev.get('id') or '').strip()
+            if not eid or eid in seen:
+                continue
+            norm = _normalise_peatix(ev, source)
+            if norm:
+                seen.add(eid)
+                out.append(norm)
+    return out
+
+
+def _normalise_peatix(ev: dict, source: dict) -> dict | None:
+    title = (ev.get('name') or '').strip()
+    raw_dt = (ev.get('datetime') or '').strip()
+    if not title or not raw_dt:
+        return None
+    try:
+        dt = datetime.strptime(raw_dt, '%Y-%m-%d %H:%M:%S %z')
+        start_iso = to_utc_iso(dt)
+    except ValueError:
+        return None
+
+    venue_name = (ev.get('venue_name') or '').strip()
+    address = (ev.get('address') or '').strip()
+    loc_text = f'{venue_name} {address}'.strip()
+    is_online = bool(re.search(r'\bonline\b|\bvirtual\b|\bwebinar\b|\bzoom\b', loc_text, re.I))
+    if loc_text and NON_SG_LOC_PATTERN.search(loc_text) and not re.search(r'\bsingapore\b', loc_text, re.I) and not is_online:
+        return None
+
+    hidden = (
+        is_online
+        or not address
+        or address.lower() == 'singapore'
+        or bool(HIDDEN_LOC_PATTERN.search(loc_text))
+    )
+    lat, lng = None, None
+    raw_ll = (ev.get('latlng') or '').strip()
+    if not hidden and ',' in raw_ll:
+        parts = raw_ll.split(',', 1)
+        cand_lat, cand_lng = _safe_float(parts[0]), _safe_float(parts[1])
+        if _in_sg_bounds(cand_lat, cand_lng):
+            lat, lng = cand_lat, cand_lng
+
+    pod = ev.get('pod') or {}
+    org = ev.get('organizer') or {}
+    organiser = (pod.get('name') or org.get('nickname') or 'Peatix').strip()
+    if organiser.lower() in ('team account', ''):
+        organiser = 'Peatix'
+
+    return {
+        'id': f"peatix-{ev['id']}",
+        'title': title,
+        'startAt': start_iso,
+        'endAt': None,
+        'venue': '' if hidden else venue_name,
+        'address': '' if hidden else address,
+        'lat': lat,
+        'lng': lng,
+        'url': f"https://peatix.com/event/{ev['id']}",
+        'coverImageUrl': ev.get('cover'),
+        'organiser': organiser,
+        'isFree': None,
+        'price': None,
+        'status': 'open',
+        'isOnline': is_online,
+        'tags': [],
+        'sourceIds': [source['id']],
+    }
+
+
 def fetch_events(source: dict) -> list[dict]:
     kind = source['kind']
     if kind in ('luma-calendar', 'luma-place'):
@@ -385,6 +751,12 @@ def fetch_events(source: dict) -> list[dict]:
         return fetch_bevy_chapter(source)
     if kind == 'sginnovate-html':
         return fetch_sginnovate(source)
+    if kind == 'eventbrite-html':
+        return fetch_eventbrite(source)
+    if kind == 'meetup-html':
+        return fetch_meetup(source)
+    if kind == 'peatix-json':
+        return fetch_peatix(source)
     raise ValueError(f'Unsupported source kind: {kind}')
 
 

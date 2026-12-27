@@ -28,7 +28,7 @@ export function GET() {
       url: `${SITE_URL}/api/openapi.json`,
       is_user_authenticated: false,
     },
-    logo_url: `${SITE_URL}/sg-ai-oasis-icon.svg`,
+    logo_url: `${SITE_URL}/stay-sg-icon-square.png`,
     contact_email: 'hello@sgaioasis.org',
     legal_info_url: 'https://github.com/NodeXign/sg-ai-oasis',
   };

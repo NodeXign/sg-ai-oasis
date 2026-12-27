@@ -15,7 +15,11 @@ export default function SiteHeader({ lang, active }: { lang: Lang; active: Activ
       <div className="container-page flex h-14 items-center justify-between gap-2 sm:gap-3">
         <div className="flex min-w-0 items-center gap-2 sm:gap-6">
           <Link href={`/${lang}`} className="flex shrink-0 items-center gap-2 text-[15px] font-semibold tracking-tight">
-            <span aria-hidden className="grid h-6 w-6 place-items-center rounded-md bg-[var(--primary)] text-[11px] font-bold text-white">SG</span>
+            <img
+              src="/stay-sg-logo.png"
+              alt="Stay SG · SG AI Oasis"
+              className="h-7 w-auto shrink-0 object-contain sm:h-8"
+            />
             <span className="hidden sm:inline">AI Oasis</span>
           </Link>
           <nav className="no-scrollbar flex min-w-0 items-center gap-0 overflow-x-auto sm:gap-0.5" aria-label="Main">

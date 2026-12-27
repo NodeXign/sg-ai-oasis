@@ -25,6 +25,9 @@ const SOURCE_META: Record<
   'notion-singapore': { shortName: 'Notion SG', monogram: 'NS', category: 'hubs' },
   sginnovate: { shortName: 'SGInnovate', monogram: 'SGI', category: 'hubs' },
   'luma-singapore': { shortName: 'Luma · Singapore', monogram: 'LU', category: 'calendars' },
+  'eventbrite-sg-ai': { shortName: 'Eventbrite SG', monogram: 'EB', category: 'calendars' },
+  'meetup-sg-ai': { shortName: 'Meetup SG', monogram: 'MU', category: 'calendars' },
+  'peatix-sg-ai': { shortName: 'Peatix SG', monogram: 'PX', category: 'calendars' },
 };
 
 function makeFallbackMonogram(name: string): string {
