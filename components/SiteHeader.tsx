@@ -3,8 +3,16 @@ import type { Lang } from '@/lib/types';
 import { getDict } from '@/lib/i18n';
 
 type PageKey = 'home' | 'events' | 'jobs' | 'gonogo' | 'community';
-type ActiveKey = PageKey | 'admin';
-const PATH: Record<ActiveKey, string> = { home: '', events: '/events', jobs: '/jobs', gonogo: '/gonogo', community: '/community', admin: '/admin' };
+type ActiveKey = PageKey | 'admin' | 'about';
+const PATH: Record<ActiveKey, string> = {
+  home: '',
+  events: '/events',
+  jobs: '/jobs',
+  gonogo: '/gonogo',
+  community: '/community',
+  admin: '/admin',
+  about: '/about',
+};
 const NAV_KEYS: PageKey[] = ['home', 'events', 'jobs', 'gonogo', 'community'];
 
 export default function SiteHeader({ lang, active }: { lang: Lang; active: ActiveKey }) {
