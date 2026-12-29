@@ -3,12 +3,23 @@ import { NextResponse } from 'next/server';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-// Strictly allowlisted event-poster CDN hosts for browser-side PNG rendering (zero SSRF)
+// Strictly allowlisted event-poster & community-logo CDN hosts for browser/Playwright PNG rendering (zero SSRF)
 const ALLOWED_HOSTS = new Set([
   'images.lumacdn.com',
   'social-images.lu.ma',
   'cdn.lu.ma',
+  'luma.com',
   'res.cloudinary.com',
+  'img.evbuc.com',
+  'cdn.evbuc.com',
+  'www.eventbrite.sg',
+  'secure.meetupstatic.com',
+  'www.meetup.com',
+  'cdn.peatix.com',
+  'peatix.com',
+  'central.sginnovate.com',
+  'www.sginnovate.com',
+  'images.aitinkerers.org',
   'images.unsplash.com',
 ]);
 
@@ -41,15 +52,21 @@ export async function GET(req: Request) {
     if (!upstream.ok) {
       return new NextResponse(null, { status: upstream.status });
     }
-    const contentType = upstream.headers.get('content-type') || 'image/jpeg';
-    if (!contentType.startsWith('image/')) {
+    const contentType = (upstream.headers.get('content-type') || '').toLowerCase();
+    const looksLikeImagePath = /\.(ico|png|jpe?g|webp|gif|svg)$/i.test(parsed.pathname);
+    if (!contentType.startsWith('image/') && !looksLikeImagePath) {
       return NextResponse.json({ error: 'Upstream is not an image' }, { status: 415 });
     }
+    const finalType = contentType.startsWith('image/')
+      ? contentType
+      : parsed.pathname.toLowerCase().endsWith('.ico')
+        ? 'image/x-icon'
+        : 'image/jpeg';
     const buf = await upstream.arrayBuffer();
     return new NextResponse(buf, {
       status: 200,
       headers: {
-        'Content-Type': contentType,
+        'Content-Type': finalType,
         'Cache-Control': 'public, max-age=3600',
         'Access-Control-Allow-Origin': '*',
       },
