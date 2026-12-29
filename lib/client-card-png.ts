@@ -12,6 +12,9 @@ export interface ClientRenderedPage {
   imagesOk: boolean;
   hasBrandPill: boolean;
   hasStaySgLogo: boolean;
+  minFontPx?: number;
+  pixelWidth: number;
+  pixelHeight: number;
 }
 
 /**
@@ -80,14 +83,34 @@ export async function renderCardHtmlToPngClient(card: {
     const logoLabel = doc.querySelector('.brand-logo')?.getAttribute('aria-label') ?? '';
     const logoText = doc.querySelector('.brand-logo svg text')?.textContent?.trim() ?? '';
     const scrollHeight = doc.body.scrollHeight;
-    const imagesOk = imgs.every((img) => img.complete && img.naturalWidth > 0);
+    const visibleImgs = imgs.filter((img) => {
+      const style = iframe.contentWindow?.getComputedStyle(img);
+      return !style || (style.display !== 'none' && style.visibility !== 'hidden');
+    });
+    const imagesOk = visibleImgs.every((img) => img.complete && img.naturalWidth > 0);
+
+    let minFontPx = 999;
+    const cw = iframe.contentWindow;
+    if (cw) {
+      const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+      let node: Node | null;
+      while ((node = walker.nextNode())) {
+        if (!node.nodeValue?.trim()) continue;
+        const el = node.parentElement;
+        if (!el || el.closest('svg') || el.closest('style') || el.closest('script') || el.closest('footer') || el.closest('.brand-header')) continue;
+        const cs = cw.getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0) continue;
+        const fs = parseFloat(cs.fontSize);
+        if (!Number.isNaN(fs) && fs > 0 && fs < minFontPx) minFontPx = fs;
+      }
+    }
 
     const pngDataUrl = await toPng(doc.body, {
       width: 1080,
       height: 1440,
-      canvasWidth: 1080,
-      canvasHeight: 1440,
-      pixelRatio: 1,
+      canvasWidth: 2160,
+      canvasHeight: 2880,
+      pixelRatio: 2,
       backgroundColor: '#FFFFFF',
       cacheBust: true,
     });
@@ -102,6 +125,9 @@ export async function renderCardHtmlToPngClient(card: {
       imagesOk,
       hasBrandPill: pillText === '人在坡岛',
       hasStaySgLogo: logoLabel.includes('Stay SG') && logoText === 'Stay SG',
+      minFontPx: minFontPx === 999 ? 0 : Math.round(minFontPx * 10) / 10,
+      pixelWidth: 2160,
+      pixelHeight: 2880,
     };
   } finally {
     iframe.remove();

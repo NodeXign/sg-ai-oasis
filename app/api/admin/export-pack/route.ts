@@ -127,6 +127,7 @@ export async function POST(req: Request) {
 
   const outRoot = path.join(process.cwd(), 'exports', safeSlug);
   const srcDir = path.join(outRoot, 'src');
+  const reqOrigin = new URL(req.url).origin;
   let diskWritable = Boolean(body.saveToDisk);
   let savedDir: string | null = null;
 
@@ -154,7 +155,7 @@ export async function POST(req: Request) {
   try {
     const page = await browser.newPage({
       viewport: { width: 1080, height: 1440 },
-      deviceScaleFactor: 1,
+      deviceScaleFactor: 2,
     });
 
     const pages: {
@@ -167,6 +168,9 @@ export async function POST(req: Request) {
       imagesOk: boolean;
       hasBrandPill: boolean;
       hasStaySgLogo: boolean;
+      minFontPx: number;
+      pixelWidth: number;
+      pixelHeight: number;
     }[] = [];
 
     for (const card of body.cards) {
@@ -177,20 +181,67 @@ export async function POST(req: Request) {
         await fsp.writeFile(path.join(srcDir, safeHtmlName), card.html, 'utf8');
       }
 
-      await page.setContent(card.html, { waitUntil: 'networkidle', timeout: 15000 }).catch(async () => {
-        await page.setContent(card.html, { waitUntil: 'load' });
+      // Inject <base href="..."> into the in-memory render copy so relative assets (/stay-sg-logo.png, /api/admin/image-proxy) resolve in setContent
+      const renderHtml = card.html.includes('<base ')
+        ? card.html
+        : card.html.includes('<meta charset="utf-8">')
+          ? card.html.replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<base href="${reqOrigin}/">`)
+          : card.html.replace(/<head[^>]*>/i, (m) => `${m}\n<base href="${reqOrigin}/">`);
+
+      await page.setContent(renderHtml, { waitUntil: 'networkidle', timeout: 20000 }).catch(async () => {
+        await page.setContent(renderHtml, { waitUntil: 'load', timeout: 15000 }).catch(() => {});
       });
       await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(async () => {
+        const imgs = Array.from(document.images);
+        await Promise.all(
+          imgs.map(
+            (img) =>
+              new Promise<void>((resolve) => {
+                if (img.complete) return resolve();
+                const t = setTimeout(resolve, 7000);
+                img.addEventListener('load', () => { clearTimeout(t); resolve(); }, { once: true });
+                img.addEventListener('error', () => { clearTimeout(t); resolve(); }, { once: true });
+              }),
+          ),
+        );
+      });
+      await page.waitForTimeout(120);
 
       const stats = await page.evaluate(() => {
         const pillText = document.querySelector('.brand-pill')?.textContent?.trim() ?? '';
         const logoLabel = document.querySelector('.brand-logo')?.getAttribute('aria-label') ?? '';
         const logoText = document.querySelector('.brand-logo svg text')?.textContent?.trim() ?? '';
+        const imgs = Array.from(document.images).filter((img) => {
+          const style = window.getComputedStyle(img);
+          return style.display !== 'none' && style.visibility !== 'hidden';
+        });
+
+        let minFontPx = 999;
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        let node: Node | null;
+        while ((node = walker.nextNode())) {
+          const txt = node.nodeValue?.trim();
+          if (!txt) continue;
+          const el = node.parentElement;
+          if (!el) continue;
+          if (el.closest('svg') || el.closest('style') || el.closest('script') || el.closest('footer') || el.closest('.brand-header')) continue;
+          const cs = window.getComputedStyle(el);
+          if (cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0) continue;
+          const rect = el.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0) continue;
+          const fs = parseFloat(cs.fontSize);
+          if (!Number.isNaN(fs) && fs > 0 && fs < minFontPx) {
+            minFontPx = fs;
+          }
+        }
+
         return {
           scrollHeight: document.body.scrollHeight,
-          imagesOk: Array.from(document.images).every((img) => img.complete && img.naturalWidth > 0),
+          imagesOk: imgs.every((img) => img.complete && img.naturalWidth > 0),
           hasBrandPill: pillText === '人在坡岛',
           hasStaySgLogo: logoLabel.includes('Stay SG') && logoText === 'Stay SG',
+          minFontPx: minFontPx === 999 ? 0 : Math.round(minFontPx * 10) / 10,
         };
       });
 
@@ -213,6 +264,9 @@ export async function POST(req: Request) {
         imagesOk: stats.imagesOk,
         hasBrandPill: stats.hasBrandPill,
         hasStaySgLogo: stats.hasStaySgLogo,
+        minFontPx: stats.minFontPx,
+        pixelWidth: 2160,
+        pixelHeight: 2880,
       });
     }
 

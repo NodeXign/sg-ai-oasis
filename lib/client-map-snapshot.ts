@@ -3,24 +3,42 @@
 import type { Lang, SgEvent } from './types';
 import { resolveEventGeo } from './sg-geo';
 import { MAP_MRT_STATIONS } from '@/components/SgLandmarks';
-import { sgDateKey, type XhsEventItem } from './xhs-life-cards';
+import { buildRichEventEditorial, sgDateKey, type XhsEventItem } from './xhs-life-cards';
 
 const STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
-const W = 944;
-const H = 720;
+const DEFAULT_W = 808;
+const DEFAULT_H = 1012;
 const DPR = 2;
+
+export interface MapSnapshotOptions {
+  focusMode?: 'corridor' | 'island';
+  width?: number;
+  height?: number;
+  rightReservePx?: number;
+  accentStyle?: 'classic' | 'editorial';
+}
 
 const DISTRICT_LABELS: { label: string; lat: number; lng: number }[] = [
   { label: 'NTU', lat: 1.3483, lng: 103.6831 },
   { label: 'one-north', lat: 1.2998, lng: 103.7871 },
   { label: 'Orchard', lat: 1.3040, lng: 103.8318 },
+  { label: 'Bugis', lat: 1.3008, lng: 103.8559 },
   { label: 'Chinatown', lat: 1.2836, lng: 103.8444 },
   { label: 'Marina Bay', lat: 1.2815, lng: 103.8585 },
+  { label: 'Toa Payoh', lat: 1.3343, lng: 103.8504 },
+  { label: 'Paya Lebar', lat: 1.3182, lng: 103.8926 },
+  { label: 'East Coast', lat: 1.3030, lng: 103.9130 },
 ];
 
-function applyWebsiteMonochromeStyle(map: import('maplibre-gl').Map) {
+function applyWebsiteMonochromeStyle(
+  map: import('maplibre-gl').Map,
+  accentStyle: 'classic' | 'editorial',
+) {
   const style = map.getStyle();
   if (!style?.layers) return;
+  const waterFill = accentStyle === 'editorial' ? '#d4e2f2' : '#d8e3ee';
+  const parkFill = accentStyle === 'editorial' ? '#e7f0e9' : '#edf0f2';
+  const bg = accentStyle === 'editorial' ? '#f6f8fb' : '#f7f8fa';
 
   for (const layer of style.layers) {
     const id = layer.id.toLowerCase();
@@ -31,15 +49,15 @@ function applyWebsiteMonochromeStyle(map: import('maplibre-gl').Map) {
         continue;
       }
       if (type === 'background') {
-        map.setPaintProperty(layer.id, 'background-color', '#f7f8fa');
+        map.setPaintProperty(layer.id, 'background-color', bg);
         continue;
       }
       if (id.includes('water')) {
         if (type === 'fill') {
-          map.setPaintProperty(layer.id, 'fill-color', '#dce5ed');
-          map.setPaintProperty(layer.id, 'fill-outline-color', '#b9c7d2');
+          map.setPaintProperty(layer.id, 'fill-color', waterFill);
+          map.setPaintProperty(layer.id, 'fill-outline-color', '#b1c5d8');
         } else if (type === 'line') {
-          map.setPaintProperty(layer.id, 'line-color', '#dce1e8');
+          map.setPaintProperty(layer.id, 'line-color', '#c9d7e5');
         }
         continue;
       }
@@ -52,8 +70,8 @@ function applyWebsiteMonochromeStyle(map: import('maplibre-gl').Map) {
         id.includes('landcover')
       ) {
         if (type === 'fill') {
-          map.setPaintProperty(layer.id, 'fill-color', '#eef0f2');
-          map.setPaintProperty(layer.id, 'fill-opacity', 0.85);
+          map.setPaintProperty(layer.id, 'fill-color', parkFill);
+          map.setPaintProperty(layer.id, 'fill-opacity', 0.9);
         } else {
           map.setLayoutProperty(layer.id, 'visibility', 'none');
         }
@@ -93,8 +111,8 @@ function applyWebsiteMonochromeStyle(map: import('maplibre-gl').Map) {
         }
         if (type === 'line') {
           const isMajor = id.includes('motorway') || id.includes('trunk') || id.includes('primary');
-          map.setPaintProperty(layer.id, 'line-color', isMajor ? '#ffffff' : '#e6eaef');
-          map.setPaintProperty(layer.id, 'line-opacity', isMajor ? 0.95 : 0.72);
+          map.setPaintProperty(layer.id, 'line-color', isMajor ? '#ffffff' : '#e2e7ee');
+          map.setPaintProperty(layer.id, 'line-opacity', isMajor ? 0.98 : 0.78);
         }
       }
     } catch {
@@ -103,15 +121,19 @@ function applyWebsiteMonochromeStyle(map: import('maplibre-gl').Map) {
   }
 }
 
-function fmtShortPillDate(iso: string, lang: Lang): string {
+function fmtShortMd(iso: string): string {
   const ymd = sgDateKey(iso);
   const parts = ymd.split('-');
-  const md = parts.length === 3 ? `${Number(parts[1])}/${Number(parts[2])}` : ymd;
-  const wd = new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : 'en-SG', {
-    weekday: 'short',
+  return parts.length === 3 ? `${Number(parts[1])}.${Number(parts[2])}` : ymd;
+}
+
+function fmtShortTime(iso: string): string {
+  return new Intl.DateTimeFormat('en-GB', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
     timeZone: 'Asia/Singapore',
   }).format(new Date(iso));
-  return `${md} ${wd}`;
 }
 
 function truncText(ctx: CanvasRenderingContext2D, text: string, maxW: number): string {
@@ -145,69 +167,85 @@ function drawRoundedRect(
   ctx.closePath();
 }
 
+interface MappedItem {
+  event: XhsEventItem;
+  index: number;
+  lat: number;
+  lng: number;
+  precision: 'exact' | 'area';
+  locationLabel: string;
+  shortTitle: string;
+  hiring: boolean;
+  friend: boolean;
+}
+
 interface MappedHub {
   lat: number;
   lng: number;
   x: number;
   y: number;
-  items: {
-    event: XhsEventItem;
-    index: number;
-    precision: 'exact' | 'area';
-    locationLabel: string;
-    hiring: boolean;
-    friend: boolean;
-  }[];
+  items: MappedItem[];
   hasHiring: boolean;
   hasFriend: boolean;
   isAreaOnly: boolean;
 }
 
 /**
- * Renders the exact SG AI Oasis 2D MapLibre Positron map + callout cards + MRT stations + legend
- * completely in the client browser (works on iPhone, Android, Desktop, Vercel — zero Playwright needed).
+ * V3 Vertical 3:4 MapLibre Positron snapshot engine:
+ * - Portrait 808x1012 (split UI) or 976x1012 with rightReservePx (floating glass Dock)
+ * - Huge mobile-first bubble typography (26px single / 22.5px multi titles, 20px time & MRT)
+ * - Dedicated floating bottom-left "Online" box & clear bottom-right legend strictly inside safe bounds
  */
 export async function renderClientMapSnapshot(
   events: XhsEventItem[],
   lang: Lang,
+  opts?: MapSnapshotOptions,
 ): Promise<string> {
   const maplibregl = (await import('maplibre-gl')).default;
+  const W = opts?.width ?? DEFAULT_W;
+  const H = opts?.height ?? DEFAULT_H;
+  const rightReservePx = opts?.rightReservePx ?? 0;
+  const usableRight = W - rightReservePx;
+  const focusMode = opts?.focusMode ?? 'corridor';
+  const accentStyle = opts?.accentStyle ?? 'editorial';
 
-  // Build list of mapped events using exact sg-geo rules
-  const mapped: {
-    event: XhsEventItem;
-    index: number;
-    lat: number;
-    lng: number;
-    precision: 'exact' | 'area';
-    locationLabel: string;
-    hiring: boolean;
-    friend: boolean;
-  }[] = [];
+  const mapped: MappedItem[] = [];
+  const onlineItems: { event: XhsEventItem; index: number; shortTitle: string; hiring: boolean }[] = [];
 
   events.forEach((e, idx) => {
+    const num = idx + 1;
+    const editorial = buildRichEventEditorial(e);
+    if (e.isOnline) {
+      onlineItems.push({
+        event: e,
+        index: num,
+        shortTitle: editorial.mapShortTitle,
+        hiring: (e.hiringCompanyNames?.length ?? 0) > 0,
+      });
+      return;
+    }
     const geo = resolveEventGeo(e as SgEvent);
     if (!geo) return;
     const locationLabel =
       geo.precision === 'area' && geo.areaLabel
-        ? `${geo.areaLabel} 区域 · 地址待公布`
+        ? `${geo.areaLabel} 区域 · 待公布`
         : geo.mrtName && geo.mrtWalkMins != null
           ? `${geo.mrtName} 站 · 步行 ${geo.mrtWalkMins} 分`
           : e.venue || geo.areaLabel || '';
 
     mapped.push({
       event: e,
-      index: idx + 1,
+      index: num,
       lat: geo.lat,
       lng: geo.lng,
       precision: geo.precision,
       locationLabel,
+      shortTitle: editorial.mapShortTitle,
       hiring: (e.hiringCompanyNames?.length ?? 0) > 0,
       friend: Boolean(e.isFriendEvent),
     });
   });
 
-  // Offscreen fixed 944x630 container so mobile screens never shrink or collapse the 2D map!
   const container = document.createElement('div');
   container.style.position = 'fixed';
   container.style.left = '-9999px';
@@ -224,8 +262,8 @@ export async function renderClientMapSnapshot(
     map = new maplibregl.Map({
       container,
       style: STYLE_URL,
-      center: [103.818, 1.318],
-      zoom: 10.9,
+      center: [103.825, 1.305],
+      zoom: 11.7,
       pitch: 0,
       bearing: 0,
       interactive: false,
@@ -236,27 +274,49 @@ export async function renderClientMapSnapshot(
     });
 
     await new Promise<void>((resolve, reject) => {
-      const timeout = setTimeout(() => resolve(), 7500);
+      const timeout = setTimeout(() => resolve(), 8500);
       map!.on('error', (err) => {
-        // Keep going if a single minor tile fails, only reject if style fails completely
         if (!map!.isStyleLoaded()) {
           clearTimeout(timeout);
           reject(err?.error ?? new Error('MapLibre failed to load style'));
         }
       });
       map!.on('load', () => {
-        applyWebsiteMonochromeStyle(map!);
+        applyWebsiteMonochromeStyle(map!, accentStyle);
 
-        // Compute generous bounds covering ALL Singapore island & ALL mapped events so nothing clips!
         let minLng = 103.655;
         let maxLng = 103.985;
         let minLat = 1.248;
         let maxLat = 1.425;
-        for (const p of mapped) {
-          minLng = Math.min(minLng, p.lng - 0.015);
-          maxLng = Math.max(maxLng, p.lng + 0.015);
-          minLat = Math.min(minLat, p.lat - 0.012);
-          maxLat = Math.max(maxLat, p.lat + 0.012);
+
+        if (focusMode !== 'island' && mapped.length > 0) {
+          let rawMinLng = Infinity;
+          let rawMaxLng = -Infinity;
+          let rawMinLat = Infinity;
+          let rawMaxLat = -Infinity;
+          for (const p of mapped) {
+            rawMinLng = Math.min(rawMinLng, p.lng);
+            rawMaxLng = Math.max(rawMaxLng, p.lng);
+            rawMinLat = Math.min(rawMinLat, p.lat);
+            rawMaxLat = Math.max(rawMaxLat, p.lat);
+          }
+
+          const cLng = (rawMinLng + rawMaxLng) / 2;
+          const cLat = (rawMinLat + rawMaxLat) / 2;
+          const spanLng = Math.max(rawMaxLng - rawMinLng, 0.076);
+          const spanLat = Math.max(rawMaxLat - rawMinLat, 0.075);
+
+          minLng = Math.max(103.63, cLng - spanLng * 0.5 - spanLng * 0.24);
+          maxLng = Math.min(104.01, cLng + spanLng * 0.5 + spanLng * 0.24);
+          minLat = Math.max(1.242, cLat - spanLat * 0.5 - spanLat * 0.26);
+          maxLat = Math.min(1.445, cLat + spanLat * 0.5 + spanLat * 0.26);
+        } else if (mapped.length > 0) {
+          for (const p of mapped) {
+            minLng = Math.min(minLng, p.lng - 0.015);
+            maxLng = Math.max(maxLng, p.lng + 0.015);
+            minLat = Math.min(minLat, p.lat - 0.012);
+            maxLat = Math.max(maxLat, p.lat + 0.012);
+          }
         }
 
         map!.fitBounds(
@@ -265,8 +325,8 @@ export async function renderClientMapSnapshot(
             [maxLng, maxLat],
           ],
           {
-            padding: { top: 56, bottom: 68, left: 48, right: 48 },
-            maxZoom: 11.75,
+            padding: { top: 118, bottom: 158, left: 68, right: 68 + rightReservePx },
+            maxZoom: focusMode !== 'island' ? 12.9 : 11.75,
             duration: 0,
           },
         );
@@ -275,33 +335,29 @@ export async function renderClientMapSnapshot(
           setTimeout(() => {
             clearTimeout(timeout);
             resolve();
-          }, 220);
+          }, 240);
         });
       });
     });
 
-    // Composite onto a 2x Retina canvas (1888x1260)
     const out = document.createElement('canvas');
     out.width = W * DPR;
     out.height = H * DPR;
     const ctx = out.getContext('2d')!;
     ctx.scale(DPR, DPR);
 
-    // Layer 1: Exact MapLibre OpenFreeMap Positron WebGL basemap
-    ctx.fillStyle = '#dce5ed';
+    ctx.fillStyle = accentStyle === 'editorial' ? '#d4e2f2' : '#d8e3ee';
     ctx.fillRect(0, 0, W, H);
     ctx.drawImage(map.getCanvas(), 0, 0, W, H);
 
     const fontStack = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
 
-    // Track occupied label boxes to keep everything collision-free
-    const legendBox = { x1: W - 294, y1: H - 110, x2: W - 12, y2: H - 12 };
-
-    // Cluster mapped events by screen proximity FIRST so callout cards reserve space before background labels
+    // Cluster nearby events (wider radius when > 6 offline events to keep giant bubbles spacious)
+    const clusterRadius = mapped.length > 6 ? 44 : 32;
     const hubs: MappedHub[] = [];
     for (const item of mapped) {
       const pt = map.project([item.lng, item.lat]);
-      const existing = hubs.find((h) => Math.hypot(h.x - pt.x, h.y - pt.y) < 22);
+      const existing = hubs.find((h) => Math.hypot(h.x - pt.x, h.y - pt.y) < clusterRadius);
       if (existing) {
         existing.items.push(item);
         if (item.hiring) existing.hasHiring = true;
@@ -321,112 +377,88 @@ export async function renderClientMapSnapshot(
       }
     }
 
-    // Build card descriptors: individual cards when total mapped <= 8, else 1 rich card per hub (all events counted!)
-    interface CardDesc {
-      hubX: number;
-      hubY: number;
-      badgeText: string;
-      dateText: string;
-      titleText: string;
+    // Bottom-right Legend (shifted left of floating Dock if rightReservePx > 0)
+    const legendW = 304;
+    const legendH = 96;
+    const legendRight = usableRight - 16;
+    const legendBox = { x1: legendRight - legendW, y1: H - legendH - 16, x2: legendRight, y2: H - 16 };
+
+    // Bottom-left Online Box (extra bold readable fonts!)
+    const shownOnline = onlineItems.slice(0, 3);
+    const extraOnline = Math.max(0, onlineItems.length - shownOnline.length);
+    const onlineRowH = 40;
+    const onlineW = 352;
+    const onlineH = onlineItems.length > 0 ? 48 + shownOnline.length * onlineRowH + (extraOnline > 0 ? 28 : 12) : 0;
+    const onlineBox =
+      onlineItems.length > 0
+        ? { x1: 16, y1: H - onlineH - 16, x2: 16 + onlineW, y2: H - 16 }
+        : null;
+
+    // Build giant mobile-legible hub callout cards
+    interface HubCardDesc {
+      hub: MappedHub;
+      w: number;
+      h: number;
+      shown: MappedItem[];
+      extraCount: number;
       subText: string;
-      hiring: boolean;
-      friend: boolean;
-      isArea: boolean;
-      extraTag?: string;
     }
 
-    const cardsToPlace: CardDesc[] = [];
-    if (mapped.length <= 8) {
-      for (const h of hubs) {
-        for (const it of h.items) {
-          cardsToPlace.push({
-            hubX: h.x,
-            hubY: h.y,
-            badgeText: String(it.index).padStart(2, '0'),
-            dateText: fmtShortPillDate(it.event.startAt, lang),
-            titleText: it.event.title,
-            subText: it.locationLabel,
-            hiring: it.hiring,
-            friend: it.friend,
-            isArea: it.precision === 'area',
-            extraTag: it.hiring ? '招人' : undefined,
-          });
-        }
-      }
-    } else {
-      for (const h of hubs) {
-        const first = h.items[0];
-        const last = h.items[h.items.length - 1];
-        const dateSpan =
-          h.items.length === 1
-            ? fmtShortPillDate(first.event.startAt, lang)
-            : `${fmtShortPillDate(first.event.startAt, lang).split(' ')[0]}–${fmtShortPillDate(last.event.startAt, lang).split(' ')[0]}`;
-        const badgeLabel =
-          h.items.length === 1
-            ? String(first.index).padStart(2, '0')
-            : `${h.items.length}场`;
-        cardsToPlace.push({
-          hubX: h.x,
-          hubY: h.y,
-          badgeText: badgeLabel,
-          dateText: dateSpan,
-          titleText: first.event.title,
-          subText:
-            h.items.length === 1
-              ? first.locationLabel
-              : `${first.locationLabel} · 该点共 ${h.items.length} 场`,
-          hiring: h.hasHiring,
-          friend: h.hasFriend,
-          isArea: h.isAreaOnly,
-          extraTag: h.hasHiring ? '招人' : undefined,
-        });
-      }
-    }
+    const cardDescs: HubCardDesc[] = hubs.map((h) => {
+      const shown = h.items.slice(0, 2);
+      const extraCount = Math.max(0, h.items.length - 2);
+      const cardW = shown.length === 1 ? 344 : 368;
+      const rowsH = shown.length === 1 ? 84 : shown.length * 70 + (extraCount > 0 ? 26 : 0);
+      const cardH = Math.min(280, rowsH + 46);
+      const firstLoc = h.items[0].locationLabel;
+      const subText = h.items.length > 1 ? `${firstLoc} · 同地 ${h.items.length} 场` : firstLoc;
+      return { hub: h, w: cardW, h: cardH, shown, extraCount, subText };
+    });
 
-    // Reserve anchor pin circles so cards never cover anchors
     const cardOccupied: { x1: number; y1: number; x2: number; y2: number }[] = [
       { ...legendBox },
-      ...hubs.map((h) => ({ x1: h.x - 14, y1: h.y - 14, x2: h.x + 14, y2: h.y + 14 })),
+      ...(onlineBox ? [{ ...onlineBox }] : []),
+      ...(rightReservePx > 0 ? [{ x1: usableRight, y1: 0, x2: W, y2: H }] : []),
+      ...hubs.map((h) => ({ x1: h.x - 18, y1: h.y - 18, x2: h.x + 18, y2: h.y + 18 })),
     ];
 
-    const cardW = cardsToPlace.length <= 6 ? 248 : 234;
-    const cardH = 84;
-    const placed: (CardDesc & { x: number; y: number; w: number; h: number })[] = [];
-
-    // Multi-ring radial search strictly clamped inside [14, W - cardW - 14] x [14, H - cardH - 14]
-    const rings = [74, 118, 164, 212, 262];
+    const placed: (HubCardDesc & { x: number; y: number })[] = [];
+    const safePad = 16;
+    const maxCardRight = usableRight - safePad;
+    const rings = [86, 138, 198, 260, 326, 396];
     const angles = [
       -Math.PI / 2,
       Math.PI / 2,
-      Math.PI,
-      0,
       (-3 * Math.PI) / 4,
       -Math.PI / 4,
       (3 * Math.PI) / 4,
       Math.PI / 4,
+      Math.PI,
+      0,
       (-5 * Math.PI) / 6,
       -Math.PI / 6,
       (5 * Math.PI) / 6,
       Math.PI / 6,
     ];
 
-    for (const c of cardsToPlace) {
-      let bestX = Math.max(14, Math.min(W - cardW - 14, c.hubX - cardW / 2));
-      let bestY = Math.max(14, Math.min(H - cardH - 14, c.hubY - cardH - 26));
+    const sortedDescs = [...cardDescs].sort((a, b) => b.hub.items.length - a.hub.items.length);
+    for (const c of sortedDescs) {
+      let bestX = Math.max(safePad, Math.min(maxCardRight - c.w, Math.round(c.hub.x - c.w / 2)));
+      let bestY = Math.max(safePad + 36, Math.min(H - c.h - safePad, Math.round(c.hub.y - c.h - 32)));
       let bestScore = Infinity;
 
       for (const dist of rings) {
         for (const ang of angles) {
-          const cx = c.hubX + Math.cos(ang) * dist - cardW / 2;
-          const cy = c.hubY + Math.sin(ang) * dist - cardH / 2;
-          const tx = Math.max(14, Math.min(W - cardW - 14, Math.round(cx)));
-          const ty = Math.max(14, Math.min(H - cardH - 14, Math.round(cy)));
+          const cx = c.hub.x + Math.cos(ang) * dist - c.w / 2;
+          const cy = c.hub.y + Math.sin(ang) * dist - c.h / 2;
+          const tx = Math.max(safePad, Math.min(maxCardRight - c.w, Math.round(cx)));
+          const ty = Math.max(safePad + 36, Math.min(H - c.h - safePad, Math.round(cy)));
 
-          let penalty = Math.hypot(tx + cardW / 2 - c.hubX, ty + cardH / 2 - c.hubY);
+          let penalty = Math.hypot(tx + c.w / 2 - c.hub.x, ty + c.h / 2 - c.hub.y);
           for (const b of cardOccupied) {
-            const ox = Math.max(0, Math.min(tx + cardW + 8, b.x2) - Math.max(tx - 8, b.x1));
-            const oy = Math.max(0, Math.min(ty + cardH + 8, b.y2) - Math.max(ty - 8, b.y1));
-            if (ox > 0 && oy > 0) penalty += 10000 + ox * oy * 10;
+            const ox = Math.max(0, Math.min(tx + c.w + 12, b.x2) - Math.max(tx - 12, b.x1));
+            const oy = Math.max(0, Math.min(ty + c.h + 12, b.y2) - Math.max(ty - 12, b.y1));
+            if (ox > 0 && oy > 0) penalty += 20000 + ox * oy * 24;
           }
           if (penalty < bestScore) {
             bestScore = penalty;
@@ -437,230 +469,283 @@ export async function renderClientMapSnapshot(
         if (bestScore < 5000) break;
       }
 
-      cardOccupied.push({ x1: bestX, y1: bestY, x2: bestX + cardW, y2: bestY + cardH });
-      placed.push({ ...c, x: bestX, y: bestY, w: cardW, h: cardH });
+      cardOccupied.push({ x1: bestX, y1: bestY, x2: bestX + c.w, y2: bestY + c.h });
+      placed.push({ ...c, x: bestX, y: bestY });
     }
 
-    // Reserve all placed callout cards + legend before drawing background MRT / district labels
-    const occupied: { x1: number; y1: number; x2: number; y2: number }[] = [
+    const labelOccupied: { x1: number; y1: number; x2: number; y2: number }[] = [
       { ...legendBox },
-      ...placed.map((c) => ({ x1: c.x - 5, y1: c.y - 5, x2: c.x + c.w + 5, y2: c.y + c.h + 5 })),
+      ...(onlineBox ? [{ ...onlineBox }] : []),
+      ...(rightReservePx > 0 ? [{ x1: usableRight, y1: 0, x2: W, y2: H }] : []),
+      ...placed.map((c) => ({ x1: c.x - 8, y1: c.y - 8, x2: c.x + c.w + 8, y2: c.y + c.h + 8 })),
     ];
 
-    // Layer 2: Key MRT stations (exact website style, strictly collision-free with callout cards)
+    // Layer 2: MRT stations (larger 16px labels)
     const sortedMrts = [...MAP_MRT_STATIONS].sort((a, b) => a.priority - b.priority);
-    ctx.font = `600 13px ${fontStack}`;
+    ctx.font = `600 16px ${fontStack}`;
     for (const st of sortedMrts) {
       const pt = map.project([st.lng, st.lat]);
-      if (pt.x < 24 || pt.x > W - 24 || pt.y < 28 || pt.y > H - 28) continue;
+      if (pt.x < 18 || pt.x > usableRight - 24 || pt.y < 32 || pt.y > H - 24) continue;
 
-      // Station colored dot with white halo
       ctx.beginPath();
-      ctx.arc(pt.x, pt.y, 4.8, 0, Math.PI * 2);
+      ctx.arc(pt.x, pt.y, 5.5, 0, Math.PI * 2);
       ctx.fillStyle = '#ffffff';
       ctx.fill();
       ctx.beginPath();
-      ctx.arc(pt.x, pt.y, 2.8, 0, Math.PI * 2);
+      ctx.arc(pt.x, pt.y, 3.2, 0, Math.PI * 2);
       ctx.fillStyle = st.lineColor;
       ctx.fill();
 
       const tw = ctx.measureText(st.name).width;
-      const box = { x1: pt.x + 6, y1: pt.y - 9, x2: pt.x + 14 + tw, y2: pt.y + 9 };
-      const collides = occupied.some(
-        (b) => !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2),
-      );
-      if (!collides && box.x2 < W - 18) {
-        occupied.push(box);
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = 'rgba(255,255,255,0.92)';
-        ctx.strokeText(st.name, pt.x + 8.5, pt.y + 4.5);
+      const box = { x1: pt.x + 8, y1: pt.y - 11, x2: pt.x + 16 + tw, y2: pt.y + 11 };
+      if (
+        !labelOccupied.some((b) => !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2)) &&
+        box.x2 < usableRight - 14
+      ) {
+        labelOccupied.push(box);
+        ctx.lineWidth = 3.8;
+        ctx.strokeStyle = 'rgba(255,255,255,0.94)';
+        ctx.strokeText(st.name, pt.x + 10, pt.y + 5.5);
         ctx.fillStyle = '#475569';
-        ctx.fillText(st.name, pt.x + 8.5, pt.y + 4.5);
+        ctx.fillText(st.name, pt.x + 10, pt.y + 5.5);
       }
     }
 
-    // Layer 3: Key District Landmarks (skip any colliding with callout cards or MRT labels)
-    ctx.font = `700 14.5px ${fontStack}`;
+    // Layer 3: Key District Landmarks (18px bold)
+    ctx.font = `800 18px ${fontStack}`;
     for (const lm of DISTRICT_LABELS) {
       const pt = map.project([lm.lng, lm.lat]);
-      if (pt.x < 28 || pt.x > W - 28 || pt.y < 24 || pt.y > H - 24) continue;
+      if (pt.x < 34 || pt.x > usableRight - 34 || pt.y < 30 || pt.y > H - 30) continue;
       const lw = ctx.measureText(lm.label).width;
-      const box = { x1: pt.x - lw / 2 - 4, y1: pt.y - 26, x2: pt.x + lw / 2 + 4, y2: pt.y - 8 };
-      const collides = occupied.some(
-        (b) => !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2),
-      );
-      if (collides) continue;
-      occupied.push(box);
+      const box = { x1: pt.x - lw / 2 - 4, y1: pt.y - 26, x2: pt.x + lw / 2 + 4, y2: pt.y - 6 };
+      if (labelOccupied.some((b) => !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2))) continue;
+      labelOccupied.push(box);
       ctx.textAlign = 'center';
-      ctx.lineWidth = 3.5;
-      ctx.strokeStyle = 'rgba(255,255,255,0.94)';
-      ctx.strokeText(lm.label, pt.x, pt.y - 13);
-      ctx.fillStyle = '#18181b';
-      ctx.fillText(lm.label, pt.x, pt.y - 13);
+      ctx.lineWidth = 4.2;
+      ctx.strokeStyle = 'rgba(255,255,255,0.95)';
+      ctx.strokeText(lm.label, pt.x, pt.y - 12);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillText(lm.label, pt.x, pt.y - 12);
     }
     ctx.textAlign = 'left';
 
-    // Draw smooth leader lines first
+    // Leader lines
     for (const c of placed) {
-      const nearX = Math.max(c.x, Math.min(c.hubX, c.x + c.w));
-      const nearY = Math.max(c.y, Math.min(c.hubY, c.y + c.h));
-      const mx = (c.hubX + nearX) / 2;
-
+      const nearX = Math.max(c.x, Math.min(c.hub.x, c.x + c.w));
+      const nearY = Math.max(c.y, Math.min(c.hub.y, c.y + c.h));
       ctx.save();
       ctx.beginPath();
-      ctx.moveTo(c.hubX, c.hubY);
-      ctx.quadraticCurveTo(mx, c.hubY, nearX, nearY);
-      ctx.strokeStyle = c.hiring ? 'rgba(18, 87, 253, 0.78)' : 'rgba(71, 85, 105, 0.82)';
-      ctx.lineWidth = c.hiring ? 2 : 1.6;
-      if (c.isArea) ctx.setLineDash([5, 3]);
+      ctx.moveTo(c.hub.x, c.hub.y);
+      ctx.lineTo(nearX, nearY);
+      ctx.strokeStyle = c.hub.hasHiring ? '#1257fd' : '#141414';
+      ctx.lineWidth = c.hub.hasHiring ? 2.8 : 2.4;
+      if (c.hub.isAreaOnly) ctx.setLineDash([6, 4]);
       ctx.stroke();
       ctx.restore();
     }
 
-    // Draw exact GPS hub rings (website blue anchor style)
+    // Hub anchor pins
     for (const h of hubs) {
       ctx.save();
       ctx.beginPath();
-      ctx.arc(h.x, h.y, 11, 0, Math.PI * 2);
-      ctx.fillStyle = h.hasHiring ? 'rgba(18, 87, 253, 0.22)' : 'rgba(18, 87, 253, 0.15)';
+      ctx.arc(h.x, h.y, 15, 0, Math.PI * 2);
+      ctx.fillStyle = h.hasHiring ? 'rgba(18, 87, 253, 0.24)' : 'rgba(20, 20, 20, 0.16)';
       ctx.fill();
 
       ctx.beginPath();
-      ctx.arc(h.x, h.y, 7, 0, Math.PI * 2);
-      ctx.fillStyle = h.hasHiring ? '#1257fd' : '#ffffff';
+      ctx.arc(h.x, h.y, 9, 0, Math.PI * 2);
+      ctx.fillStyle = h.hasHiring ? '#1257fd' : '#141414';
       ctx.fill();
-      ctx.lineWidth = 2.6;
-      ctx.strokeStyle = '#1257fd';
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#ffffff';
       ctx.stroke();
       ctx.restore();
     }
 
-    // Draw crisp mobile-legible website floating callout cards
+    // Layer 4: GIANT Mobile-First Aggregated Callout Cards
     for (const c of placed) {
       ctx.save();
-      ctx.shadowColor = 'rgba(15, 23, 42, 0.12)';
-      ctx.shadowBlur = 12;
-      ctx.shadowOffsetY = 3;
-      drawRoundedRect(ctx, c.x, c.y, c.w, c.h, 10);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.97)';
+      ctx.shadowColor = 'rgba(15, 23, 42, 0.16)';
+      ctx.shadowBlur = 16;
+      ctx.shadowOffsetY = 5;
+      drawRoundedRect(ctx, c.x, c.y, c.w, c.h, 14);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.98)';
       ctx.fill();
       ctx.restore();
 
       ctx.save();
-      drawRoundedRect(ctx, c.x, c.y, c.w, c.h, 10);
-      ctx.lineWidth = 1.6;
-      ctx.strokeStyle = c.isArea ? '#64748b' : '#cbd5e1';
-      if (c.isArea) ctx.setLineDash([5, 3]);
+      drawRoundedRect(ctx, c.x, c.y, c.w, c.h, 14);
+      ctx.lineWidth = 2.4;
+      ctx.strokeStyle = c.hub.hasHiring ? '#1257fd' : c.hub.isAreaOnly ? '#475569' : '#141414';
+      if (c.hub.isAreaOnly) ctx.setLineDash([6, 4]);
       ctx.stroke();
       ctx.restore();
 
-      // Index / count pill badge
-      const bx = c.x + 11;
-      const by = c.y + 10;
-      ctx.font = `700 13px ${fontStack}`;
-      const bw = Math.max(26, Math.ceil(ctx.measureText(c.badgeText).width) + 12);
-      drawRoundedRect(ctx, bx, by, bw, 22, 11);
-      ctx.fillStyle = c.hiring ? '#1257fd' : '#141414';
-      ctx.fill();
-      ctx.fillStyle = '#ffffff';
-      ctx.textAlign = 'center';
-      ctx.fillText(c.badgeText, bx + bw / 2, by + 15.5);
-      ctx.textAlign = 'left';
-
-      // Date pill
-      ctx.font = `700 13.5px ${fontStack}`;
-      ctx.fillStyle = c.hiring ? '#1257fd' : '#1e293b';
-      ctx.fillText(c.dateText, bx + bw + 7, by + 15.5);
-
-      // Right extra tag (招人)
-      if (c.extraTag) {
-        ctx.font = `700 13px ${fontStack}`;
-        ctx.fillStyle = '#1257fd';
-        ctx.textAlign = 'right';
-        ctx.fillText(c.extraTag, c.x + c.w - 11, by + 15.5);
+      let cursorY = c.y + 14;
+      c.shown.forEach((it, rIdx) => {
+        const bx = c.x + 14;
+        const badgeText = String(it.index).padStart(2, '0');
+        drawRoundedRect(ctx, bx, cursorY, 40, 29, 14.5);
+        ctx.fillStyle = it.hiring ? '#1257fd' : '#141414';
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `900 19px ${fontStack}`;
+        ctx.textAlign = 'center';
+        ctx.fillText(badgeText, bx + 20, cursorY + 21);
         ctx.textAlign = 'left';
+
+        ctx.font = `800 19.5px ${fontStack}`;
+        ctx.fillStyle = it.hiring ? '#1257fd' : '#334155';
+        ctx.fillText(`${fmtShortMd(it.event.startAt)} ${fmtShortTime(it.event.startAt)}`, bx + 49, cursorY + 21);
+
+        if (it.hiring) {
+          drawRoundedRect(ctx, c.x + c.w - 64, cursorY + 1, 50, 26, 13);
+          ctx.fillStyle = '#eef3ff';
+          ctx.fill();
+          ctx.fillStyle = '#1257fd';
+          ctx.font = `900 17px ${fontStack}`;
+          ctx.textAlign = 'center';
+          ctx.fillText('在招', c.x + c.w - 39, cursorY + 20);
+          ctx.textAlign = 'left';
+        }
+
+        // Giant activity title (26px single / 22.5px multi!)
+        ctx.font = `900 ${c.shown.length === 1 ? 26 : 22.5}px ${fontStack}`;
+        ctx.fillStyle = '#0a0a0a';
+        ctx.fillText(truncText(ctx, it.shortTitle, c.w - 28), bx, cursorY + (c.shown.length === 1 ? 65 : 59));
+
+        cursorY += c.shown.length === 1 ? 80 : 70;
+        if (rIdx < c.shown.length - 1) {
+          ctx.beginPath();
+          ctx.moveTo(c.x + 14, cursorY - 6);
+          ctx.lineTo(c.x + c.w - 14, cursorY - 6);
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+      });
+
+      if (c.extraCount > 0) {
+        ctx.font = `800 18px ${fontStack}`;
+        ctx.fillStyle = '#1257fd';
+        ctx.fillText(`+ 另有 ${c.extraCount} 场同地活动`, c.x + 14, cursorY + 14);
       }
 
-      // Event Title (high contrast, mobile-readable)
-      ctx.font = `700 15px ${fontStack}`;
-      ctx.fillStyle = '#0a0a0a';
-      ctx.fillText(truncText(ctx, c.titleText, c.w - 22), c.x + 11, c.y + 52);
-
-      // MRT / venue subtitle
-      ctx.font = `600 12.5px ${fontStack}`;
-      ctx.fillStyle = '#475569';
-      ctx.fillText(truncText(ctx, `📍 ${c.subText}`, c.w - 22), c.x + 11, c.y + 72);
+      ctx.font = `700 19.5px ${fontStack}`;
+      ctx.fillStyle = '#334155';
+      ctx.fillText(truncText(ctx, `📍 ${c.subText}`, c.w - 28), c.x + 14, c.y + c.h - 15);
     }
 
-    // Layer 5: Crisp bottom-right website semantic legend (enlarged for phone screens)
+    // Layer 5: Floating Bottom-Left "Online" Box (20px bold!)
+    if (onlineBox && onlineItems.length > 0) {
+      const ox = onlineBox.x1;
+      const oy = onlineBox.y1;
+      ctx.save();
+      ctx.shadowColor = 'rgba(15, 23, 42, 0.16)';
+      ctx.shadowBlur = 14;
+      ctx.shadowOffsetY = 4;
+      drawRoundedRect(ctx, ox, oy, onlineW, onlineH, 14);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.98)';
+      ctx.fill();
+      ctx.restore();
+
+      drawRoundedRect(ctx, ox, oy, onlineW, onlineH, 14);
+      ctx.strokeStyle = '#141414';
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+
+      ctx.save();
+      drawRoundedRect(ctx, ox, oy, onlineW, 42, 12);
+      ctx.fillStyle = '#141414';
+      ctx.fill();
+      ctx.fillRect(ox, oy + 24, onlineW, 18);
+      ctx.restore();
+
+      ctx.font = `900 20px ${fontStack}`;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(`💻 线上直播 · ${onlineItems.length} 场免通勤`, ox + 14, oy + 28.5);
+
+      let ry = oy + 68;
+      for (const item of shownOnline) {
+        drawRoundedRect(ctx, ox + 14, ry - 20, 38, 28, 14);
+        ctx.fillStyle = item.hiring ? '#1257fd' : '#141414';
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `900 17.5px ${fontStack}`;
+        ctx.textAlign = 'center';
+        ctx.fillText(String(item.index).padStart(2, '0'), ox + 33, ry - 0.5);
+        ctx.textAlign = 'left';
+
+        ctx.font = `800 20.5px ${fontStack}`;
+        ctx.fillStyle = '#0a0a0a';
+        ctx.fillText(truncText(ctx, item.shortTitle, onlineW - 72), ox + 60, ry + 0.5);
+        ry += onlineRowH;
+      }
+      if (extraOnline > 0) {
+        ctx.font = `700 18px ${fontStack}`;
+        ctx.fillStyle = '#475569';
+        ctx.fillText(`+ 另有 ${extraOnline} 场线上活动`, ox + 14, ry - 4);
+      }
+    }
+
+    // Layer 6: Bottom-right crisp legend (18px bold!)
     const lx = legendBox.x1;
     const ly = legendBox.y1;
-    const lw = legendBox.x2 - legendBox.x1;
-    const lh = legendBox.y2 - legendBox.y1;
     ctx.save();
-    ctx.shadowColor = 'rgba(15, 23, 42, 0.10)';
-    ctx.shadowBlur = 10;
-    ctx.shadowOffsetY = 2;
-    drawRoundedRect(ctx, lx, ly, lw, lh, 10);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+    ctx.shadowColor = 'rgba(15, 23, 42, 0.14)';
+    ctx.shadowBlur = 12;
+    ctx.shadowOffsetY = 3;
+    drawRoundedRect(ctx, lx, ly, legendW, legendH, 12);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.97)';
     ctx.fill();
     ctx.restore();
-    drawRoundedRect(ctx, lx, ly, lw, lh, 10);
+    drawRoundedRect(ctx, lx, ly, legendW, legendH, 12);
     ctx.strokeStyle = '#cbd5e1';
-    ctx.lineWidth = 1.2;
+    ctx.lineWidth = 1.6;
     ctx.stroke();
 
-    // Row 1: exact address
-    drawRoundedRect(ctx, lx + 14, ly + 14, 20, 12, 3);
+    ctx.beginPath();
+    ctx.arc(lx + 22, ly + 30, 7.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#1257fd';
+    ctx.fill();
+    ctx.font = `800 18px ${fontStack}`;
+    ctx.fillStyle = '#0f172a';
+    ctx.fillText('在招公司', lx + 38, ly + 36);
+
+    ctx.beginPath();
+    ctx.arc(lx + 158, ly + 30, 7.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#141414';
+    ctx.fill();
+    ctx.fillText('社区活动', lx + 174, ly + 36);
+
+    drawRoundedRect(ctx, lx + 14, ly + 56, 24, 16, 4);
     ctx.fillStyle = '#ffffff';
     ctx.fill();
-    ctx.strokeStyle = '#52525b';
-    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = '#141414';
+    ctx.lineWidth = 2;
     ctx.stroke();
-    ctx.font = `600 12.5px ${fontStack}`;
-    ctx.fillStyle = '#1e293b';
-    ctx.fillText('确定具体地址', lx + 42, ly + 24.5);
+    ctx.font = `700 17px ${fontStack}`;
+    ctx.fillStyle = '#334155';
+    ctx.fillText('确定地址', lx + 46, ly + 70);
 
-    // Row 2: area only
     ctx.save();
-    drawRoundedRect(ctx, lx + 14, ly + 37, 20, 12, 3);
-    ctx.strokeStyle = '#64748b';
-    ctx.lineWidth = 1.6;
+    drawRoundedRect(ctx, lx + 142, ly + 56, 24, 16, 4);
+    ctx.strokeStyle = '#475569';
+    ctx.lineWidth = 2;
     ctx.setLineDash([4, 2]);
     ctx.stroke();
     ctx.restore();
-    ctx.fillText('仅确定区域（具体地址待公布）', lx + 42, ly + 47.5);
+    ctx.fillText('区域待公布', lx + 174, ly + 70);
 
-    // Divider
-    ctx.beginPath();
-    ctx.moveTo(lx + 14, ly + 62);
-    ctx.lineTo(lx + lw - 14, ly + 62);
-    ctx.strokeStyle = '#e2e8f0';
-    ctx.lineWidth = 1.2;
-    ctx.stroke();
-
-    // Row 3: hiring dot + community dot
-    ctx.beginPath();
-    ctx.arc(lx + 21, ly + 80, 5, 0, Math.PI * 2);
-    ctx.fillStyle = '#1257fd';
-    ctx.fill();
-    ctx.fillStyle = '#1e293b';
-    ctx.fillText('主办方在招人', lx + 33, ly + 84.5);
-
-    ctx.beginPath();
-    ctx.arc(lx + 150, ly + 80, 5, 0, Math.PI * 2);
-    ctx.fillStyle = '#ffffff';
-    ctx.fill();
-    ctx.strokeStyle = '#1257fd';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    ctx.fillStyle = '#1e293b';
-    ctx.fillText('社区活动', lx + 162, ly + 84.5);
-
-    // Subtle OpenFreeMap attribution
-    ctx.font = `500 10.5px ${fontStack}`;
-    ctx.fillStyle = '#64748b';
-    ctx.fillText('Basemap © OpenFreeMap / OpenStreetMap', 12, H - 10);
+    // Subtle attribution top-left so right Dock edge stays spotless
+    ctx.font = `600 13px ${fontStack}`;
+    ctx.fillStyle = 'rgba(71, 85, 105, 0.85)';
+    ctx.textAlign = 'left';
+    ctx.fillText(
+      focusMode !== 'island' ? '核心活动区放大 · © OpenFreeMap' : '新加坡全岛 · © OpenFreeMap',
+      16,
+      24,
+    );
 
     return out.toDataURL('image/png');
   } finally {

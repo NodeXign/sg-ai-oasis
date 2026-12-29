@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import type { Company, Lang } from '@/lib/types';
-import { getAdminEventsData } from '@/lib/events';
+import type { Company, EventSource, Lang } from '@/lib/types';
+import { eventSources, getAdminEventsData } from '@/lib/events';
 import { getJobsData, openRolesByCompany } from '@/lib/jobs';
 import { toXhsEventItem } from '@/lib/xhs-life-cards';
 import SiteHeader from '@/components/SiteHeader';
@@ -31,12 +31,16 @@ export default async function AdminPage({ params }: { params: { lang: Lang } }) 
 
   const openRoles = openRolesByCompany(jobs);
   const companyById: Record<string, Company> = Object.fromEntries(companies.map((c) => [c.id, c]));
+  const sourceById: Record<string, EventSource> = Object.fromEntries(eventSources.map((s) => [s.id, s]));
 
-  const enrichedSynced = syncedEvents.map((e) => toXhsEventItem(e, companyById, openRoles));
-  const enrichedFriends = friendEvents.map((e) => toXhsEventItem(e, companyById, openRoles));
+  const enrichedSynced = syncedEvents.map((e) => toXhsEventItem(e, companyById, openRoles, sourceById));
+  const enrichedFriends = friendEvents.map((e) => toXhsEventItem(e, companyById, openRoles, sourceById));
+  const communityLogos = eventSources
+    .filter((s) => s.avatarUrl)
+    .map((s) => ({ id: s.id, name: s.name, shortName: s.name.split('·')[0].trim(), avatarUrl: s.avatarUrl, avatarFit: s.avatarFit }));
 
   const today = sgtTodayYmd();
-  const end = addDaysYmd(today, 6);
+  const end = addDaysYmd(today, 13);
 
   return (
     <>
@@ -46,6 +50,7 @@ export default async function AdminPage({ params }: { params: { lang: Lang } }) 
           lang={lang}
           syncedEvents={enrichedSynced}
           initialFriendEvents={enrichedFriends}
+          communityLogos={communityLogos}
           defaultStartDate={today}
           defaultEndDate={end}
         />

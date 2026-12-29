@@ -1,20 +1,24 @@
 # 状态
 
-最后更新：2026-12-27 · Mac · Antigravity
+最后更新：2026-12-29 · Mac · Antigravity
 
 ## 下一步
 
-- 审阅并合并分支 `feat/community-orbit-split-layout` PR 到 `master` 触发 Vercel 正式发布，上线新版 `/[lang]/community`（左侧 2/3 星轨社区知识图谱 + 9 个官方公开社区 Logo + 右侧 1/3 MCP / GPT Plugin / Gemini / Cursor & VS Code 快捷接入栏）、`/.well-known/ai-plugin.json` 与 6 工具 `/api/mcp`（含 `search`、`fetch`），并在合并后抽查线上 `/zh/community`、`/.well-known/ai-plugin.json`、`POST /api/mcp`。
-- 审阅并合并当前分支 `fix/hide-admin-link-add-ai-tinkerers` PR 到 `master` 触发 Vercel 正式发布，上线「隐藏页脚后台入口 + 收录 AI Tinkerers Singapore 活动源与活动」。
-- 审阅并合并 `feat/analytics-layer` PR（替代仅装包无埋点的 PR #9），然后在 Vercel Dashboard → `sgaievent` → **Analytics** 点击 **Enable** 开启访客/PV 统计。
+- 审阅并验证刚上线正式环境的 `/zh/admin`（`https://sgaioasis.vercel.app/zh/admin`）：确认默认打开即为「版本 1 · 未来两周精选 + 全量汇总」、`14` 天窗口、2× Retina `2160×2880` 导出及扫码跳转。
 - 在 PostHog Cloud（免费 100 万事件/月）创建项目后，将 `NEXT_PUBLIC_POSTHOG_KEY`（及按区选填 `NEXT_PUBLIC_POSTHOG_HOST`）写入 Vercel 环境变量并触发一次 Redeploy，即可查看工具使用、外链转化漏斗与 Admin 导出次数。
-- 在手机浏览器实测 `https://sgaioasis.vercel.app/zh/admin`：选择任意日期范围（如 `11/28 – 12/5`），确认图 01 自动加载与网站一致的高清 2D 地图，点击「一键生成 N 张 1080×1440 PNG」后长按图片直接存相册；同时用手机扫码核实图 05 二维码跳转。
 - 若需保护 Vercel 线上的 `/api/admin/*` 接口，在 Vercel 环境变量中配置 `ADMIN_PASSWORD` 即可。
 - Supabase：在真实项目上按顺序执行 001–004，配置密钥（本机 `.env.local`、Vercel、GitHub Secrets）。
 - 种子公司与大会名单核对：`data/companies.json` 的 `conferences` 字段仍是空的。
 - 下一阶段：按简历和目标岗位做私有的个人匹配。
 
 ## 已完成
+
+- 2026-12-29（Mac · Antigravity · 分支 `feat/admin-ab-templates-v2`）：
+  - **正式发布 SG AI Oasis 图文后台 V4（版本 1 · 2× Retina 超清 + 未来两周全量汇总页）**：
+    - **默认选中版本 1（`variant-a`）与未来 14 天两周窗口**（`app/[lang]/admin/page.tsx`、`components/XhsAdminStudio.tsx`）：上部适度下移 `84px` 单行大标题 + 左侧 `808×1012`（约 3:4 竖向）核心走廊放大地图 + 右侧 `154×1012` 极窄圆窗 Logo 视窗栏（顶部显示两周活动总数 + 精选圆窗 + `+N 见汇总页`）。
+    - **新增「一页最全活动汇总页」**（`lib/xhs-life-cards.ts`）：精选详讲（`1页3场`，蓝/黑顶栏 + 实图海报 + 适合人群）与期内全量汇总（双栏时间表、自动对同时刻重复抓取去重、蓝底 `★01–06` 标记前页精选、`≤28` 场一页装完且最小字号 `≥19.5px`，超量自动均分多页）双层解耦；精准满足 `40% Notionaly / 20% Diagram Design / 40% Hairline` Life 配比。
+    - **2× Retina 超清与全 CDN 代理修复**（`app/api/admin/export-pack/route.ts`、`app/api/admin/image-proxy/route.ts`、`lib/client-card-png.ts`、`lib/client-map-snapshot.ts`）：双端（Playwright 与浏览器 `html-to-image`）统一输出 `2160×2880` PNG；扩展图片代理白名单至 16 个官方活动/社群域名；Playwright 内存 HTML 注入 `<base href>` 确保代理图片稳定加载；去除内联 `onerror` 脚本消除 sandbox 报错。
+    - **验证通过**：`npx tsc --noEmit`、`npm run build`（22/22 路由零报错）、Playwright 实测导出全部 5 张 `2160×2880` PNG（`1440px` 零溢出、`人在坡岛 ✓`、`Stay SG ✓`、图片/Logo 全绿）并逐张目视验收通过。
 
 - 2026-12-27（Mac · Antigravity · 分支 `fix/circular-stay-sg-logo`）：
   - **Stay SG 品牌 Logo 改为圆形徽章框**：`SiteHeader.tsx` 为顶栏 Logo 增加圆形白底细边框容器（`h-8 w-8 sm:h-9 sm:w-9 rounded-full p-1`），消除偏大顶边问题；重制 256×256 抗锯齿圆形徽章 `public/stay-sg-icon-square.png` 与 `app/icon.png`。
