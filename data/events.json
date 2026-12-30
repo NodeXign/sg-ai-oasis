@@ -1,30 +1,5 @@
 [
  {
-  "id": "meetup-317895367",
-  "title": "Crew Control: Harnessing AI Agents at Work with KiroCrew",
-  "startAt": "2026-12-29T07:00:00.000Z",
-  "endAt": null,
-  "venue": "",
-  "address": "",
-  "lat": null,
-  "lng": null,
-  "url": "https://www.meetup.com/aws-sbg-at-univ-of-sci-and-tech-of-southern-philippines/events/317895367/",
-  "coverImageUrl": "https://secure.meetupstatic.com/photos/event/9/3/0/4/highres_537577636.jpeg",
-  "organiser": "AWS SBG at Univ of Sci and Tech of Southern Philippines",
-  "isFree": null,
-  "price": null,
-  "status": "open",
-  "isOnline": true,
-  "tags": [],
-  "sourceIds": [
-   "meetup-sg-ai"
-  ],
-  "companyIds": [
-   "aws"
-  ],
-  "firstSeen": "2026-12-27"
- },
- {
   "id": "eb-1984265140450",
   "title": "Traditional Drawing + AI Art Creation Art Workshop 传统手绘&AI绘画工作坊 (Wed.周三)",
   "startAt": "2026-12-30T02:30:00.000Z",
@@ -57,38 +32,6 @@
   "firstSeen": "2026-12-27"
  },
  {
-  "id": "eb-1992288958907",
-  "title": "Certified Generative AI Professional - Self Study",
-  "startAt": "2026-12-31T02:00:00.000Z",
-  "endAt": "2026-12-31T04:00:00.000Z",
-  "venue": "Shaw House",
-  "address": "350 Orchard Road, Singapore, 238868",
-  "lat": 1.3058458,
-  "lng": 103.8312426,
-  "url": "https://www.eventbrite.sg/e/certified-generative-ai-professional-self-study-tickets-1992288958907",
-  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1187319800%2F3005960097515%2F1%2Foriginal.20260620-155336?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=f988b43e04787916855f2c7e0770954b",
-  "organiser": "Eventbrite",
-  "isFree": null,
-  "price": null,
-  "status": "open",
-  "isOnline": false,
-  "tags": [
-   "High Tech",
-   "Science & Technology",
-   "Class, Training, or Workshop",
-   "professional_ai",
-   "certified_ai",
-   "generative_study",
-   "ai_selflearning",
-   "generative_training"
-  ],
-  "sourceIds": [
-   "eventbrite-sg-ai"
-  ],
-  "companyIds": [],
-  "firstSeen": "2026-12-27"
- },
- {
   "id": "evt-ar37Wvus7zYdl0J",
   "title": "SQ micro-duck farm",
   "startAt": "2026-12-31T10:30:00.000Z",
@@ -112,27 +55,59 @@
   "firstSeen": "2026-11-22"
  },
  {
-  "id": "meetup-317998563",
-  "title": "FREE 3-Hour GenAI Training",
-  "startAt": "2027-01-02T15:00:00.000Z",
+  "id": "meetup-316869618",
+  "title": "From Copilot to Coding Agent: The New Developer Workflow",
+  "startAt": "2027-01-02T12:00:00.000Z",
   "endAt": null,
   "venue": "",
   "address": "",
   "lat": null,
   "lng": null,
-  "url": "https://www.meetup.com/ksug-hk/events/317998563/",
-  "coverImageUrl": "https://secure.meetupstatic.com/photos/event/8/4/b/b/highres_537753979.jpeg",
-  "organiser": "KSUG.AI Hong Kong (shutting down soon)",
+  "url": "https://www.meetup.com/cloud-experts-group/events/316869618/",
+  "coverImageUrl": "https://secure.meetupstatic.com/photos/event/5/7/8/c/highres_536482412.jpeg",
+  "organiser": "Cloud Experts Group",
   "isFree": null,
   "price": null,
   "status": "open",
-  "isOnline": true,
+  "isOnline": false,
   "tags": [],
   "sourceIds": [
    "meetup-sg-ai"
   ],
   "companyIds": [],
-  "firstSeen": "2026-12-29"
+  "firstSeen": "2026-12-30"
+ },
+ {
+  "id": "eb-2007992750370",
+  "title": "Ultimate 1 Day  Financial Advisor AI Lead Gen/Marketing Bootcamp",
+  "startAt": "2027-01-04T02:00:00.000Z",
+  "endAt": "2027-01-04T10:30:00.000Z",
+  "venue": "Suntec Singapore Convention & Exhibition Centre",
+  "address": "1 Raffles Boulevard, Singapore, 039593",
+  "lat": 1.2936739,
+  "lng": 103.8572447,
+  "url": "https://www.eventbrite.sg/e/ultimate-1-day-financial-advisor-ai-lead-genmarketing-bootcamp-tickets-2007992750370",
+  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1196029690%2F2987351106077%2F1%2Foriginal.20261018-065222?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=77b87336a566c2d245532d77e93874f3",
+  "organiser": "Eventbrite",
+  "isFree": null,
+  "price": null,
+  "status": "open",
+  "isOnline": false,
+  "tags": [
+   "Startups & Small Business",
+   "Business & Professional",
+   "Class, Training, or Workshop",
+   "2026_event",
+   "profitable_ai",
+   "ai_for_profits",
+   "kickstart_summit",
+   "summit_kickstart"
+  ],
+  "sourceIds": [
+   "eventbrite-sg-ai"
+  ],
+  "companyIds": [],
+  "firstSeen": "2026-12-30"
  },
  {
   "id": "eb-2007440841596",
@@ -144,7 +119,7 @@
   "lat": 1.3341981,
   "lng": 103.8490804,
   "url": "https://www.eventbrite.sg/e/free-ai-masterclass-tickets-2007440841596",
-  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1200154396%2F81430937181%2F1%2Foriginal.20261220-055921?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.136&fp-y=0.234&s=37b763fd9b0850b285266ffcb738fd7f",
+  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1200154396%2F81430937181%2F1%2Foriginal.20261220-055921?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.136&fp-y=0.234&s=e6c0fa6aa8560b4eb6fa21ccdfb2022b",
   "organiser": "Eventbrite",
   "isFree": null,
   "price": null,
@@ -187,6 +162,38 @@
   ],
   "companyIds": [],
   "firstSeen": "2026-12-27"
+ },
+ {
+  "id": "eb-2008032614605",
+  "title": "Intro to Using MatLAB for AI",
+  "startAt": "2027-01-06T02:00:00.000Z",
+  "endAt": "2027-01-06T05:00:00.000Z",
+  "venue": "CDE PC Cluster PC3 @ E2 Level 3",
+  "address": "1 Engineering Drive 2, Singapore, 117579",
+  "lat": 1.2993499,
+  "lng": 103.770916,
+  "url": "https://www.eventbrite.sg/e/intro-to-using-matlab-for-ai-tickets-2008032614605",
+  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1200457492%2F1744981187603%2F1%2Foriginal.20261228-031832?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=06e8eca4ff9548a06c0856ea93b2fcd9",
+  "organiser": "Eventbrite",
+  "isFree": null,
+  "price": null,
+  "status": "open",
+  "isOnline": false,
+  "tags": [
+   "High Tech",
+   "Science & Technology",
+   "Class, Training, or Workshop",
+   "Workshop",
+   "Event",
+   "Design",
+   "Crashcourse",
+   "figmaaster"
+  ],
+  "sourceIds": [
+   "eventbrite-sg-ai"
+  ],
+  "companyIds": [],
+  "firstSeen": "2026-12-30"
  },
  {
   "id": "evt-SDbxfhJVIJqTikJ",
@@ -398,7 +405,7 @@
   "lat": 1.3162009,
   "lng": 103.86285,
   "url": "https://www.eventbrite.com/e/practical-ai-workshop-outsourcing-solutions-hands-on-lab-tickets-2006358667785",
-  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199958550%2F3023314482758%2F1%2Foriginal.20261217-084739?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=f6eec467a5545eb4cbcab4f6365784fb",
+  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199958550%2F3023314482758%2F1%2Foriginal.20261217-084739?crop=focalpoint&fit=crop&w=400&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=8b5c890f2e10c110ec8191ad355f566a",
   "organiser": "Eventbrite",
   "isFree": null,
   "price": null,
@@ -479,7 +486,7 @@
   "lat": 1.311461,
   "lng": 103.863627,
   "url": "https://www.eventbrite.com/e/put-your-ai-employee-to-work-tickets-2006917968669",
-  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199895410%2F1446375709213%2F1%2Foriginal.20261216-104916?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=207a2a3f156b5040c93b52db8ebb9000",
+  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199895410%2F1446375709213%2F1%2Foriginal.20261216-104916?crop=focalpoint&fit=crop&w=400&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=643579644983a60d90a5ec34ffc1dcef",
   "organiser": "Eventbrite",
   "isFree": null,
   "price": null,
@@ -525,6 +532,70 @@
    "google"
   ],
   "firstSeen": "2026-12-27"
+ },
+ {
+  "id": "eb-2008010887619",
+  "title": "2027 Enterprise AI Transformation Exchange",
+  "startAt": "2027-01-08T06:00:00.000Z",
+  "endAt": "2027-01-08T09:00:00.000Z",
+  "venue": "079908",
+  "address": "81 Anson Road Level 8, Office #8.3, Singapore, Singapore 079908",
+  "lat": 1.2738512,
+  "lng": 103.8450817,
+  "url": "https://www.eventbrite.com/e/2027-enterprise-ai-transformation-exchange-tickets-2008010887619",
+  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1200458033%2F3024317330897%2F1%2Foriginal.20261228-034429?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=fb3027609285c1fda2940048d6fc6be5",
+  "organiser": "Eventbrite",
+  "isFree": null,
+  "price": null,
+  "status": "open",
+  "isOnline": false,
+  "tags": [
+   "Startups & Small Business",
+   "Business & Professional",
+   "Seminar or Talk",
+   "ai_transformation",
+   "enterprise_ai2027",
+   "ai_exchange_event",
+   "future_enterpriseai",
+   "digital_ai2027"
+  ],
+  "sourceIds": [
+   "eventbrite-sg-ai"
+  ],
+  "companyIds": [],
+  "firstSeen": "2026-12-30"
+ },
+ {
+  "id": "eb-2008133130250",
+  "title": "2027 Enterprise AI Transformation Networking Session",
+  "startAt": "2027-01-08T06:00:00.000Z",
+  "endAt": "2027-01-08T09:00:00.000Z",
+  "venue": "M Hotel Singapore",
+  "address": "81 Anson Road Level 8, Office #8.3, Singapore, 079908",
+  "lat": 1.2738512,
+  "lng": 103.8450817,
+  "url": "https://www.eventbrite.com/e/2027-enterprise-ai-transformation-networking-session-tickets-2008133130250",
+  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1200516814%2F3024370581057%2F1%2Foriginal.20261229-082417?crop=focalpoint&fit=crop&w=400&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.464&fp-y=0.011&s=6b23eda7832cd5b54f2f42c44359641b",
+  "organiser": "Eventbrite",
+  "isFree": null,
+  "price": null,
+  "status": "open",
+  "isOnline": false,
+  "tags": [
+   "Startups & Small Business",
+   "Business & Professional",
+   "Meeting or Networking Event",
+   "ai_event",
+   "business_ai",
+   "enterprise_ai",
+   "ai_transformation",
+   "networking2027"
+  ],
+  "sourceIds": [
+   "eventbrite-sg-ai"
+  ],
+  "companyIds": [],
+  "firstSeen": "2026-12-30"
  },
  {
   "id": "meetup-316861965",
@@ -582,7 +653,7 @@
   "lat": 1.293928,
   "lng": 103.8418644,
   "url": "https://www.eventbrite.sg/e/minecraft-education-and-ai-workshop-for-kids-ages-7-9-singapore-tickets-2007545588898",
-  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1200343208%2F2996909126130%2F1%2Foriginal.20261224-030038?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.154&fp-y=0.552&s=9aaa26206af9c8685cd9581aa5b0cd6c",
+  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1200343208%2F2996909126130%2F1%2Foriginal.20261224-030038?crop=focalpoint&fit=crop&w=400&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.154&fp-y=0.552&s=dfacf4579032bf26a345f6f3dcc53b3e",
   "organiser": "Eventbrite",
   "isFree": null,
   "price": null,
@@ -619,7 +690,7 @@
   "lat": 1.319711,
   "lng": 103.89244,
   "url": "https://www.eventbrite.sg/e/2027-market-outlook-investing-in-an-ai-native-era-tickets-2006495295442",
-  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199945929%2F3023653774289%2F1%2Foriginal.20261217-020416?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.11&fp-y=0.586&s=414e5c90a169bb17ebbbf872526634d6",
+  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199945929%2F3023653774289%2F1%2Foriginal.20261217-020416?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.11&fp-y=0.586&s=be86548f19c54a95567999d7f0edb92c",
   "organiser": "Eventbrite",
   "isFree": null,
   "price": null,
@@ -757,6 +828,7 @@
    "Cybersecurity"
   ],
   "sourceIds": [
+   "meetup-sg-ai",
    "sginnovate"
   ],
   "companyIds": [],
@@ -843,7 +915,7 @@
   "lat": 1.2947532,
   "lng": 103.8528602,
   "url": "https://www.eventbrite.com/e/marketing-ai-talk-x-networking-free-online-singapore-tickets-2004732431669",
-  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1196471161%2F447307702198%2F1%2Foriginal.20261023-203509?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.541&fp-y=0.309&s=08d3a4d794b0cd3b17322d8953b78ef9",
+  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1196471161%2F447307702198%2F1%2Foriginal.20261023-203509?crop=focalpoint&fit=crop&w=400&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.541&fp-y=0.309&s=c94237f123070023357e310014ed208e",
   "organiser": "Eventbrite",
   "isFree": null,
   "price": null,
@@ -853,43 +925,6 @@
    "Startups & Small Business",
    "Business & Professional",
    "Meeting or Networking Event"
-  ],
-  "sourceIds": [
-   "eventbrite-sg-ai"
-  ],
-  "companyIds": [],
-  "firstSeen": "2026-12-27"
- },
- {
-  "id": "eb-2004526051380",
-  "title": "AI & Tech Networking Event in Singapore by Startup Valley",
-  "startAt": "2027-01-14T11:00:00.000Z",
-  "endAt": "2027-01-14T14:00:00.000Z",
-  "venue": "The Vibe",
-  "address": "60 Paya Lebar Road, Singapore, 409051",
-  "lat": 1.318704,
-  "lng": 103.893087,
-  "url": "https://www.eventbrite.com/e/ai-tech-networking-event-in-singapore-by-startup-valley-tickets-2004526051380",
-  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1196349874%2F3003053363819%2F1%2Foriginal.20261022-095735?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.016&fp-y=0.051&s=d57859735cc70a3d12c7950912a1cbef",
-  "organiser": "Eventbrite",
-  "isFree": null,
-  "price": null,
-  "status": "open",
-  "isOnline": false,
-  "tags": [
-   "Startups & Small Business",
-   "Business & Professional",
-   "Meeting or Networking Event",
-   "Tech",
-   "Investing",
-   "Startup",
-   "Investors",
-   "Singapore",
-   "Startups",
-   "Pitch",
-   "Pitching",
-   "pitch_to_investors",
-   "pitch_competition"
   ],
   "sourceIds": [
    "eventbrite-sg-ai"
@@ -991,75 +1026,6 @@
   "firstSeen": "2026-12-27"
  },
  {
-  "id": "eb-2007545736339",
-  "title": "PictoBlox AI Game Development and Coding for Kids Ages 10-12 | Singapore",
-  "startAt": "2027-01-16T05:00:00.000Z",
-  "endAt": "2027-01-16T07:00:00.000Z",
-  "venue": "Empire AI River Valley",
-  "address": "8 Mohd Sultan Road #03-01, Singapore, 238958",
-  "lat": 1.293928,
-  "lng": 103.8418644,
-  "url": "https://www.eventbrite.sg/e/pictoblox-ai-game-development-and-coding-for-kids-ages-10-12-singapore-tickets-2007545736339",
-  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1200344251%2F2996909126130%2F1%2Foriginal.20261224-033359?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=015748099590d40ea0bf68760c05e130",
-  "organiser": "Eventbrite",
-  "isFree": null,
-  "price": null,
-  "status": "open",
-  "isOnline": false,
-  "tags": [
-   "Education",
-   "Family & Education",
-   "Class, Training, or Workshop",
-   "Pictoblox",
-   "Gamedevelopment",
-   "Codingforkids",
-   "Kidslearning",
-   "Singaporeevent",
-   "Thingstodoforkids",
-   "activities_for_children",
-   "weekend_activities",
-   "aiforkids",
-   "aiworkshop"
-  ],
-  "sourceIds": [
-   "eventbrite-sg-ai"
-  ],
-  "companyIds": [],
-  "firstSeen": "2026-12-27"
- },
- {
-  "id": "eb-2005497421775",
-  "title": "PEASE Cafe: Your Story in the Age of AI",
-  "startAt": "2027-01-16T05:30:00.000Z",
-  "endAt": "2027-01-16T09:00:00.000Z",
-  "venue": "Brahm Centre @ Newton L4",
-  "address": "47 Scotts Road ##04-02A, Singapore, 228233",
-  "lat": 1.31221,
-  "lng": 103.8371106,
-  "url": "https://www.eventbrite.sg/e/pease-cafe-your-story-in-the-age-of-ai-tickets-2005497421775",
-  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199387540%2F2848464248221%2F1%2Foriginal.20261208-044721?crop=focalpoint&fit=crop&w=382&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=8cc9306ae8a228a59adbeca80d3b38f9",
-  "organiser": "Eventbrite",
-  "isFree": null,
-  "price": null,
-  "status": "open",
-  "isOnline": false,
-  "tags": [
-   "High Tech",
-   "Science & Technology",
-   "Seminar or Talk",
-   "future_tech",
-   "ai_innovation",
-   "tech_future",
-   "ai_impact",
-   "pease_cafe"
-  ],
-  "sourceIds": [
-   "eventbrite-sg-ai"
-  ],
-  "companyIds": [],
-  "firstSeen": "2026-12-27"
- },
- {
   "id": "evt-rEDmA5D1E11KHYk",
   "title": "Builder Show & Tell with Langfuse",
   "startAt": "2027-01-19T10:00:00.000Z",
@@ -1104,38 +1070,6 @@
   ],
   "companyIds": [],
   "firstSeen": "2026-12-06"
- },
- {
-  "id": "eb-2004807058881",
-  "title": "THE AI-AUGMENTED LEADER",
-  "startAt": "2027-01-20T01:00:00.000Z",
-  "endAt": "2027-01-20T03:00:00.000Z",
-  "venue": "Holiday Inn Singapore Atrium by IHG",
-  "address": "317 Outram Road, Singapore, 169075",
-  "lat": 1.28881,
-  "lng": 103.83426,
-  "url": "https://www.eventbrite.hk/e/the-ai-augmented-leader-tickets-2004807058881",
-  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F710198219%2F111603426431%2F1%2Foriginal.20240303-120751?w=512&auto=format%2Ccompress&q=75&sharp=10&rect=102%2C0%2C1844%2C922&s=47b87a8146922a8272a134a02ff0a654",
-  "organiser": "Eventbrite",
-  "isFree": null,
-  "price": null,
-  "status": "open",
-  "isOnline": false,
-  "tags": [
-   "Sales & Marketing",
-   "Business & Professional",
-   "Class, Training, or Workshop",
-   "Yijing",
-   "Problemsolving",
-   "mobile_number",
-   "mobile_number_profiling",
-   "change_luck"
-  ],
-  "sourceIds": [
-   "eventbrite-sg-ai"
-  ],
-  "companyIds": [],
-  "firstSeen": "2026-12-27"
  },
  {
   "id": "evt-OQ8zxj0ZVpCswDW",
@@ -1188,6 +1122,41 @@
   "firstSeen": "2026-12-18"
  },
  {
+  "id": "eb-2004547112374",
+  "title": "Tech Career Roundtable x Startup Networking",
+  "startAt": "2027-01-21T08:00:00.000Z",
+  "endAt": "2027-01-21T10:00:00.000Z",
+  "venue": "Hotel Boss, Level 4, Jubilicious Cafe",
+  "address": "500 Jalan Sultan, Singapore, 199020",
+  "lat": 1.3060686,
+  "lng": 103.860279,
+  "url": "https://www.eventbrite.com/e/tech-career-roundtable-x-startup-networking-tickets-2004547112374",
+  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1197539241%2F3018167307993%2F1%2Foriginal.20261108-174206?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.528&fp-y=0.235&s=5229ddbf36e8401ac36d132d91f5c81c",
+  "organiser": "Eventbrite",
+  "isFree": null,
+  "price": null,
+  "status": "open",
+  "isOnline": false,
+  "tags": [
+   "Startups & Small Business",
+   "Business & Professional",
+   "Meeting or Networking Event",
+   "Networking",
+   "Ai",
+   "Startups",
+   "Innovationhub",
+   "Startupnetwork",
+   "foundersconnect",
+   "founderstable",
+   "techstartupmeet"
+  ],
+  "sourceIds": [
+   "eventbrite-sg-ai"
+  ],
+  "companyIds": [],
+  "firstSeen": "2026-12-30"
+ },
+ {
   "id": "eb-2007732853010",
   "title": "AI Tech & Startup Night — Singapore",
   "startAt": "2027-01-21T10:00:00.000Z",
@@ -1217,43 +1186,6 @@
    "Singapore",
    "Pitch",
    "business_networking"
-  ],
-  "sourceIds": [
-   "eventbrite-sg-ai"
-  ],
-  "companyIds": [],
-  "firstSeen": "2026-12-27"
- },
- {
-  "id": "eb-2007739449741",
-  "title": "AI Tech Founders & Investors: Pitch & Connect I Singapore",
-  "startAt": "2027-01-21T10:00:00.000Z",
-  "endAt": "2027-01-21T13:00:00.000Z",
-  "venue": "SOS Bar Restaurant",
-  "address": "6 Marina Boulevard ##01-18/19, Singapore, 018985",
-  "lat": 1.2805968,
-  "lng": 103.8528441,
-  "url": "https://www.eventbrite.com/e/ai-tech-founders-investors-pitch-connect-i-singapore-tickets-2007739449741",
-  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1192319768%2F3001223644819%2F1%2Foriginal.20260831-221811?crop=focalpoint&fit=crop&w=382&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=5c151cc966d7ae1f3a0efa060080c019",
-  "organiser": "Eventbrite",
-  "isFree": null,
-  "price": null,
-  "status": "open",
-  "isOnline": false,
-  "tags": [
-   "High Tech",
-   "Science & Technology",
-   "Meeting or Networking Event",
-   "Networking",
-   "Investment",
-   "Technology",
-   "Entrepreneurship",
-   "Startup",
-   "Investors",
-   "Ai",
-   "Singapore",
-   "Pitch",
-   "Founders"
   ],
   "sourceIds": [
    "eventbrite-sg-ai"
@@ -1448,7 +1380,7 @@
   "lat": 1.279659,
   "lng": 103.8514118,
   "url": "https://www.eventbrite.com/e/build-an-ai-native-finance-team-workshop-tickets-2006847322364",
-  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199836730%2F3023316472590%2F1%2Foriginal.20261215-153707?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.064&fp-y=0.492&s=74ab56d01839901d42193605688b8b9c",
+  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199836730%2F3023316472590%2F1%2Foriginal.20261215-153707?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.064&fp-y=0.492&s=5e478033fe24f013f965fa4fa99d223d",
   "organiser": "Eventbrite",
   "isFree": null,
   "price": null,
@@ -1496,6 +1428,43 @@
   "firstSeen": "2026-12-08"
  },
  {
+  "id": "eb-2004699740890",
+  "title": "Conversations with Enchanting Non-Humans: Professor Webb Keane",
+  "startAt": "2027-01-22T11:00:00.000Z",
+  "endAt": "2027-01-22T13:30:00.000Z",
+  "venue": "Ngee Ann Kongsi Auditorium, NUS U Town",
+  "address": "8 College Ave W, Level 2, Singapore, 138608",
+  "lat": 1.3060164,
+  "lng": 103.7731806,
+  "url": "https://www.eventbrite.sg/e/conversations-with-enchanting-non-humans-professor-webb-keane-tickets-2004699740890",
+  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1197751724%2F37404263778%2F1%2Foriginal.20261111-090940?crop=focalpoint&fit=crop&w=400&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.522&fp-y=0.251&s=b5132253375aec004f99efeb5f9b5866",
+  "organiser": "Eventbrite",
+  "isFree": null,
+  "price": null,
+  "status": "open",
+  "isOnline": false,
+  "tags": [
+   "Other",
+   "Religion & Spirituality",
+   "Seminar or Talk",
+   "Lecture",
+   "Ai",
+   "Religion",
+   "Singapore",
+   "Sociology",
+   "Anthropomorphism",
+   "Anthropology",
+   "Nus",
+   "singapore_events",
+   "webb_keane"
+  ],
+  "sourceIds": [
+   "eventbrite-sg-ai"
+  ],
+  "companyIds": [],
+  "firstSeen": "2026-12-30"
+ },
+ {
   "id": "eb-2006111142430",
   "title": "2 Days Discovery Piscine - AI for All",
   "startAt": "2027-01-23T01:00:00.000Z",
@@ -1505,7 +1474,7 @@
   "lat": 1.3403848,
   "lng": 103.9629354,
   "url": "https://www.eventbrite.com/e/2-days-discovery-piscine-ai-for-all-tickets-2006111142430",
-  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199392829%2F1441115000233%2F1%2Foriginal.20261208-075054?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=1.0&fp-y=0.6&s=724bc19f78698f97a45949481ff77603",
+  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199392829%2F1441115000233%2F1%2Foriginal.20261208-075054?crop=focalpoint&fit=crop&w=400&auto=format%2Ccompress&q=75&sharp=10&fp-x=1.0&fp-y=0.6&s=3028b1fb427c88d96f9a0519d807e32e",
   "organiser": "Eventbrite",
   "isFree": null,
   "price": null,
@@ -1532,38 +1501,6 @@
   "firstSeen": "2026-12-27"
  },
  {
-  "id": "eb-2004569502343",
-  "title": "Emotional Literacy in an AI World",
-  "startAt": "2027-01-23T07:00:00.000Z",
-  "endAt": "2027-01-23T08:30:00.000Z",
-  "venue": "Counseling Perspective @ SBF Medical Suites",
-  "address": "160 Robinson Road #04-16 SBF Center, Singapore, 068914",
-  "lat": 1.2782794,
-  "lng": 103.847904,
-  "url": "https://www.eventbrite.sg/e/emotional-literacy-in-an-ai-world-tickets-2004569502343",
-  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1197569549%2F3017640119325%2F1%2Foriginal.20261109-060248?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.486&fp-y=0.225&s=b9de8522c74e303b036c52e272415ea2",
-  "organiser": "Eventbrite",
-  "isFree": null,
-  "price": null,
-  "status": "open",
-  "isOnline": false,
-  "tags": [
-   "Mental health",
-   "Health & Wellness",
-   "Class, Training, or Workshop",
-   "Creativity",
-   "Resilience",
-   "Mindfulness",
-   "Emotions",
-   "Identity"
-  ],
-  "sourceIds": [
-   "eventbrite-sg-ai"
-  ],
-  "companyIds": [],
-  "firstSeen": "2026-12-27"
- },
- {
   "id": "eb-2006488503126",
   "title": "Discover AI & Robotics – Free Public Visit at Stellaris Robotics",
   "startAt": "2027-01-23T08:00:00.000Z",
@@ -1573,7 +1510,7 @@
   "lat": 1.3162009,
   "lng": 103.86285,
   "url": "https://www.eventbrite.com/e/discover-ai-robotics-free-public-visit-at-stellaris-robotics-tickets-2006488503126",
-  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1196915659%2F3017074998981%2F1%2Foriginal.20261030-090543?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.418&fp-y=0.529&s=4a9acbda1a770eac4e494c10a778e626",
+  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1196915659%2F3017074998981%2F1%2Foriginal.20261030-090543?crop=focalpoint&fit=crop&w=400&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.418&fp-y=0.529&s=c2b500bc50d6a6d92cb374b5b4da4022",
   "organiser": "Eventbrite",
   "isFree": null,
   "price": null,
@@ -1596,29 +1533,6 @@
   "firstSeen": "2026-12-27"
  },
  {
-  "id": "meetup-317750392",
-  "title": "Mindstone Singapore January AI Meetup",
-  "startAt": "2027-01-26T10:30:00.000Z",
-  "endAt": null,
-  "venue": "EHL Campus (Singapore)",
-  "address": "3 Lady Hill Rd, Singapore 258672",
-  "lat": null,
-  "lng": null,
-  "url": "https://www.meetup.com/mindstone-singapore-ai-meetup/events/317750392/",
-  "coverImageUrl": "https://secure.meetupstatic.com/photos/event/1/a/5/2/highres_537486738.jpeg",
-  "organiser": "Mindstone Singapore AI Meetup",
-  "isFree": null,
-  "price": null,
-  "status": "open",
-  "isOnline": false,
-  "tags": [],
-  "sourceIds": [
-   "meetup-sg-ai"
-  ],
-  "companyIds": [],
-  "firstSeen": "2026-12-28"
- },
- {
   "id": "eb-2006133469210",
   "title": "Mindstone Singapore January AI Meetup",
   "startAt": "2027-01-26T10:30:00.000Z",
@@ -1636,42 +1550,8 @@
   "isOnline": false,
   "tags": [],
   "sourceIds": [
-   "eventbrite-sg-ai"
-  ],
-  "companyIds": [],
-  "firstSeen": "2026-12-27"
- },
- {
-  "id": "eb-1989257714373",
-  "title": "The AI Burnout Cure: A Personalized Plan to Start Being Productive.",
-  "startAt": "2027-01-27T00:00:00.000Z",
-  "endAt": "2027-01-27T02:00:00.000Z",
-  "venue": "Singapore: Moved to Online Event",
-  "address": "7 Temasek Boulevard, Singapore, 038987",
-  "lat": 1.295285,
-  "lng": 103.85852,
-  "url": "https://www.eventbrite.com/e/the-ai-burnout-cure-a-personalized-plan-to-start-being-productive-tickets-1989257714373",
-  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1184337372%2F2996121133525%2F1%2Foriginal.20260511-205127?w=382&auto=format%2Ccompress&q=75&sharp=10&s=ca19ebd39fef78a8544dbf4bec6430b9",
-  "organiser": "Eventbrite",
-  "isFree": null,
-  "price": null,
-  "status": "open",
-  "isOnline": false,
-  "tags": [
-   "Career",
-   "Business & Professional",
-   "Class, Training, or Workshop",
-   "Career",
-   "Burnout",
-   "Ai",
-   "Singapore",
-   "Selfcare",
-   "Productivity",
-   "Professionaldevelopment",
-   "work_life_balance"
-  ],
-  "sourceIds": [
-   "eventbrite-sg-ai"
+   "eventbrite-sg-ai",
+   "meetup-sg-ai"
   ],
   "companyIds": [],
   "firstSeen": "2026-12-27"
@@ -1732,7 +1612,7 @@
   "lat": 1.2822598,
   "lng": 103.8526148,
   "url": "https://www.eventbrite.sg/e/from-noon-reports-to-net-zero-tickets-2004053104784",
-  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1196829638%2F132899530907%2F1%2Foriginal.20261029-043519?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=6066e288245924e3c38541fe1e29b0e4",
+  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1196829638%2F132899530907%2F1%2Foriginal.20261029-043519?crop=focalpoint&fit=crop&w=400&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=ffde9c19b4dbd59a82c58f0e4d3699e7",
   "organiser": "Eventbrite",
   "isFree": null,
   "price": null,
@@ -1824,7 +1704,7 @@
   "lat": 1.3122167,
   "lng": 103.8476668,
   "url": "https://www.eventbrite.sg/e/lets-talk-about-ai-companionship-interactive-seminar-tickets-2006822354685",
-  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199814600%2F172648470324%2F1%2Foriginal.20261215-074837?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=c7ece1186ddca99d91c1dbb8221720c7",
+  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199814600%2F172648470324%2F1%2Foriginal.20261215-074837?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=d162b92a04a03c21abe3514ed08f8834",
   "organiser": "Eventbrite",
   "isFree": null,
   "price": null,
@@ -1878,5 +1758,37 @@
   ],
   "companyIds": [],
   "firstSeen": "2026-12-27"
+ },
+ {
+  "id": "eb-2006493236283",
+  "title": "International Conference on AI-Based Environmental Diagnostics & Pollution",
+  "startAt": "2027-02-12T02:00:00.000Z",
+  "endAt": "2027-02-13T10:00:00.000Z",
+  "venue": "Village Hotel Changi",
+  "address": "1 Netheravon Road, Singapore, 508502",
+  "lat": 1.3904644,
+  "lng": 103.9860557,
+  "url": "https://www.eventbrite.com/e/international-conference-on-ai-based-environmental-diagnostics-pollution-tickets-2006493236283",
+  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199614041%2F2994449059368%2F1%2Foriginal.20261211-114440?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=370025e37650975ef25c01d5d8865447",
+  "organiser": "Eventbrite",
+  "isFree": null,
+  "price": null,
+  "status": "open",
+  "isOnline": false,
+  "tags": [
+   "Science",
+   "Science & Technology",
+   "Conference",
+   "green_tech",
+   "smart_sensors",
+   "ai_environment",
+   "pollution_monitor",
+   "enviro_diagnostics"
+  ],
+  "sourceIds": [
+   "eventbrite-sg-ai"
+  ],
+  "companyIds": [],
+  "firstSeen": "2026-12-30"
  }
 ]
