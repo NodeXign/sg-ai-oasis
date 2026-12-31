@@ -1,37 +1,5 @@
 [
  {
-  "id": "eb-1984265140450",
-  "title": "Traditional Drawing + AI Art Creation Art Workshop 传统手绘&AI绘画工作坊 (Wed.周三)",
-  "startAt": "2026-12-30T02:30:00.000Z",
-  "endAt": "2026-12-30T03:30:00.000Z",
-  "venue": "Visual Arts Centre @ Dhoby Ghaut MRT Station Exit B",
-  "address": "10 Penang Road, Singapore, 238469",
-  "lat": 1.2983984,
-  "lng": 103.8452348,
-  "url": "https://www.eventbrite.sg/e/traditional-drawing-ai-art-creation-art-workshop-ai-wed-tickets-1984265140450",
-  "coverImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1178492651%2F168574416186%2F1%2Foriginal.20260226-085550?w=512&auto=format%2Ccompress&q=75&sharp=10&rect=0%2C0%2C2160%2C1080&s=b10a256519f22ab631eec1fa962af341",
-  "organiser": "Eventbrite",
-  "isFree": null,
-  "price": null,
-  "status": "open",
-  "isOnline": false,
-  "tags": [
-   "Painting",
-   "Performing & Visual Arts",
-   "Class, Training, or Workshop",
-   "Singaporeevents",
-   "tilepainting",
-   "nanyangstyle",
-   "peranakanart",
-   "peranakantiles"
-  ],
-  "sourceIds": [
-   "eventbrite-sg-ai"
-  ],
-  "companyIds": [],
-  "firstSeen": "2026-12-27"
- },
- {
   "id": "evt-ar37Wvus7zYdl0J",
   "title": "SQ micro-duck farm",
   "startAt": "2026-12-31T10:30:00.000Z",
@@ -1085,7 +1053,7 @@
   "organiser": "",
   "isFree": true,
   "price": null,
-  "status": "approval",
+  "status": "waitlist",
   "isOnline": false,
   "tags": [],
   "sourceIds": [
@@ -1531,6 +1499,29 @@
   ],
   "companyIds": [],
   "firstSeen": "2026-12-27"
+ },
+ {
+  "id": "meetup-317750392",
+  "title": "Mindstone Singapore January AI Meetup",
+  "startAt": "2027-01-26T10:30:00.000Z",
+  "endAt": null,
+  "venue": "EHL Campus (Singapore)",
+  "address": "3 Lady Hill Rd, Singapore 258672",
+  "lat": null,
+  "lng": null,
+  "url": "https://www.meetup.com/mindstone-singapore-ai-meetup/events/317750392/",
+  "coverImageUrl": "https://secure.meetupstatic.com/photos/event/1/a/5/2/highres_537486738.jpeg",
+  "organiser": "Mindstone Singapore AI Meetup",
+  "isFree": null,
+  "price": null,
+  "status": "open",
+  "isOnline": false,
+  "tags": [],
+  "sourceIds": [
+   "meetup-sg-ai"
+  ],
+  "companyIds": [],
+  "firstSeen": "2026-12-31"
  },
  {
   "id": "eb-2006133469210",
