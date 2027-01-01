@@ -1,14 +1,14 @@
 {
-  "lastRun": "2026-12-31T11:21:48+08:00",
+  "lastRun": "2027-01-01T11:29:38+08:00",
   "events": 65,
-  "linkedToCompanies": 2,
+  "linkedToCompanies": 3,
   "sources": {
     "ai-at-singapore": {
-      "listed": 13,
-      "kept": 9
+      "listed": 12,
+      "kept": 8
     },
     "luma-singapore": {
-      "listed": 26,
+      "listed": 24,
       "kept": 6
     },
     "gdg-singapore": {
@@ -39,16 +39,16 @@
       "listed": 4,
       "kept": 2
     },
+    "eventbrite-sg-ai": {
+      "listed": 52,
+      "kept": 31
+    },
     "meetup-sg-ai": {
-      "listed": 24,
-      "kept": 12
+      "listed": 23,
+      "kept": 11
     }
   },
   "failedSources": [
-    {
-      "id": "eventbrite-sg-ai",
-      "error": "HTTPError: HTTP Error 405: Not Allowed"
-    },
     {
       "id": "peatix-sg-ai",
       "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
