@@ -1,14 +1,14 @@
 {
-  "lastRun": "2027-01-01T11:29:38+08:00",
-  "events": 65,
-  "linkedToCompanies": 3,
+  "lastRun": "2027-01-02T11:04:05+08:00",
+  "events": 62,
+  "linkedToCompanies": 2,
   "sources": {
     "ai-at-singapore": {
       "listed": 12,
       "kept": 8
     },
     "luma-singapore": {
-      "listed": 24,
+      "listed": 27,
       "kept": 6
     },
     "gdg-singapore": {
@@ -40,8 +40,8 @@
       "kept": 2
     },
     "eventbrite-sg-ai": {
-      "listed": 52,
-      "kept": 31
+      "listed": 53,
+      "kept": 28
     },
     "meetup-sg-ai": {
       "listed": 23,
